@@ -1,0 +1,5 @@
+{
+  "klepi": { "name": "Klepi", "role": "Roboterassistent, ermittelt", "color": "#bfe4ff", "voice": "klepi", "hidden": true },
+  "wache": { "name": "Herr Brandt", "role": "Nachtwächter (Platzhalterfigur)", "about": "Dreht seit elf Jahren dieselbe Runde. Redet ungern über Dienstag.", "color": "#e3aa4c", "voice": "wache", "height": 1.82,
+    "facts": [ { "if": "brandt_gelogen", "text": "Behauptet, die Tür sei abgeschlossen gewesen. Der Schlüssel sagt etwas anderes." } ] }
+}

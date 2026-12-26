@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klepi Noir</title>
+  <meta name="description" content="Ein Noir-Krimi im Browser. Klepi, der kleine Roboter aus der Hausarztpraxis, ermittelt.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="stylesheet" href="src/ui/style.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body data-mode="boot">
+  <canvas id="view" aria-label="Spielszene"></canvas>
+  <div class="bar top" aria-hidden="true"></div>
+  <div class="bar bottom" aria-hidden="true"></div>
+
+  <p id="goal" hidden></p>
+  <p id="prompt" hidden><kbd>E</kbd> <span id="prompt-verb"></span> <strong id="prompt-label"></strong></p>
+  <p id="toast" role="status" hidden></p>
+
+  <section id="dialogue" hidden aria-live="polite">
+    <img id="dlg-portrait" alt="" hidden>
+    <div class="dlg-body">
+      <h2 id="dlg-name"></h2>
+      <p id="dlg-text"></p>
+      <span id="dlg-more" hidden aria-hidden="true"></span>
+      <ol id="dlg-choices"></ol>
+    </div>
+  </section>
+
+  <section id="notebook" hidden aria-label="Notizbuch">
+    <header>
+      <h2>Notizbuch</h2>
+      <nav id="nb-tabs" role="tablist"></nav>
+      <button id="nb-close" type="button">Schließen <kbd>Tab</kbd></button>
+    </header>
+    <div class="nb-main">
+      <div id="nb-list"></div>
+      <article id="nb-detail"></article>
+    </div>
+    <p id="nb-hint" role="status"></p>
+  </section>
+
+  <section id="cutscene" hidden>
+    <video id="cut-video" playsinline hidden></video>
+    <img id="cut-image" alt="" hidden>
+    <p id="cut-card"></p>
+    <p id="cut-caption" hidden><span id="cut-name"></span><span id="cut-text"></span></p>
+    <button id="cut-skip" type="button">Überspringen <kbd>Esc</kbd></button>
+  </section>
+
+  <div id="chapter" hidden><p id="chapter-no"></p><h2 id="chapter-title"></h2></div>
+  <div id="fade"></div>
+
+  <section id="menu" hidden>
+    <div class="menu-inner">
+      <h1 id="menu-title"></h1>
+      <p id="menu-sub"></p>
+      <ul id="menu-list"></ul>
+      <form id="settings" hidden onsubmit="return false">
+        <label>Gesamtlautstärke <input type="range" min="0" max="1" step="0.05" data-key="master"></label>
+        <label>Musik <input type="range" min="0" max="1" step="0.05" data-key="music"></label>
+        <label>Stimmen <input type="range" min="0" max="1" step="0.05" data-key="voice"></label>
+        <label>Geräusche <input type="range" min="0" max="1" step="0.05" data-key="sfx"></label>
+        <label>Grafik
+          <select data-key="quality"><option value="hoch">Hoch</option><option value="mittel">Mittel</option><option value="niedrig">Niedrig</option></select>
+        </label>
+        <label class="check"><input type="checkbox" data-key="subtitles"> Untertitel in Zwischensequenzen</label>
+        <button id="settings-back" type="button">Zurück</button>
+      </form>
+      <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> bewegen · Maus ziehen: umsehen · <kbd>E</kbd> handeln · <kbd>Tab</kbd> Notizbuch · <kbd>Esc</kbd> Pause</p>
+    </div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

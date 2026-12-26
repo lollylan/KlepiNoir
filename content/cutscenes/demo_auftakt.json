@@ -1,0 +1,10 @@
+{
+  "music": "titel",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Regen auf einer Fensterscheibe, dahinter Neonlicht", "image": "assets/img/cut/demo_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Es gibt Nächte, in denen selbst der Lüfter leiser läuft." } ] },
+    { "note": "Ein dunkles Büro, ein Schreibtisch, eine offene Schublade", "image": "assets/img/cut/demo_2.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Dies ist nur ein Prototyp. Aber irgendwer hat trotzdem die Schublade aufgebrochen." } ] }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "klepi-noir",
+  "private": true,
+  "type": "module",
+  "scripts": { "pruefe": "node tools/pruefe.mjs", "stimmen": "node tools/stimmen.mjs" }
+}

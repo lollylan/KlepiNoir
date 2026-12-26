@@ -1,0 +1,9 @@
+{
+  "title": "Klepi Noir",
+  "subtitle": "Arbeitstitel. Der Prototyp zeigt das Gerüst, die eigentliche Geschichte folgt.",
+  "player": { "height": 0.55, "speed": 2.4, "runSpeed": 4.2 },
+  "start": { "cutscene": "demo_auftakt", "chapter": "demo", "scene": "demo_buero", "spawn": "default" },
+  "chapters": { "demo": { "no": "Prototyp", "title": "Die Nacht der offenen Schublade" } },
+  "credits": null,
+  "titleMusic": "titel"
+}

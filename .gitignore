@@ -1,0 +1,9 @@
+# Rohmaterial bleibt lokal (Stimmvorlagen, Zwischenstände, Blender-Dateien)
+produktion/*
+!produktion/stimmen/
+produktion/stimmen/*
+!produktion/stimmen/aussprache.json
+__pycache__/
+node_modules/
+.claude/settings.local.json
+*.blend1

@@ -1,0 +1,5 @@
+{
+  "schublade": { "name": "Aufgebrochene Schublade", "text": "Das Schloss ist von innen aufgehebelt. Wer das war, hatte Zeit und kannte den Schreibtisch." },
+  "schluessel": { "name": "Schlüssel im Papierkorb", "text": "Ein Generalschlüssel, Nummer 7. So etwas verliert man nicht, so etwas wirft man weg." },
+  "schluss_insider": { "name": "Es war jemand aus dem Haus", "text": "Kein Einbruch. Wer die Schublade öffnete, kam mit einem Generalschlüssel und nahm sich Zeit." }
+}

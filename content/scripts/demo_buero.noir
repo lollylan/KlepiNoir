@@ -1,0 +1,79 @@
+# Prototyp-Schauplatz. Zeigt alle Bausteine des Formats, gehört nicht zur späteren Geschichte.
+
+=== ankunft
+@goal Sieh dich im Büro um.
+KLEPI [gedanke]: Jemand war hier. Der Staub auf dem Schreibtisch liegt falsch.
+
+=== schublade
+KLEPI [gedanke]: Aufgehebelt. Aber von innen. Wer bricht eine Schublade auf, in der er schon steckt? {once}
+@clue schublade
+KLEPI [gedanke]: Das Schloss ist von innen aufgehebelt. {if seen:demo_buero#schublade}
+
+=== papierkorb
+@if clue:schluessel -> papierkorb_leer
+KLEPI [gedanke]: Papier, Kaffeebecher, ein Schlüssel. Nummer sieben.
+@clue schluessel
+@goal Sprich mit dem Nachtwächter.
+
+=== papierkorb_leer
+KLEPI [gedanke]: Mehr ist da nicht. Nur Papier, das niemand lesen sollte.
+
+=== wache
+@if wache_fertig -> wache_danach
+WACHE: Du bist doch das Ding vom Schreibtisch. Solltest du nicht aus sein?
+KLEPI: Ich bin im Dienst. Sie auch, Herr Brandt?
+* Was haben Sie heute Nacht gesehen? -> gesehen {once}
+* War die Tür abgeschlossen? -> tuerfrage
+? schluessel -> konfrontation
+? schluss_insider -> gestaendnis
+? * -> falsch
+* Ich sehe mich weiter um. -> END
+
+=== gesehen
+WACHE [kalt]: Regen. Den ganzen Abend nur Regen.
+@goto wache_fragen
+
+=== tuerfrage
+WACHE: Abgeschlossen. Wie immer. Ich mache meine Runde ordentlich.
+@set brandt_gelogen
+@goto wache_fragen
+
+=== wache_fragen
+* Was haben Sie heute Nacht gesehen? -> gesehen {once}
+* War die Tür abgeschlossen? -> tuerfrage {if !brandt_gelogen}
+? schluessel -> konfrontation
+? schluss_insider -> gestaendnis
+? * -> falsch
+* Das war alles. -> END
+
+=== falsch
+WACHE: Und was soll ich damit?
+@goto wache_fragen
+
+=== konfrontation
+KLEPI: Generalschlüssel Nummer sieben. Lag im Papierkorb.
+WACHE [nervoes]: Den habe ich seit Dienstag nicht mehr gesehen.
+KLEPI [gedanke]: Dienstag. Er weiß also genau, seit wann er fehlt.
+@set schluessel_gezeigt
+@goto wache_fragen
+
+=== gestaendnis
+KLEPI: Es gab keinen Einbruch, Herr Brandt. Jemand aus dem Haus hatte Zeit, einen Schlüssel und einen Grund.
+WACHE [nervoes]: Ich habe nur die Tür aufgemacht. Mehr nicht. Frag nicht, für wen.
+@set wache_fertig
+@goal Der Flur ist jetzt offen. Hier endet der Prototyp.
+
+=== wache_danach
+WACHE: Ich habe schon zu viel gesagt.
+
+=== schluss
+KLEPI [gedanke]: Schublade von innen, Schlüssel im Müll. Das war kein Fremder.
+@goal Leg dem Nachtwächter deinen Schluss vor.
+
+=== tuer
+@if wache_fertig -> tuer_offen
+KLEPI [gedanke]: Abgeschlossen. Angeblich schon den ganzen Abend.
+
+=== tuer_offen
+KLEPI [gedanke]: Dahinter beginnt die eigentliche Geschichte. Die schreibt noch jemand.
+@cutscene demo_auftakt

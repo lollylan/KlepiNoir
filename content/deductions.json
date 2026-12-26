@@ -1,0 +1,3 @@
+[
+  { "id": "insider", "from": ["schublade", "schluessel"], "name": "Kein Einbruch", "text": "Schublade von innen geöffnet, Generalschlüssel entsorgt: Der Täter gehört zum Haus.", "set": "weiss_insider", "clue": "schluss_insider", "run": "demo_buero#schluss" }
+]
