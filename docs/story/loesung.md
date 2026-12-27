@@ -2,7 +2,7 @@
 
 Prüfliste für einen Durchgang von Anfang bis Abspann. **Pflicht** ist, was den Fortgang auslöst. Alles andere ist Kür. Am 27.12.2026 automatisch im Browser durchgespielt (jede Zeile unten, dazu fast alle Kür-Fragen); von Hand gespielt hat Florian bisher Prolog und Kapitel 1.
 
-Wer festhängt: In allen Außenszenen und im Keller steht Mila. Sie sagt, was fehlt. Am Hotspot „Milas Wagen“ führt „Noch nicht.“ zum selben Tipp.
+Wer festhängt: In allen Außenszenen und im Keller steht Mila. Sie sagt, was fehlt. Am Hotspot „Milas Wagen“ führt „Noch nicht.“ zum selben Tipp. Beim Verknüpfen hilft der Knopf „Tipp“ unten im Notizbuch: Denkanstoß, ein Hinweis, beide Hinweise.
 
 ## Prolog: Dienstschluss
 

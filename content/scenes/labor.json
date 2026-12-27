@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [-0.75, 0.1], "dir": 90}, "empfang": {"pos": [-0.75, 0.1], "dir": 90}},
   "onEnter": {"run": "betreten", "if": "!war_labor | neu_labor"},
-  "lightmap": {"map": "assets/models/schauplaetze/labor_licht.jpg", "scale": 10.6429},
+  "lightmap": {"map":"assets/models/schauplaetze/labor_licht.jpg","scale":12.0169},
   "model": "assets/models/schauplaetze/labor.glb",
   "parts": {"pens": "kapitel < 2"},
   "varianten": [

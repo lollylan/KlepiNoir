@@ -9,7 +9,7 @@ const SETTINGS = 'klepi-noir-einstellungen-v1';
 export function createState() {
   const listeners = new Set();
   const fresh = () => ({
-    flags: {}, clues: [], seen: [], persons: [], deductions: [],
+    flags: {}, clues: [], seen: [], persons: [], deductions: [], tips: {},
     scene: null, spawn: 'default', chapter: null, goal: '', time: 0,
   });
   const state = fresh();

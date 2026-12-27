@@ -2,9 +2,22 @@
 const $ = (id) => document.getElementById(id);
 
 // Der Körper trägt die Klasse "touch", sobald ein Finger im Spiel ist: Tastenhinweise verschwinden dann.
+/** Vollbildknopf für Handy und Tablet. Wo der Browser es nicht kann (Safari auf dem iPhone), bleibt er weg. */
+function createFullscreen() {
+  const b = $('vollbild'), d = document, root = d.documentElement;
+  const enter = root.requestFullscreen ?? root.webkitRequestFullscreen, leave = d.exitFullscreen ?? d.webkitExitFullscreen;
+  if (!enter || !(d.fullscreenEnabled ?? d.webkitFullscreenEnabled)) return;
+  const active = () => Boolean(d.fullscreenElement ?? d.webkitFullscreenElement);
+  const show = () => { b.classList.toggle('an', active()); b.setAttribute('aria-label', active() ? 'Vollbild beenden' : 'Vollbild'); };
+  b.addEventListener('click', async () => { try { await (active() ? leave.call(d) : enter.call(root, { navigationUI: 'hide' })); } catch { /* abgelehnt: Fenster bleibt, wie es ist */ } });
+  for (const e of ['fullscreenchange', 'webkitfullscreenchange']) d.addEventListener(e, show);
+  b.hidden = false;
+}
+
 export function createTouch(game, input, canvas) {
   const pad = $('touch-pad'), knob = $('touch-knob'), box = $('touch');
   let move = null, look = null;
+  createFullscreen();
   const start = () => { document.body.classList.add('touch'); box.hidden = false; };
   if (matchMedia('(pointer: coarse)').matches) start();
   const R = 56;

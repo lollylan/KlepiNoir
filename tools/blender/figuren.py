@@ -18,7 +18,7 @@ ziel = ROOT / 'assets/models/figuren'; ziel.mkdir(parents=True, exist_ok=True)
 
 
 def schirmkappe(ob):
-    """Danas Schirm hat von Meshy ein Loch: von oben abtasten, wo kein Stoff ist, und dort eine Kappe auflegen."""
+    """Die Schirme von Dana und Rottmann haben von Meshy ein Loch: von oben abtasten, wo kein Stoff ist, und dort eine Kappe auflegen."""
     import math
     import bmesh
     from mathutils import Vector
@@ -54,7 +54,7 @@ for name in args:
     bpy.ops.import_scene.gltf(filepath=str(quelle))
     for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Icosphere')]:
         bpy.data.objects.remove(o)  # Hilfsform des Importers für Knochen
-    if name == 'dana_trauer': schirmkappe(next(o for o in bpy.data.objects if o.type == 'MESH'))
+    if name in ('dana_trauer', 'rottmann'): schirmkappe(next(o for o in bpy.data.objects if o.type == 'MESH'))
     for bild in bpy.data.images:
         if max(bild.size) > kante:
             f = kante / max(bild.size); bild.scale(round(bild.size[0] * f), round(bild.size[1] * f))

@@ -71,6 +71,14 @@ body:not([data-mode='play']) #goal, body:not([data-mode='play']) #prompt { displ
 #touch-pad.an { opacity: 1; }
 #touch-knob { position: absolute; inset: 0; margin: auto; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(235 227 207 / 0.5); }
 body:not([data-mode='play']) #touch { display: none; }
+/* Vollbild: nur bei Touch, im Menü (Ebene 10) und beim Spielen immer an derselben Stelle */
+#vollbild { position: fixed; top: max(0.75rem, env(safe-area-inset-top)); right: max(1.25rem, env(safe-area-inset-right)); z-index: 11; display: none; place-items: center; width: 3rem; height: 3rem; background: rgb(12 11 10 / 0.78); color: var(--paper); border-radius: 6px; }
+body.touch:is([data-mode='menu'], [data-mode='pause'], [data-mode='play']) #vollbild { display: grid; }
+#vollbild:active { color: var(--amber); }
+#vollbild .zu, #vollbild.an .auf { display: none; }
+#vollbild.an .zu { display: inline; }
+body.touch #goal { max-width: min(34ch, calc(100vw - 7rem)); }
+body.touch #toast { right: calc(max(1.25rem, env(safe-area-inset-right)) + 3.75rem); }
 body.touch kbd, body.touch .tasten-hilfe, body:not(.touch) .touch-hilfe { display: none; }
 
 body[data-mode='cutscene'] #toast { display: none; }
@@ -120,7 +128,15 @@ body[data-mode='cutscene'] #toast { display: none; }
 #nb-detail img { display: block; max-width: min(100%, 22rem); max-height: 14rem; margin-top: 1rem; filter: grayscale(0.6) sepia(0.2); box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); transform: rotate(-1deg); }
 #nb-detail .action { margin-top: 1.5rem; padding: 0.55rem 1rem; background: var(--page-ink); color: var(--page); border-radius: 3px; font-weight: 700; }
 #nb-detail .action:hover { background: var(--red); }
-#nb-hint { min-height: 2.6rem; padding: 0.6rem 1.75rem; color: #8d2f1c; font-weight: 700; }
+#nb-list h3 { padding: 0.9rem 0.75rem 0.3rem; font: 700 0.85rem/1.4 Rubik, sans-serif; color: var(--page-dim); }
+#nb-list h3:first-child { padding-top: 0.25rem; }
+#nb-list button.tipp:not(.sel) { background: rgb(210 85 61 / 0.18); }
+#notebook footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.75rem; padding: 0.6rem 1.75rem; border-top: 1px solid rgb(29 25 20 / 0.25); }
+#nb-hint { max-width: 70ch; color: #8d2f1c; font-weight: 700; }
+#nb-hint.ruhig { color: var(--page-dim); font-weight: 400; }
+#nb-tip { flex: none; padding: 0.45rem 0.9rem; border: 1px solid var(--page-ink); border-radius: 3px; font-weight: 700; }
+#nb-tip:hover { background: var(--page-ink); color: var(--page); }
+#notebook :focus-visible { outline-color: #8d2f1c; }
 
 /* Zwischensequenz */
 #cutscene { position: fixed; inset: 0; z-index: 4; background: #000; display: grid; place-items: center; overflow: hidden; }
@@ -189,6 +205,10 @@ body[data-mode='cutscene'] #toast { display: none; }
   #touch button[data-act='use'] { bottom: 1.5rem; }
 }
 @media (max-width: 640px) {
+  #notebook { grid-template-columns: minmax(0, 1fr); }
+  #notebook header { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding: 1rem 1.25rem 0.6rem; }
+  #nb-tabs { order: 1; flex: 1 0 100%; }
+  #notebook footer { flex-wrap: wrap; gap: 0.6rem 1rem; padding: 0.75rem 1.25rem; }
   .nb-main { grid-template-columns: 1fr; grid-template-rows: 9rem 1fr; }
   #nb-list { border-right: 0; border-bottom: 1px solid rgb(29 25 20 / 0.25); }
   #dlg-portrait { display: none; }

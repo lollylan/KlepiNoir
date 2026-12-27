@@ -100,8 +100,12 @@ Der Schlüssel ist der Sprechername klein geschrieben (`BRANDT:` im Drehbuch). O
   "set": "weiss_insider",        // Merker, optional
   "clue": "schluss_insider",     // neuer Hinweis, der wiederum vorgelegt werden kann, optional
   "run": "buero#schluss",        // Knoten, der danach läuft, optional
-  "if": "kapitel >= 2" }         // erst möglich, wenn …, optional
+  "if": "kapitel >= 2",          // erst möglich, wenn …, optional
+  "tip": "Denkanstoß.",          // erste Stufe des Tippknopfs im Notizbuch (nur Text, nicht vertont)
+  "wichtig": "kapitel == 2" }    // solange das gilt, kommt dieser Schluss beim Tipp zuerst, optional
 ```
+
+Der Tippknopf hilft in drei Stufen: `tip`, dann der erste Hinweis aus `from`, dann beide.
 
 Schlüsse sind der Ort für Wendungen: Der Spieler kombiniert selbst, das Spiel bestätigt. Falsche Kombinationen kosten nichts.
 

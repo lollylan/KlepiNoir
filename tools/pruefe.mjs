@@ -72,6 +72,7 @@ for (const [id, sc] of Object.entries(c.scenes)) {
 for (const d of c.deductions) {
   d.from.forEach((id) => needClue(id, `Schluss ${d.id}`));
   if (d.clue) needClue(d.clue, `Schluss ${d.id}`);
+  if (!d.tip) note(`Schluss ${d.id}: Tipp fehlt noch`);
   if (d.run) needNode(d.run, null, `Schluss ${d.id}`);
 }
 for (const [id, cs] of Object.entries(c.cutscenes)) {
