@@ -38,8 +38,8 @@ export function createCutscene(game) {
 
   async function play(id, inline = false) {
     let def;
-    try { def = await loadJSON(`content/cutscenes/${id}.json`); } catch { console.error(`Zwischensequenz ${id} fehlt`); return; }
-    const prev = game.setMode('cutscene');
+    const prev = game.setMode('cutscene'); // schon vor dem Laden, sonst ist Klepi übers Netz kurz steuerbar
+    try { def = await loadJSON(`content/cutscenes/${id}.json`); } catch { console.error(`Zwischensequenz ${id} fehlt`); game.setMode(prev); return; }
     active = true; skipAll = false;
     await game.hud.fade(1);
     root.hidden = false;
