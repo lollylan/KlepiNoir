@@ -9,6 +9,7 @@ MILA: Wohin, Klepi?
 * Zurück in die Praxis -> zu_praxis_k3 {if kapitel == 3 & k3_rottmann_fertig}
 * Zum Pflegedienst. Dana geht nicht ran. -> zu_pflege_k4 {if kapitel == 4 & !k4_dana_fertig}
 * In die Praxis -> zu_praxis_k4 {if kapitel == 4 & k4_dana_fertig}
+* Noch einmal zum Pflegedienst -> zu_pflege_wieder {if kapitel == 4 & k4_dana_fertig}
 * In den Keller, zum Archiv -> zu_keller {if kapitel == 4 & k4_dana_fertig}
 * Zur Wohnung von Frau Sommer -> zu_wohnung_k4 {if kapitel == 4 & k4_dana_fertig}
 * Nach Haus Marienhöhe -> zu_residenz {if kapitel == 4 & clue:karteikarten}
@@ -37,6 +38,9 @@ MILA: Oberstes Stockwerk. Da gibt es wenigstens einen Aufzug, der geht.
 
 === zu_pflege_k4
 @set neu_pflege
+@scene pflegedienst default
+
+=== zu_pflege_wieder
 @scene pflegedienst default
 
 === zu_praxis_k4
