@@ -15,9 +15,16 @@ export async function createPlayer(game) {
   model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   const head = model.getObjectByName('kopf');
   const antennas = ['fuehler_L', 'fuehler_R'].map((n) => model.getObjectByName(n)).filter(Boolean);
-  const lean = fitToHeight(model, cfg.height, cfg.turn);
+  const lean = fitToHeight(model, cfg.height - 0.055, cfg.turn);
   const root = new THREE.Group();
   root.add(lean);
+  // Der selbstgebaute Rollsockel: graue Platte, vier Rollen, ein Streifen Gewebeband. Das Modell bleibt unverändert.
+  const sockel = new THREE.Group(), grau = new THREE.MeshStandardMaterial({ color: '#4b4e52', roughness: 0.55 }), band = new THREE.MeshStandardMaterial({ color: '#9a968c', roughness: 0.8 }), gummi = new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.7 });
+  const teil = (geo, mat, x, y, z, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.z = rz; m.castShadow = m.receiveShadow = true; sockel.add(m); return m; };
+  teil(new THREE.CylinderGeometry(0.128, 0.132, 0.02, 36), grau, 0, 0.043, 0);
+  teil(new THREE.BoxGeometry(0.07, 0.021, 0.003), band, 0.083, 0.043, 0.101).rotation.y = 0.72;
+  const rollen = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, c]) => teil(new THREE.CylinderGeometry(0.018, 0.018, 0.016, 16), gummi, a * 0.082, 0.018, c * 0.082, Math.PI / 2));
+  root.add(sockel);
 
   // Kleines Eigenlicht: Klepis Augen sollen im Dunkeln lesbar bleiben
   const glow = new THREE.PointLight('#bfe4ff', 0.5, 2.5, 2);
@@ -44,6 +51,7 @@ export async function createPlayer(game) {
         tz = (-cos * move.y - sin * move.x) * s;
         heading = Math.atan2(tx, tz);
       }
+      if (move?.turn) heading -= move.turn * 2.1 * dt; // dreht mit der Kamera, auch im Stand
       const k = 1 - Math.exp(-dt * 10);
       const before = vel.x * vel.x + vel.z * vel.z;
       vel.x += (tx - vel.x) * k; vel.z += (tz - vel.z) * k;
@@ -56,9 +64,11 @@ export async function createPlayer(game) {
       root.rotation.y = lerpAngle(root.rotation.y, heading, 1 - Math.exp(-dt * 12));
       walk += speed * dt * 9;
       idle += dt;
-      lean.position.y = Math.abs(Math.sin(walk)) * 0.035 * ratio + Math.sin(idle * 1.6) * 0.006;
-      lean.rotation.x = 0.12 * ratio;
-      lean.rotation.z = Math.sin(walk) * 0.06 * ratio;
+      lean.position.y = 0.054 + Math.sin(idle * 1.6) * 0.0025 + Math.abs(Math.sin(walk * 1.7)) * 0.003 * ratio; // er rollt, er hüpft nicht
+      lean.rotation.x = THREE.MathUtils.clamp((Math.hypot(tx, tz) - speed) * 0.05, -0.1, 0.12); // neigt sich beim Anfahren und Bremsen
+      lean.rotation.z = Math.sin(walk * 1.1) * 0.008 * ratio;
+      for (const r of rollen) r.rotation.x += speed * dt / 0.018;
+      game.audio.rollen(ratio);
       // Fühler federn der Beschleunigung hinterher
       swayV += (-(speed * speed - before) * 0.6 - 140 * sway - 9 * swayV) * dt;
       sway = THREE.MathUtils.clamp(sway + swayV * dt, -0.7, 0.7);

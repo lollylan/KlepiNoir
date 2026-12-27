@@ -54,7 +54,7 @@ Ablauf eines Knotens: Zeilen und Befehle von oben nach unten, danach die Auswahl
 | `@cutscene id` | Zwischensequenz abspielen, danach geht das Gespräch weiter |
 | `@chapter id` | Kapiteltafel zeigen (Titel aus `game.json`) |
 | `@music id` · `@ambience id` · `@sfx id` | Ton wechseln (`aus` = still) |
-| `@wait sekunden` · `@fade aus` · `@fade an` | Pause, Ab- und Aufblende |
+| `@wait sekunden` · `@fade aus` · `@fade an` | Pause, Ab- und Aufblende. Zeilen und Kapiteltafel nach `@fade aus` erscheinen auf Schwarz |
 | `@look ziel_id` | Kamera nimmt einen Hotspot oder eine Figur mit ins Bild |
 | `@save` · `@credits` | speichern, Abspann und zurück zum Titel |
 
@@ -145,6 +145,10 @@ Maße in Metern, `[x, z]` ist die Bodenebene, `[x, y, z]` mit Höhe. Winkel in G
 | `light` | `kind`: `point`, `spot`, `blinds` (Spot mit Jalousie-Schatten), `ambient`, `hemi`; `pos`, `target`, `color`, `intensity`, `angle`, `dist`, `flicker` (0–1), `shadow` |
 | `neon` | `text`, `pos`, `rot`, `size [b,h]`, `color`, `flicker` |
 | `prop` | `model` (GLB), `pos`, `rot`, `height` oder `scale`, `collide` (`[b,t]` oder Radius) |
+| `strahl` | sichtbarer Lichtkegel im Dunst: `pos`, `target`, `angle`, `color`, `staerke` |
+| `figur` | unbeteiligte Person (nur Bild): `look`, `pos [x,z]`, `dir`, `grenze` |
+
+Jedes Bauteil darf `if` haben und erscheint dann nur unter der Bedingung.
 
 **2. Ein GLB aus Blender** in `model`. Namen im Modell steuern das Spiel:
 
@@ -154,7 +158,28 @@ Maße in Metern, `[x, z]` ist die Bodenebene, `[x, y, z]` mit Höhe. Winkel in G
 | `wand_*` / `wall_*` | Kamera weicht davor aus |
 | `hot_<id>`, `npc_<id>`, `spawn_<name>` | Leerobjekte: setzen die Position des gleichnamigen Eintrags im JSON |
 
-Lichter aus Blender kommen mit (KHR_lights_punctual), Jalousie- und Flackerlicht weiter über `build`. +Y ist oben, 1 Einheit = 1 m.
+| `raum` | der feste Teil des Raums, bekommt die Lichtkarte |
+| `teil_<name>` | schaltbares Ding ohne Lichtkarte; Bedingung unter `parts` im JSON |
+| `col_teil_<name>__*` | Kollision, die mit dem Teil kommt und geht |
+| `sicht_*` | unsichtbar, die Kamera weicht aus |
+| `scheibe`, `glas`, `himmel` | werfen keinen Schatten |
+
+Die Schauplätze baut `tools/blender/` (siehe `PRODUKTION.md`). Licht kommt nicht aus dem GLB, sondern aus `build`. +Y ist oben, 1 Einheit = 1 m.
+
+### Was das JSON eines Blender-Raums zusätzlich kennt
+
+```json
+"lightmap": { "map": "assets/models/schauplaetze/empfang_licht.jpg", "scale": 6.3 },   // schreibt tools/lichtkarten.py
+"parts": { "schirm": "kapitel == 1", "stuehle_hoch": "kapitel == 4", "alt": "" },       // leere Bedingung = immer
+"material": { "bild_strasse_nacht_.5": { "image": "assets/img/kulisse/strasse_tag.jpg", "glow": 2.6 }, "pflaster": { "rough": 0.38 } },
+"varianten": [ { "if": "kapitel == 4", "atmo": { "music": "praxis_nacht" }, "lightmap": { "staerke": 0.8 } } ],   // beim Betreten ausgewertet
+"zones": [ { "rect": [-2, -2, 2, 0], "run": "knoten", "once": true, "if": "…" } ],       // läuft, wenn Klepi hineinfährt
+"backen": { "lichter": [ … ], "welt": ["#ccd3dc", 0.6], "teile": ["stuehle"] }           // nur für die Lichtkarte, das Spiel liest es nicht
+```
+
+`atmo` kennt dazu `spiegel` (`material`-Liste, `staerke`, `weich`, `pfuetzen`, `welle`: spiegelnder Boden bei y = 0) und `staub` (`raum [x0,y0,z0,x1,y1,z1]`, `anzahl`, `dichte`).
+
+Figuren: `look` wählt das Ganzkörperbild aus `assets/img/figuren/koerper/` (Standard: die id), `blick` die Höhe, auf die die Gesprächskamera schaut, `grenze` den Winkel, um den sich das Bild höchstens zur Kamera dreht (sitzende Figuren etwa 40 bis 60). Dieselbe id darf mehrfach vorkommen, wenn sich die Bedingungen ausschließen.
 
 ## Zwischensequenz (`cutscenes/<id>.json`)
 
@@ -172,9 +197,11 @@ Lichter aus Blender kommen mit (KHR_lights_punctual), Jalousie- und Flackerlicht
 }
 ```
 
-Eine Einstellung dauert so lange wie ihre Zeilen (Aufnahme oder Lesezeit), ohne Zeilen `dur` Sekunden. Clips laufen stumm in Schleife (`"sound": true` lässt ihren Ton an). Fehlt das Bild, zeigt das Spiel die `note`; die Sequenz ist also ab dem ersten Textentwurf spielbar.
+Eine Einstellung dauert so lange wie ihre Zeilen (Aufnahme oder Lesezeit), ohne Zeilen `dur` Sekunden. Clips laufen einmal und bleiben auf dem letzten Bild stehen (`"loop": true` wiederholt sie), `rate` ist das Tempo (schreibt `tools/clips.py`), `"sound": true` lässt ihren Ton an, `"telefon": true` schickt die Zeilen durch einen Telefonfilter. Fehlt das Bild, zeigt das Spiel die `note`; die Sequenz ist also ab dem ersten Textentwurf spielbar.
 
 ## `game.json`
+
+`telefon` nennt je Drehbuch die Sprecher, die dort nur am Telefon zu hören sind (`{ "labor": ["ENGELHARDT"] }`); eine einzelne Zeile geht auch mit der Stimmung `[telefon]`.
 
 ```json
 { "title": "…", "subtitle": "…", "titleMusic": "titel",

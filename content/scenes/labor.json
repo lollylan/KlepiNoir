@@ -1,0 +1,31 @@
+{
+  "id": "labor",
+  "name": "Labor",
+  "bounds": [-2, -2, 2, 2],
+  "atmo": {"sky": "#050608", "fog": 0.004, "ambient": 0, "music": "praxis_tag", "ambience": "praxis_betrieb", "spiegel": {"material": ["linoleum"], "staerke": 0.55, "weich": 0.007}, "grade": {"saturation": 0.18, "contrast": 1.1, "exposure": 1.2}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [-0.75, 0.1], "dir": 90}, "empfang": {"pos": [-0.75, 0.1], "dir": 90}},
+  "onEnter": {"run": "betreten", "if": "!war_labor | neu_labor"},
+  "lightmap": {"map": "assets/models/schauplaetze/labor_licht.jpg", "scale": 10.6429},
+  "model": "assets/models/schauplaetze/labor.glb",
+  "parts": {"pens": "kapitel < 2"},
+  "varianten": [
+    {"if": "kapitel == 2", "atmo": {"music": "praxis_nacht", "ambience": "regen_innen", "grade": {"saturation": 0.12, "contrast": 1.14, "exposure": 0.8}}}
+  ],
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [1.42, 1.1, -1.7], "target": [0.35, 0.05, -0.2], "color": "#dcefff", "intensity": 11, "angle": 44, "dist": 0, "soft": 0.5},
+    {"type": "light", "kind": "point", "pos": [1.35, 0.35, -1.2], "color": "#dcefff", "intensity": 1.0, "dist": 0},
+    {"type": "light", "kind": "spot", "pos": [0, 3.2, 0.1], "target": [0, 0, 0.1], "color": "#eef4ff", "intensity": 11, "angle": 64, "dist": 0, "soft": 0.9, "if": "kapitel != 2"}
+  ],
+  "backen": {"lichter": [{"kind": "flaeche", "pos": [0, 3.2, 0], "target": [0, 0, 0], "size": [1.1, 0.28], "color": "#eef4ff", "intensity": 3.5}, {"kind": "flaeche", "pos": [0, 3.3, 0], "target": [0, 0, 0], "size": [3, 3], "color": "#cfe0f5", "intensity": 0.1}], "teile": []},
+  "hotspots": [
+    {"id": "kuehlschrank", "pos": [1.25, 0.5, -1.1], "label": "Medikamentenkühlschrank", "verb": "Ansehen"},
+    {"id": "liste", "pos": [-0.8, 0.55, 1.8], "label": "Klemmbrett", "verb": "Lesen"},
+    {"id": "drucker", "pos": [1.25, 0.5, 1.2], "label": "Drucker", "verb": "Ansehen"},
+    {"id": "arbeitsplatte", "pos": [-0.3, 0.6, -1.3], "label": "Arbeitsplatte", "verb": "Ansehen"},
+    {"id": "tuer", "pos": [-1.8, 0.6, 0], "label": "Empfang", "radius": 1.7, "to": "empfang", "spawn": "labor", "if": "kapitel != 2"}
+  ],
+  "npcs": [
+    {"id": "mila", "pos": [-0.6, 0.9], "dir": 120, "if": "kapitel == 2"}
+  ]
+}

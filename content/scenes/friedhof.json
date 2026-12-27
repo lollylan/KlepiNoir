@@ -1,0 +1,28 @@
+{
+  "id": "friedhof",
+  "name": "Hauptfriedhof",
+  "bounds": [-7, -5, 7, 5],
+  "atmo": {"sky": "#a9adb2", "fog": 0.022, "fogColor": "#9da1a6", "ambient": 0, "rain": true, "music": "friedhof", "ambience": "regen_aussen", "spiegel": {"material": ["kies"], "staerke": 0.7, "weich": 0.006, "pfuetzen": 1, "welle": 0.0016}, "grade": {"saturation": 0.1, "contrast": 1.12, "exposure": 0.86, "vignette": 0.7}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [0, 3.6], "dir": 180}},
+  "onEnter": {"run": "ankunft", "once": true},
+  "lightmap": {"map": "assets/models/schauplaetze/friedhof_licht.jpg", "scale": 1.3716},
+  "model": "assets/models/schauplaetze/friedhof.glb",
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [-9, 16, 7], "target": [0, 0, -0.5], "color": "#e6ebf2", "intensity": 260, "angle": 30, "dist": 0, "soft": 0.9}
+  ],
+  "backen": {"lichter": [], "welt": ["#ccd3dc", 0.62], "teile": []},
+  "hotspots": [
+    {"id": "sarg", "pos": [0, 0.5, -1.5], "label": "Sarg", "verb": "Ansehen"},
+    {"id": "kraenze", "pos": [-1.6, 0.4, -2.3], "label": "Kränze", "verb": "Lesen"},
+    {"id": "ausgang", "pos": [0, 0.6, 4.6], "label": "Milas Wagen", "verb": "Aufbrechen", "run": "fahrt#ziele", "radius": 1.7}
+  ],
+  "npcs": [
+    {"id": "wenning", "pos": [-2.6, -0.8], "dir": 60, "if": "kapitel == 3", "look": "wenning_trauer"},
+    {"id": "brandis", "pos": [2.6, -0.6], "dir": -60, "if": "kapitel == 3", "look": "brandis_trauer"},
+    {"id": "rottmann", "pos": [4.6, 1.6], "dir": -100, "if": "kapitel == 3"},
+    {"id": "engelhardt", "pos": [-5.2, 2.2], "dir": 90, "if": "kapitel == 3"},
+    {"id": "dana", "pos": [1.2, 2], "dir": 180, "if": "kapitel == 3", "look": "dana_trauer"},
+    {"id": "mila", "pos": [-0.9, 3.4], "dir": 160, "if": "kapitel == 3", "run": "fahrt#mila_tipp", "look": "mila_jacke"}
+  ]
+}

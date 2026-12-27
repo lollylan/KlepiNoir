@@ -1,0 +1,21 @@
+{
+  "music": null,
+  "ambience": "buero_hoch",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Unter einem Glasschreibtisch bei Nacht: Teppichkante, ein Stuhlbein, eine schlaffe Männerhand mit schwerer Uhr hängt reglos neben der Lehne; durch die Glasplatte verschwommen zwei Gläser und Stadtlichter",
+      "video": "assets/video/schuhe_1.mp4", "rate": 1.0, "image": "assets/img/cut/schuhe_1.jpg", "move": "in", "sfx": "aufzug_tuer",
+      "lines": [ { "speaker": "KLEPI", "text": "Die Aufzugtür. Schritte auf dem Teppich. Einer davon schleift." } ] },
+    { "note": "Derselbe Blickwinkel: am Bildrand erscheinen zwei braune Lederschuhe, alt und gepflegt, neu besohlt; der rechte Absatz ist schief abgelaufen; sie kommen näher und bleiben stehen",
+      "video": "assets/video/schuhe_2.mp4", "rate": 0.993, "image": "assets/img/cut/schuhe_2.jpg", "move": "right", "sfx": "schritt_wenning",
+      "lines": [ { "speaker": "KLEPI", "text": "Braunes Leder. Neu besohlt. Rechts der Absatz schief." } ] },
+    { "note": "Ganz nah: die Schuhspitzen zeigen genau auf die Kamera, einen halben Meter entfernt; ein Tropfen Regenwasser fällt von einer Schirmspitze auf den Teppich",
+      "video": "assets/video/schuhe_3.mp4", "rate": 1.0, "image": "assets/img/cut/schuhe_3.jpg", "move": "in", "dur": 4 },
+    { "note": "Die Schuhe drehen sich zur Wand, vor einem niedrigen offenen Tresor geht jemand in die Knie; man sieht nur Hosenbeine, eine Hand mit einem gefalteten Blatt, und den Boden einer ledernen Arzttasche",
+      "video": "assets/video/schuhe_4.mp4", "rate": 0.964, "image": "assets/img/cut/schuhe_4.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Er hat etwas vergessen. Er holt es. Er lässt sich Zeit dabei." } ] },
+    { "note": "Die Schuhe gehen zum Aufzug, der rechte Fuß zieht eine Spur im dicken Teppich; die Tür schließt sich, in der Glasfront daneben steht die angestrahlte Festung",
+      "video": "assets/video/schuhe_5.mp4", "rate": 1.0, "image": "assets/img/cut/schuhe_5.jpg", "move": "out", "sfx": "aufzug_tuer",
+      "lines": [ { "speaker": "KLEPI", "text": "Ich kenne Menschen von unten. Diesen kenne ich am längsten." } ] }
+  ]
+}

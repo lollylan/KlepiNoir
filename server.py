@@ -18,7 +18,12 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # viele Dateien auf einmal, sonst lehnt Windows Verbindungen ab
+    daemon_threads = True
+
+
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8431
     handler = partial(Handler, directory=str(Path(__file__).resolve().parent))
-    ThreadingHTTPServer(('127.0.0.1', port), handler).serve_forever()
+    Server(('127.0.0.1', port), handler).serve_forever()

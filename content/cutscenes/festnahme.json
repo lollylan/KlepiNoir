@@ -1,0 +1,16 @@
+{
+  "music": "festnahme",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Sprechzimmer bei Nacht aus Klepis Höhe: eine Frauenhand in dunklem Mantelärmel legt sich auf eine Schulter im weißen Kittel; Jalousiestreifen über beiden, keine Gesichter",
+      "video": "assets/video/festnahme_1.mp4", "rate": 0.941, "image": "assets/img/cut/festnahme_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Sie hat ihm keine Handschellen angelegt. Sie hat ihm die Hand auf die Schulter gelegt. Das war schlimmer." } ] },
+    { "note": "Die Stuckdecke eines Altbauzimmers, über die lautlos blaues Licht wandert; der Schatten der Jalousie zittert darin",
+      "video": "assets/video/festnahme_2.mp4", "rate": 1.0, "image": "assets/img/cut/festnahme_2.jpg", "move": "left", "dur": 4 },
+    { "note": "Graue Laufschuhe und schwarze Schnürstiefel gehen nebeneinander durch eine Tür hinaus, gesehen vom Boden; die Laufschuhe bleiben an der Schwelle einen Augenblick stehen",
+      "video": "assets/video/festnahme_3.mp4", "rate": 1.0, "image": "assets/img/cut/festnahme_3.jpg", "move": "out",
+      "lines": [ { "speaker": "KLEPI", "text": "An der Tür ist er stehen geblieben. Er hat sich nicht umgedreht." } ] },
+    { "note": "Ein leerer Patientenstuhl, über der Lehne des Arztstuhls dahinter ein weißer Kittel; ein Jalousiestreifen liegt quer über dem Sitz",
+      "video": "assets/video/festnahme_4.mp4", "rate": 1.0, "image": "assets/img/cut/festnahme_4.jpg", "move": "in", "dur": 4 }
+  ]
+}

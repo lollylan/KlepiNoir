@@ -1,0 +1,15 @@
+{
+  "music": "erinnerung",
+  "shots": [
+    { "title": "Zwei Jahre vorher, Februar", "dur": 2.5 },
+    { "note": "Ein Schlafzimmer im Altbau an einem Februarabend: Schnee am Fenster, eine Nachttischlampe, auf der Bettdecke eine sehr alte, magere Hand; kein Gesicht im Bild",
+      "video": "assets/video/kilian_1.mp4", "rate": 1.0, "image": "assets/img/cut/kilian_1.jpg", "move": "in",
+      "lines": [ { "speaker": "WENNING", "text": "Meinem Doktor Wenning, der mich gehen lässt, wenn ich ihn darum bitte." } ] },
+    { "note": "Eine lederne Arzttasche auf einem Stuhl neben dem Bett, offen; daneben eine zweite Hand, ruhig und gepflegt, die die alte Hand hält",
+      "video": "assets/video/kilian_2.mp4", "rate": 1.0, "image": "assets/img/cut/kilian_2.jpg", "move": "right",
+      "lines": [ { "speaker": "WENNING", "text": "Danke, dass ich nicht warten muss." } ] },
+    { "note": "Der Nachttisch: ein Glas Wasser, eine Lesebrille, ein Briefumschlag, an eine Wasserflasche gelehnt; die Lampe wird ausgeknipst, nur das Schneelicht vom Fenster bleibt",
+      "video": "assets/video/kilian_3.mp4", "rate": 1.0, "image": "assets/img/cut/kilian_3.jpg", "move": "out", "sfx": "lichtschalter",
+      "lines": [ { "speaker": "WENNING", "text": "Ludwig Kilian." } ] }
+  ]
+}

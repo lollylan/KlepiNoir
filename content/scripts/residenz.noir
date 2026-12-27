@@ -1,0 +1,50 @@
+# Haus Marienhöhe, Zimmer von Helga Wenning. Kapitel 4.
+
+=== ankunft
+KLEPI [gedanke]: Haus Marienhöhe, Zimmer vierzehn. Mila hat am Empfang gesagt, wir kommen von der Praxis. Das stimmt.
+KLEPI [gedanke]: Doktor Wenning ist nicht da. Er kommt jeden Abend um sieben, sagt die Schwester. Heute hat er abgesagt. Zum ersten Mal in vier Jahren.
+KLEPI [gedanke]: Im Sessel sitzt eine Frau mit einer Perlenkette über dem Nachthemd.
+@goal Sprich mit Frau Wenning. Und sieh dich im Zimmer um.
+
+=== nachttisch
+@if clue:heimrechnung -> nachttisch_wieder
+KLEPI [gedanke]: Der Nachttisch. Eine Schale Pralinen, ein Glas Wasser, ein Brief vom Haus. Mila liest ihn mir vor.
+MILA: Rechnung November. Pflegeplatz Wenning, Helga. Fünftausendvierhundert Euro.
+MILA: Rechnungsempfänger: Mainblick Wohnwert G m b H.
+@clue heimrechnung
+KLEPI [gedanke]: Herr Rottmann bezahlt das Zimmer, in dem ich stehe.
+
+=== nachttisch_wieder
+KLEPI [gedanke]: Pralinen. Sie hat keine angerührt. Sie wartet damit auf den netten Herrn.
+
+=== hochzeitsfoto
+KLEPI [gedanke]: Ein Hochzeitsfoto. Er ist groß und hält sich gerade. Sie lacht. Sie sehen aus wie Leute, denen nie etwas zustößt.
+
+=== helga
+HELGA: Sind Sie das Radio? Sie sind aber leise heute. {once}
+KLEPI: Guten Abend, Frau Wenning. Mein Name ist Klepi. {once}
+KLEPI [gedanke]: Keine Schuhe. Wollsocken, handgestrickt. Sie geht nirgends mehr hin. {once}
+@goto helga_fragen
+
+=== helga_fragen
+* Wie geht es Ihnen heute? -> he_geht {once}
+* Wer besucht Sie abends? -> he_herr {once}
+* Was macht Ihr Mann von Beruf? -> he_beruf {once}
+* Gute Nacht, Frau Wenning. -> END
+
+=== he_geht
+HELGA: Gut. Es ist Donnerstag. Am Donnerstag spielen sie Karten, und der Albrecht kommt spät.
+KLEPI [gedanke]: Es ist Montag. Ich berichtige sie nicht. Das lerne ich gerade.
+@goto helga_fragen
+
+=== he_herr
+HELGA: Ein netter Herr. Er bringt Pralinen.
+HELGA: Er weint im Auto. Er denkt, ich sehe es nicht.
+@goto helga_fragen
+
+=== he_beruf
+HELGA: Der Albrecht ist Doktor. Er geht abends zu den Leuten nach Hause.
+HELGA: Der Albrecht bringt allen die Spritze. Dann schlafen sie schön.
+@clue helga_satz
+KLEPI [gedanke]: Sie lächelt dabei. Sie weiß nicht, was sie sagt. Ich weiß es.
+@goto helga_fragen

@@ -1,0 +1,114 @@
+{
+ "brandis": {
+  "h": 1.83,
+  "aspekt": 0.3045
+ },
+ "brandis_mantel": {
+  "h": 1.36,
+  "aspekt": 0.5355
+ },
+ "brandis_sitz": {
+  "h": 1.36,
+  "aspekt": 0.4536
+ },
+ "brandis_epilog": {
+  "h": 1.36,
+  "aspekt": 0.5236
+ },
+ "brandis_trauer": {
+  "h": 1.95,
+  "aspekt": 0.4818
+ },
+ "wenning": {
+  "h": 1.86,
+  "aspekt": 0.3127
+ },
+ "wenning_trauer": {
+  "h": 2.05,
+  "aspekt": 0.4509
+ },
+ "wenning_nacht": {
+  "h": 1.86,
+  "aspekt": 0.3836
+ },
+ "wenning_sitz": {
+  "h": 1.38,
+  "aspekt": 0.5118
+ },
+ "mila": {
+  "h": 1.66,
+  "aspekt": 0.38
+ },
+ "mila_jacke": {
+  "h": 1.66,
+  "aspekt": 0.3182
+ },
+ "dana": {
+  "h": 1.7,
+  "aspekt": 0.2945
+ },
+ "dana_kai": {
+  "h": 1.7,
+  "aspekt": 0.3255
+ },
+ "dana_trauer": {
+  "h": 1.85,
+  "aspekt": 0.4464
+ },
+ "dana_boden": {
+  "h": 0.55,
+  "aspekt": 4.0
+ },
+ "engelhardt": {
+  "h": 1.74,
+  "aspekt": 0.3173
+ },
+ "engelhardt_sitz": {
+  "h": 1.36,
+  "aspekt": 0.44
+ },
+ "rottmann": {
+  "h": 1.8,
+  "aspekt": 0.47
+ },
+ "rottmann_sitz": {
+  "h": 1.38,
+  "aspekt": 0.5591
+ },
+ "henneberger": {
+  "h": 1.58,
+  "aspekt": 0.3145
+ },
+ "brueckner": {
+  "h": 1.72,
+  "aspekt": 0.34
+ },
+ "helga": {
+  "h": 1.22,
+  "aspekt": 0.5632
+ },
+ "warte_1": {
+  "h": 1.34,
+  "aspekt": 0.454
+ },
+ "warte_2": {
+  "h": 1.34,
+  "aspekt": 0.552
+ },
+ "warte_3": {
+  "h": 1.34,
+  "aspekt": 0.5229
+ },
+ "warte_4": {
+  "h": 1.34,
+  "aspekt": 0.5518
+ },
+ "warte_5": {
+  "h": 1.34,
+  "aspekt": 0.5955
+ },
+ "rottmann_tot": {
+  "h": 1.38,
+  "aspekt": 0.7366
+ }
+}

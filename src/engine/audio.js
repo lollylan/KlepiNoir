@@ -10,6 +10,7 @@ export function createAudio(settings) {
   let duck = 1;
   let voiceIndex = new Set();
   let ctx = null;
+  let surren = null, surrV = 0;
 
   loadOptionalJSON('assets/voice/index.json', []).then((list) => { voiceIndex = new Set(list); });
 
@@ -45,6 +46,17 @@ export function createAudio(settings) {
     } catch { /* kein Ton möglich */ }
   }
 
+  /** Stimme aus dem Hörer: schmales Band, leicht übersteuert. */
+  function hoerer(el) {
+    try {
+      ctx ??= new AudioContext();
+      const src = ctx.createMediaElementSource(el), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), ws = ctx.createWaveShaper(), g = ctx.createGain();
+      hp.type = 'highpass'; hp.frequency.value = 420; hp.Q.value = 0.9; lp.type = 'lowpass'; lp.frequency.value = 2900; lp.Q.value = 0.9;
+      ws.curve = Float32Array.from({ length: 256 }, (_, i) => Math.tanh((i / 128 - 1) * 2.2)); g.gain.value = 0.8;
+      src.connect(hp).connect(lp).connect(ws).connect(g).connect(ctx.destination);
+    } catch { /* dann eben ohne Filter */ }
+  }
+
   return {
     music: (id) => setLoop('music', id, 'music'),
     ambience: (id) => setLoop('ambience', id, 'ambience'),
@@ -56,7 +68,7 @@ export function createAudio(settings) {
     },
     hasVoice: (speaker, text) => voiceIndex.has(voicePath(speaker, text)),
     /** Spielt die Aufnahme einer Zeile. Das Promise endet mit der Aufnahme, sofort bei fehlender Datei. */
-    say(speaker, text) {
+    say(speaker, text, { telefon = false } = {}) {
       this.stopVoice();
       const key = voicePath(speaker, text);
       if (!voiceIndex.has(key)) return Promise.resolve(false);
@@ -66,9 +78,18 @@ export function createAudio(settings) {
         const done = (ok) => { if (voice?.el === el) voice = null; resolve(ok); };
         el.addEventListener('ended', () => done(true));
         el.addEventListener('error', () => done(false));
+        if (telefon) hoerer(el);
         voice = { el, done };
         el.play().catch(() => done(false));
       });
+    },
+    /** Leises Surren des Rollsockels, 0 bis 1 nach Tempo. */
+    rollen(v) {
+      surren ??= Object.assign(new Audio(url('assets/sfx/rollen.mp3')), { loop: true, volume: 0 });
+      surrV += ((v > 0.04 ? v : 0) - surrV) * 0.12;
+      if (surrV > 0.02 && surren.paused) surren.play().catch(() => {});
+      if (surrV <= 0.02 && !surren.paused) surren.pause();
+      surren.volume = Math.min(1, surrV * 0.16 * bus('sfx')); surren.playbackRate = 0.75 + surrV * 0.4;
     },
     stopVoice() { if (voice) { const v = voice; voice = null; v.el.pause(); v.done(false); } },
     /** Nach dem ersten Klick: vom Browser blockierte Schleifen starten. */

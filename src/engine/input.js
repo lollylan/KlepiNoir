@@ -2,7 +2,8 @@
 const MAP = {
   KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-  KeyE: 'use', Enter: 'use', Space: 'use',
+  KeyQ: 'turnL', KeyE: 'turnR',
+  KeyF: 'use', Enter: 'use', Space: 'use', KeyL: 'log',
   Tab: 'notebook', KeyN: 'notebook', Escape: 'pause', ShiftLeft: 'run', ShiftRight: 'run',
 };
 
@@ -17,9 +18,9 @@ export function createInput(canvas) {
     const a = MAP[e.code];
     if (!a) return;
     if (e.target.matches?.('input, select, textarea')) return;
-    const playing = ['play', 'notebook', 'dialogue', 'cutscene'].includes(document.body.dataset.mode);
+    const playing = ['play', 'notebook', 'dialogue', 'cutscene', 'log'].includes(document.body.dataset.mode);
     if (!playing && a !== 'pause') return; // Menüs bedient der Browser selbst
-    if (a === 'use' && e.target.closest?.('#notebook, #cutscene button')) return; // Knöpfe dort drückt der Browser
+    if (a === 'use' && e.target.closest?.('#notebook, #cutscene button, #log')) return; // Knöpfe dort drückt der Browser
     if (a === 'notebook' || a === 'use') e.preventDefault();
     if (!e.repeat) pressed.add(a);
     held.add(a);
@@ -27,7 +28,7 @@ export function createInput(canvas) {
   addEventListener('keyup', (e) => held.delete(MAP[e.code]));
   addEventListener('blur', () => held.clear());
 
-  canvas.addEventListener('pointerdown', (e) => { dragging = true; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; dragging = true; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointerup', () => { dragging = false; });
   canvas.addEventListener('pointercancel', () => { dragging = false; });
   canvas.addEventListener('pointermove', (e) => {
@@ -36,12 +37,17 @@ export function createInput(canvas) {
     look.y += e.movementY * 0.004;
   });
 
+  const touch = { x: 0, y: 0, run: false };
   return {
+    /** Touch-Steuerung (src/ui/touch.js) speist hier ein. */
+    touch, look, press: (a) => pressed.add(a),
     /** einmal pro Bild abholen */
     poll() {
       let x = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
       let y = (held.has('up') ? 1 : 0) - (held.has('down') ? 1 : 0);
-      let run = held.has('run');
+      let run = held.has('run') || touch.run;
+      x += touch.x; y += touch.y;
+      let turn = (held.has('turnR') ? 1 : 0) - (held.has('turnL') ? 1 : 0);
       const pad = navigator.getGamepads?.().find((p) => p?.connected);
       if (pad) {
         const dead = (v) => (Math.abs(v) < 0.18 ? 0 : v);
@@ -53,12 +59,13 @@ export function createInput(canvas) {
         if (hit(3)) pressed.add('notebook');
         if (hit(9)) pressed.add('pause');
         if (hit(12)) pressed.add('up'); if (hit(13)) pressed.add('down');
-        run ||= now[5] || now[7];
+        turn += (now[5] ? 1 : 0) - (now[4] ? 1 : 0);
+        run ||= now[7];
         padBefore = now;
       }
       const len = Math.hypot(x, y);
       if (len > 1) { x /= len; y /= len; }
-      const out = { x, y, run, lookX: look.x, lookY: look.y, pressed: new Set(pressed) };
+      const out = { x, y, run, turn, lookX: look.x, lookY: look.y, pressed: new Set(pressed) };
       pressed.clear(); look.x = 0; look.y = 0;
       return out;
     },

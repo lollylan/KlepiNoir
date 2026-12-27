@@ -1,8 +1,9 @@
 // Spielwelt: baut einen Schauplatz aus content/scenes/<id>.json (Bauteile und/oder ein GLB aus Blender),
 // verwaltet Kollision, Figuren und alles, womit Klepi etwas tun kann.
 import * as THREE from 'three';
-import { loadJSON, loadModel, loadTexture, fitToHeight } from '../engine/assets.js';
+import { loadJSON, loadModel, loadTexture, fitToHeight, url } from '../engine/assets.js';
 import { evalCond } from './script.js';
+import { createSpiegel, raumMaterial, ladeLichtkarte, lichtkegel, staub, figurBild, figurMaterial } from '../engine/licht.js';
 
 const rad = THREE.MathUtils.degToRad;
 const v3 = (a, y = 0) => (a.length === 2 ? new THREE.Vector3(a[0], y, a[1]) : new THREE.Vector3(...a));
@@ -49,10 +50,12 @@ export function createWorld(game) {
   const scene = new THREE.Scene();
   const blinds = blindsTexture();
   const glintMat = new THREE.SpriteMaterial({ map: glintTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.45 });
+  const spiegel = createSpiegel(game.renderer.three);
+  const pmrem = new THREE.PMREMGenerator(game.renderer.three);
   let cur = null;
 
   const fresh = (def) => ({
-    def, group: new THREE.Group(), colliders: [], occluders: [], targets: [], npcs: {}, flicker: [], mixers: [], billboards: [], rain: null,
+    def, group: new THREE.Group(), colliders: [], occluders: [], targets: [], npcs: {}, flicker: [], mixers: [], billboards: [], personen: [], rain: null, teile: [], staub: null, umgebung: null, zones: [], kegel: [],
   });
 
   function shadow(o) { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; }
@@ -115,13 +118,22 @@ export function createWorld(game) {
         if (it.kind === 'blinds') l.map = blinds;
       }
       l.position.copy(v3(it.pos));
-      if ((it.shadow ?? it.kind !== 'point') && game.settings.quality !== 'niedrig') {
+      if ((it.shadow ?? it.kind !== 'point') && game.settings.stufe !== 'niedrig') {
         l.castShadow = true;
-        l.shadow.mapSize.setScalar(game.settings.quality === 'hoch' ? 2048 : 1024);
+        l.shadow.mapSize.setScalar((game.settings.stufe === 'hoch' ? 2048 : 1024) / (it.kind === 'point' ? 2 : 1)); // Punktlampen rechnen sechs Karten je Bild
         l.shadow.bias = -0.0004; l.shadow.normalBias = 0.03;
       }
       if (it.flicker) cur.flicker.push({ l, base: l.intensity, amount: it.flicker, seed: Math.random() * 100 });
       return l;
+    },
+    strahl(it) { const m = lichtkegel(it); cur.kegel.push(m); return m; },
+    /** Unbeteiligte Person (Wartezimmer): nur Bild, kein Gespräch. */
+    async figur(it) {
+      const k = await person(it.look) ?? koerper(it.look); if (!k) return new THREE.Group();
+      const g = k.g; g.position.set(it.pos[0], 0, it.pos[1]);
+      if (k.person) { stellePerson(k, it); return g; }
+      cur.billboards.push({ g, dir: rad(it.dir ?? 0), grenze: rad(it.grenze ?? 50), phase: Math.random() * 6 });
+      return g;
     },
     neon(it) {
       const [w, h] = it.size ?? [2, 0.5];
@@ -155,6 +167,71 @@ export function createWorld(game) {
     },
   };
 
+  /** Person als 3D-Modell (assets/models/figuren.json). Fehlt es, bleibt es beim Bild. */
+  async function person(id) {
+    const p = game.data.figuren?.[id];
+    if (!p) return null;
+    try {
+      const { scene: model, animations } = await loadModel(`assets/models/figuren/${id}.glb`);
+      const h = p.h ?? game.data.koerper?.[id]?.h ?? 1.75;
+      model.traverse((m) => { if (m.isMesh) m.material = figurMaterial(m.material); });
+      return { g: shadow(fitToHeight(model, h, p.turn ?? 0)), h, person: true, sitzt: p.sitzt, model, animations };
+    } catch (e) { console.info(`3D-Figur ${id} fehlt, Bild statt Modell.`, e.message); return null; }
+  }
+
+  function stellePerson(k, def) {
+    const p = { g: k.g, ziel: rad(def.dir ?? 0), fest: k.sitzt || def.fixed, atmet: !k.animations.length, phase: Math.random() * 6 };
+    k.g.rotation.y = p.ziel;
+    if (k.animations.length) {
+      const mx = new THREE.AnimationMixer(k.model), a = mx.clipAction(k.animations[0]);
+      a.play(); a.time = Math.random() * a.getClip().duration; // nicht alle im Gleichtakt
+      cur.mixers.push(mx);
+    }
+    cur.personen.push(p);
+    return p;
+  }
+
+  function koerper(id) {
+    const k = game.data.koerper?.[id];
+    if (!k) return null;
+    return { g: figurBild(loadTexture(`assets/img/figuren/koerper/${id}.webp`), k.h, k.aspekt), h: k.h };
+  }
+
+  /** Raum aus Blender: Lichtkarte anlegen, Bilder und Leuchtstärken der Tageszeit setzen, Teile nach Bedingung merken. */
+  async function richteRaumEin(model, def) {
+    const licht = def.lightmap ? { map: await ladeLichtkarte(def.lightmap.map), scale: def.lightmap.scale * (def.lightmap.staerke ?? 1) } : null;
+    if (licht) cur.lichtkarte = licht.map;
+    const boden = new Set(def.atmo?.spiegel?.material ?? []);
+    spiegel.setze(game.settings.stufe === 'niedrig' ? null : def.atmo?.spiegel);
+    const fertig = new Map(), warten = [];
+    const anpassen = (m, mitLicht) => {
+      const key = `${m.uuid}${mitLicht}`;
+      if (fertig.has(key)) return fertig.get(key);
+      const d = def.material?.[m.name] ?? {}, sp = boden.has(m.name);
+      const n = mitLicht || sp ? raumMaterial(m, mitLicht ? licht : null, sp ? spiegel : null) : m.clone();
+      if (d.glow !== undefined) n.emissiveIntensity = m.emissiveIntensity * d.glow;
+      if (d.rough !== undefined) n.roughness = d.rough;
+      if (d.color) n.color.set(d.color);
+      if (d.image) warten.push(new THREE.TextureLoader().loadAsync(url(d.image)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; if (n.emissiveMap) n.emissiveMap = t; else n.map = t; n.needsUpdate = true; }).catch(() => {}));
+      for (const k of ['map', 'normalMap']) if (n[k]) n[k].anisotropy = 8;
+      if (n.name === 'glas') { n.depthWrite = false; n.envMapIntensity = 1.6; }
+      fertig.set(key, n);
+      return n;
+    };
+    for (const o of [...model.children]) {
+      const teil = o.name.startsWith('teil_') ? o.name.slice(5) : null;
+      if (teil) cur.teile.push({ o, if: def.parts?.[teil] });
+      if (o.name.startsWith('sicht')) { o.visible = false; o.traverse((m) => { if (m.isMesh) cur.occluders.push(m); }); continue; }
+      const wirft = !/^(himmel|scheibe|glas)/.test(o.name);
+      o.traverse((m) => {
+        if (!m.isMesh || o.name.startsWith('col_')) return;
+        m.castShadow = wirft; m.receiveShadow = o.name !== 'himmel';
+        m.material = anpassen(m.material, Boolean(licht && o.name === 'raum' && m.geometry.attributes.uv1));
+      });
+    }
+    await Promise.all(warten);
+  }
+
   /** Namen im GLB aus Blender: col_* = unsichtbare Kollision, hot_<id>/npc_<id>/spawn_<id> = Positionen. */
   function readModelMarkers(root, def) {
     root.updateMatrixWorld(true);
@@ -165,6 +242,8 @@ export function createWorld(game) {
       if (kind === 'col') {
         box.setFromObject(o); const s = box.getSize(new THREE.Vector3()); box.getCenter(p);
         boxCollider(p.x, p.z, s.x, s.z); o.visible = false;
+        const teil = id.match(/^teil_(.+)__\d+$/); // gehört zu einem schaltbaren Teil
+        if (teil) cur.teile.push({ c: cur.colliders.at(-1), if: def.parts?.[teil[1]] });
       } else if (kind === 'hot' || kind === 'npc' || kind === 'spawn') {
         o.getWorldPosition(p);
         const list = kind === 'hot' ? def.hotspots : kind === 'npc' ? def.npcs : null;
@@ -180,8 +259,10 @@ export function createWorld(game) {
   async function addNpc(n) {
     const ch = game.data.characters[n.character ?? n.id] ?? {};
     let body, billboard = false;
+    const kb = await person(n.look ?? n.id) ?? koerper(n.look ?? n.id);
+    if (kb) { body = kb.g; billboard = !kb.person; }
     try {
-      if (ch.model) body = shadow(fitToHeight((await loadModel(ch.model)).scene, ch.height ?? 1.75, ch.turn ?? 0));
+      if (!body && ch.model) body = shadow(fitToHeight((await loadModel(ch.model)).scene, ch.height ?? 1.75, ch.turn ?? 0));
     } catch (e) { console.info(`Modell für ${n.id} fehlt, Platzhalter.`, e.message); }
     if (!body && ch.billboard) {
       const h = ch.height ?? 1.75;
@@ -193,16 +274,18 @@ export function createWorld(game) {
     body.position.set(n.pos[0], 0, n.pos[1]);
     body.rotation.y = rad(n.dir ?? 0);
     cur.group.add(body);
-    if (billboard) cur.billboards.push(body);
-    const collider = { x: n.pos[0], z: n.pos[1], r: 0.35 };
+    const p3 = kb?.person ? stellePerson(kb, n) : null;
+    if (billboard) cur.billboards.push({ g: body, dir: rad(n.dir ?? 0), grenze: rad(n.grenze ?? (n.fixed ? 50 : 180)), phase: Math.random() * 6 });
+    const hoehe = n.blick ?? (kb?.h ?? ch.height ?? 1.75) * 0.88;
+    const collider = { x: n.pos[0], z: n.pos[1], r: n.r ?? 0.32 };
     cur.colliders.push(collider);
     const target = {
-      kind: 'npc', id: n.id, def: n, object: body, collider,
-      pos: new THREE.Vector3(n.pos[0], (ch.height ?? 1.75) * 0.85, n.pos[1]),
+      kind: 'npc', id: n.id, def: n, object: body, collider, person: p3,
+      pos: new THREE.Vector3(n.pos[0], hoehe, n.pos[1]),
       radius: n.radius ?? 1.8, label: n.label ?? ch.name ?? n.id, verb: n.verb ?? 'Ansprechen', active: true,
     };
     cur.targets.push(target);
-    cur.npcs[n.id] = target;
+    (cur.npcs[n.id] ??= []).push(target);
   }
 
   function addHotspot(h) {
@@ -232,8 +315,10 @@ export function createWorld(game) {
   function dispose() {
     if (!cur) return;
     scene.remove(cur.group);
+    scene.environment = null; cur.umgebung?.dispose(); cur.lichtkarte?.dispose();
     cur.group.traverse((o) => {
       o.geometry?.dispose?.();
+      o.skeleton?.dispose();
       if (o.isLight) o.shadow?.map?.dispose?.();
     });
     cur = null;
@@ -243,29 +328,58 @@ export function createWorld(game) {
     scene,
     get def() { return cur?.def; },
     get occluders() { return cur?.occluders ?? []; },
+    /** Modell und Lichtkarte im Voraus holen, damit der Wechsel später kurz ist. */
+    async preload(id) {
+      try {
+        const def = await loadJSON(`content/scenes/${id}.json`);
+        if (def.model) await loadModel(def.model);
+        if (def.lightmap) new Image().src = url(def.lightmap.map);
+        for (const n of def.npcs ?? []) if (!await person(n.look ?? n.id)) koerper(n.look ?? n.id);
+      } catch { /* beim echten Laden zeigt sich, was fehlt */ }
+    },
     async load(id) {
       const def = structuredClone(await loadJSON(`content/scenes/${id}.json`));
+      const st = game.state.get();
+      for (const v of def.varianten ?? []) if (evalCond(v.if, st)) { def.atmo = { ...def.atmo, ...v.atmo }; if (v.lightmap) def.lightmap = { ...def.lightmap, ...v.lightmap }; }
       dispose();
       cur = fresh(def);
       const a = def.atmo ?? {};
       scene.background = new THREE.Color(a.sky ?? '#050608');
       scene.fog = a.fog === false ? null : new THREE.FogExp2(a.fogColor ?? a.sky ?? '#050608', a.fog ?? 0.035);
       cur.group.add(new THREE.HemisphereLight(a.ambientSky ?? '#5a6a85', a.ambientGround ?? '#15120e', a.ambient ?? 0.25));
+      if (!def.model) spiegel.setze(null);
       if (def.model) {
         const { scene: model } = await loadModel(def.model);
-        cur.group.add(shadow(model));
+        cur.group.add(model);
+        await richteRaumEin(model, def);
         readModelMarkers(model, def);
       }
       for (const it of def.build ?? []) {
         const make = BUILD[it.type];
         if (!make) { console.warn(`Unbekanntes Bauteil "${it.type}" in ${id}`); continue; }
-        try { cur.group.add(await make(it)); } catch (e) { console.warn(`Bauteil ${it.type} in ${id}:`, e.message); }
+        try { const o = await make(it); if (it.if) cur.teile.push({ o, if: it.if }); cur.group.add(o); } catch (e) { console.warn(`Bauteil ${it.type} in ${id}:`, e.message); }
       }
       for (const n of def.npcs ?? []) await addNpc(n);
       for (const h of def.hotspots ?? []) addHotspot(h);
+      if (a.staub) { cur.staub = staub(a.staub, glintMat.map); cur.group.add(cur.staub.p); }
+      cur.zones = (def.zones ?? []).map((z) => ({ ...z }));
       if (a.rain) { cur.rain = makeRain(); cur.group.add(cur.rain.lines); }
       scene.add(cur.group);
       api.refresh();
+      if (def.model && a.umgebung !== false) { // Raum einmal rundum aufnehmen: Glanz auf Böden, Licht auf Figuren
+        const weg = [...cur.billboards.map((b) => b.g), ...cur.personen.map((p) => p.g), ...cur.targets.map((t) => t.object).filter(Boolean), ...cur.kegel];
+        const an = weg.map((o) => o.visible); weg.forEach((o) => { o.visible = false; });
+        const spieler = game.player?.root; if (spieler) spieler.visible = false;
+        const nebel = scene.fog; scene.fog = null;
+        const s0 = spiegel.uniforms.spiegelStaerke.value; spiegel.uniforms.spiegelStaerke.value = 0;
+        const b = def.bounds ?? [0, 0, 0, 0], m = a.umgebungPunkt ?? [(b[0] + b[2]) / 2, 1.0, (b[1] + b[3]) / 2];
+        cur.umgebung = pmrem.fromScene(scene, 0.03, 0.05, 90, { size: 128, position: new THREE.Vector3(...m) });
+        game.renderer.three.setRenderTarget(null);
+        spiegel.uniforms.spiegelStaerke.value = s0;
+        scene.fog = nebel; if (spieler) spieler.visible = true;
+        weg.forEach((o, i) => { o.visible = an[i]; });
+        scene.environment = cur.umgebung.texture; scene.environmentIntensity = a.umgebungStaerke ?? 1;
+      }
       return def;
     },
     /** Nach jeder Änderung am Spielstand: Was die Bedingung nicht erfüllt, verschwindet. */
@@ -276,6 +390,7 @@ export function createWorld(game) {
         t.active = evalCond(t.def.if, st);
         if (t.kind === 'npc') { t.object.visible = t.active; t.collider.off = !t.active; }
       }
+      for (const t of cur.teile) { const an = evalCond(t.if, st); if (t.o) t.o.visible = an; else t.c.off = !an; }
     },
     spawn(name) {
       const s = cur.def.spawns?.[name] ?? cur.def.spawns?.default ?? { pos: [0, 0] };
@@ -320,8 +435,22 @@ export function createWorld(game) {
       }
       return best;
     },
-    npc: (id) => cur?.npcs[id],
-    target: (id) => cur?.targets.find((t) => t.id === id),
+    npc: (id) => cur?.npcs[id]?.find((t) => t.active),
+    target: (id) => cur?.targets.find((t) => t.id === id && t.active) ?? cur?.targets.find((t) => t.id === id),
+    /** Zone, die Klepi gerade betritt und die noch nicht gelaufen ist. */
+    zone(p) {
+      const st = game.state.get();
+      return cur?.zones.find((z) => {
+        const [x0, z0, x1, z1] = z.rect, key = z.run.includes('#') ? z.run : `${cur.def.id}#${z.run}`;
+        const drin = p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1, neu = drin && !z.drin;
+        z.drin = drin;
+        return neu && evalCond(z.if, st) && !(z.once !== false && st.seen.includes(key));
+      });
+    },
+    /** Stehende Person wendet sich jemandem zu. */
+    wendeZu(t, p) { if (!t.person.fest) t.person.ziel = Math.atan2(p.x - t.pos.x, p.z - t.pos.z); },
+    figuren: () => (cur ? [...cur.billboards, ...cur.personen] : []).filter((b) => b.g.visible).map((b) => [b.g.position.x, b.g.position.z]),
+    vorRender(camera, time) { if (cur) spiegel.render(scene, camera, time, cur.targets.filter((t) => t.kind === 'hotspot' && t.object?.visible).map((t) => t.object)); },
     update(dt, time, playerPos, camera) {
       if (!cur) return;
       for (const m of cur.mixers) m.update(dt);
@@ -336,7 +465,18 @@ export function createWorld(game) {
         t.object.visible = t.active && d < 5;
         t.object.scale.setScalar(0.07 + Math.sin(time * 2.2 + t.pos.x) * 0.02); // Pulsieren über die Größe
       }
-      for (const b of cur.billboards) b.rotation.y = Math.atan2(camera.position.x - b.position.x, camera.position.z - b.position.z);
+      for (const b of cur.billboards) {
+        const zu = Math.atan2(camera.position.x - b.g.position.x, camera.position.z - b.g.position.z);
+        const d = Math.atan2(Math.sin(zu - b.dir), Math.cos(zu - b.dir));
+        b.g.rotation.y = b.dir + THREE.MathUtils.clamp(d, -b.grenze, b.grenze);
+        b.g.scale.set(1, 1 + Math.sin(time * 1.5 + b.phase) * 0.0022, 1); // Atem
+      }
+      for (const p of cur.personen) {
+        const d = p.ziel - p.g.rotation.y;
+        p.g.rotation.y += Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 4));
+        if (p.atmet) p.g.scale.y = 1 + Math.sin(time * 1.5 + p.phase) * 0.0022;
+      }
+      cur.staub?.update(dt, time);
       if (cur.rain) {
         const { lines, seeds, pos } = cur.rain;
         seeds.forEach((s, i) => {

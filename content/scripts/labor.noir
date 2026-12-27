@@ -1,0 +1,167 @@
+# Labor. Kapitel 1 (Kür), Kapitel 2 (Schluss: der leere Kühlschrank), Kapitel 4 (Druckprotokoll).
+
+=== betreten
+@if neu_labor -> k2_nacht
+@set war_labor
+KLEPI [gedanke]: Das Labor. Hier riecht es nach Desinfektion, sagt Mila. Ich nehme es ihr ab.
+
+=== k2_nacht
+@set neu_labor = false
+KLEPI [gedanke]: Halb zwölf. Die Praxis ist dunkel. Im Labor brennt ein Licht, das keiner angemacht hat.
+KLEPI [gedanke]: Der Kühlschrank. Die Tür steht einen Spalt offen. Wie immer.
+@goal Sieh in den Kühlschrank.
+
+# ---------- Umsehen ----------
+
+=== kuehlschrank
+@if kapitel == 2 -> kuehl_k2
+@if kapitel >= 3 -> kuehl_spaeter
+KLEPI [gedanke]: Der Medikamentenkühlschrank. Jemand hat die Tür nicht ganz zugedrückt. Das Licht brennt.
+KLEPI [gedanke]: Oben Impfstoffe. Ganz unten, auf meiner Höhe, ein Beutel mit Aufkleber: Rückgabe, zur Entsorgung. Zwei Insulinpens.
+
+=== kuehl_k2
+KLEPI [gedanke]: Oben Impfstoffe. Unten, auf meiner Höhe, das Fach für die Rückgaben.
+KLEPI [gedanke]: Es ist leer. Kein Beutel. Keine Pens.
+KLEPI [gedanke]: An der Wand hängt Frau Hennebergers Liste. Letzter Eintrag: zwei Insulinpens, unterstes Fach. Kein Abgang.
+@clue altmedikamente
+@clue insulin_fehlt
+KLEPI [gedanke]: Ich rolle seit achtzehn Monaten an diesem Kühlschrank vorbei.
+@goal Sprich mit Mila. Sie hat die Akten der vier geholt.
+
+=== kuehl_spaeter
+KLEPI [gedanke]: Das unterste Fach ist leer. Die Kripo hat es fotografiert.
+
+=== liste
+KLEPI [gedanke]: Ein Klemmbrett. Es hängt tief, Frau Henneberger ist nicht groß.
+KLEPI [gedanke]: Zurückgegebene Medikamente Verstorbener. Datum, Name, Stückzahl, Handzeichen. Letzter Eintrag: zwei Insulinpens, Kühlschrank, unterstes Fach.
+@clue altmedikamente
+
+=== drucker
+@if kapitel == 4 -> drucker_k4
+KLEPI [gedanke]: Der Drucker. Er merkt sich jeden Auftrag. Das haben wir gemeinsam.
+
+=== drucker_k4
+@if clue:druckprotokoll -> drucker_wieder
+KLEPI [gedanke]: Der Drucker. Er merkt sich jeden Auftrag.
+KLEPI: Mila. Kann er sagen, was er gedruckt hat?
+MILA: Da gibt es ein Menü. Auftragsliste. Warte. Das sind Hunderte.
+MILA: Anamnese Sozial, Sommer M. Anamnese Sozial, Dürr H. Anamnese Sozial, Pfeuffer I. Immer dasselbe Formular.
+KLEPI: Wann?
+MILA: Dienstag, achtzehn Uhr vierzig. Donnerstag, neunzehn Uhr fünf. Dienstag. Donnerstag. Dienstag. Einundvierzig Mal. Nie an einem anderen Tag.
+@clue druckprotokoll
+KLEPI [gedanke]: Am Dienstagabend lief hinter einer angelehnten Tür ein Drucker. Ich wollte nicht stören.
+
+=== drucker_wieder
+KLEPI [gedanke]: Einundvierzig Mal. Dienstag und Donnerstag. Nie an einem anderen Tag.
+
+=== arbeitsplatte
+KLEPI [gedanke]: Die Arbeitsplatte. Röhrchen, Stauschlauch, Pflaster. Alles zwanzig Zentimeter über mir.
+
+# ---------- Mila, Donnerstagnacht ----------
+
+=== mila
+@if !clue:insulin_fehlt -> mila_l_frueh
+@if clue:vier_scheine -> mila_l_anruf
+MILA: Ich habe die vier Akten gezogen. Kilian, Pfeuffer, Dürr, Sommer.
+MILA: In jeder liegt der Durchschlag von der Todesbescheinigung. Natürlicher Tod. Natürlicher Tod. Natürlicher Tod. Natürlicher Tod.
+MILA [leise]: Und unten steht immer derselbe Name.
+KLEPI: Doktor Brandis.
+@clue vier_scheine
+MILA: Das heißt nichts. Er ist der Hausarzt. Wer soll denn sonst unterschreiben?
+KLEPI [gedanke]: Das ist eine gute Frage. Ich stelle sie mir nicht. Noch nicht.
+@goto mila_l_anruf
+
+=== mila_l_frueh
+MILA: Schau du in den Kühlschrank. Ich traue mich nicht.
+
+=== mila_l_anruf
+MILA: Du hast die Karte von der Kommissarin. Ich wähle. Oder?
+* Erst sage ich es dem Doktor. -> k2_warnen {if !k2_gewarnt & !k2_nicht_gewarnt}
+* Wähl ihre Nummer. Dem Doktor sage ich nichts. -> k2_nicht_warnen {if !k2_gewarnt & !k2_nicht_gewarnt}
+* Wähl die Nummer der Kommissarin. -> k2_engelhardt {if k2_gewarnt | k2_nicht_gewarnt}
+* Noch nicht. Ich muss nachdenken. -> END
+
+=== k2_warnen
+@set vertrauen += 1
+@set k2_gewarnt
+MILA: Er geht nicht ran. Mailbox.
+KLEPI: Herr Doktor, hier ist Klepi. Im Kühlschrank fehlen zwei Insulinpens. Auf vier Totenscheinen steht Ihr Name. Ich rufe jetzt die Kriminalpolizei an.
+KLEPI: Ich wollte, dass Sie es von mir hören.
+MILA [leise]: Das war anständig.
+KLEPI [gedanke]: Es war das Einzige, was ich für ihn tun konnte. Es war nicht viel.
+@goto k2_engelhardt
+
+=== k2_nicht_warnen
+@set k2_nicht_gewarnt
+KLEPI [gedanke]: Dana hat gesagt: Sag es ihm nicht. Ich sage es ihm nicht.
+@goto k2_engelhardt
+
+=== k2_engelhardt
+ENGELHARDT: Engelhardt. Es ist kurz vor Mitternacht.
+KLEPI: Hier ist Klepi. Sie sagten, ich soll anrufen, wenn ich mehr habe als einen Namen in einem Protokoll.
+ENGELHARDT: Dann legen Sie los. Ich will keinen einzelnen Hinweis. Ich will zwei Dinge, die zusammen etwas bedeuten.
+@goal Leg der Kommissarin vor, was du im Notizbuch verknüpft hast.
+@goto k2_eng_fragen
+
+=== k2_eng_fragen
+? schluss_insulin -> k2_eng_reicht
+? schluss_serie -> k2_eng_reicht
+? schluss_unterzucker -> k2_halb_a
+? schluss_arztbesuch -> k2_halb_b
+? schluss_muster -> k2_halb_c
+? * -> k2_eng_einzel
+* Ich rufe zurück. -> k2_eng_auflegen
+
+=== k2_halb_a
+@set k2_halb += 1 {once}
+KLEPI: Frau Sommer war nass geschwitzt und hatte keine Zuckerkrankheit. Das ist ein Unterzucker.
+ENGELHARDT: Ein Unterzucker. Bei einer Vierundachtzigjährigen. Weiter.
+@goto k2_halb_pruefen
+
+=== k2_halb_b
+@set k2_halb += 1 {once}
+KLEPI: Um halb neun war ein Arzt bei ihr. Es stand im Kalender, der Nachbar hat ihn gehört. Das Kalenderblatt hat jemand herausgerissen.
+ENGELHARDT: Herausgerissen. Weiter.
+@goto k2_halb_pruefen
+
+=== k2_halb_c
+@set k2_halb += 1 {once}
+KLEPI: Vier Leute haben zusammen Karten gespielt. Drei haben ihre Wohnung an dieselbe Firma verkauft und sind tot. Die Vierte wollte nicht.
+ENGELHARDT: Das ist ein Muster. Ein Muster ist noch keine Tat. Weiter.
+@goto k2_halb_pruefen
+
+=== k2_halb_pruefen
+@if k2_halb >= 2 -> k2_eng_reicht
+ENGELHARDT: Das ist die eine Hälfte. Ich warte auf die andere.
+@goto k2_eng_fragen
+
+=== k2_eng_einzel
+ENGELHARDT: Das ist ein Hinweis. Ich brauche einen Zusammenhang.
+@goto k2_eng_fragen
+
+=== k2_eng_auflegen
+ENGELHARDT: Dann denken Sie. Ich bin wach.
+
+=== k2_eng_reicht
+ENGELHARDT: Sagen Sie das noch einmal. Alles. Langsam.
+KLEPI: Frau Sommer ist an einem Unterzucker gestorben. Sie war keine Diabetikerin. Am Abend war ein Arzt bei ihr. In unserer Praxis fehlt Insulin. Und sie ist die Vierte.
+ENGELHARDT: Die Vierte.
+ENGELHARDT [leise]: Auf dem Schein steht natürlich. Auf dem Schein stand schon einmal natürlich.
+ENGELHARDT: Frau Sommer wird am Freitag eingeäschert. In Bayern steht davor eine zweite Leichenschau. Diesmal sieht einer hin. Dafür sorge ich.
+ENGELHARDT: Und, Klepi. Wer hat die vier Scheine unterschrieben?
+KLEPI [gedanke]: Ich kann nicht lügen.
+KLEPI: Doktor Brandis.
+ENGELHARDT: Gute Nacht.
+@goto k2_ende
+
+=== k2_ende
+@fade aus
+@wait 1
+KLEPI [gedanke]: Mila ist gegangen. Ich bin vor dem Kühlschrank stehen geblieben.
+KLEPI [gedanke]: Das Licht fällt auf das leere Fach und auf mich. Wir gehören beide zum Inventar.
+KLEPI [gedanke]: Die Waffe kam von hier. Der Name auf den Scheinen auch.
+@set kapitel = 3
+@save
+@chapter k3
+@cutscene trauerfeier
+@scene friedhof default

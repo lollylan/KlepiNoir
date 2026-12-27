@@ -1,0 +1,18 @@
+{
+  "music": "thema",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Das Karree am Mainsteig an einem trockenen Morgen, zum ersten Mal ohne Regen; blasse Sonne auf den Gründerzeitfassaden, ein Fenster im dritten Stock steht offen, eine neue Gardine weht",
+      "video": "assets/video/abspann_1.mp4", "rate": 0.913, "image": "assets/img/cut/abspann_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Am Mittwoch hat es aufgehört zu regnen. Keiner hat es erwartet." } ] },
+    { "note": "Ein Kartentisch in einer leeren Küche, vier Stühle, auf dem Tisch ein Stapel Karten; Morgenlicht durch das Fenster",
+      "video": "assets/video/abspann_2.mp4", "rate": 0.935, "image": "assets/img/cut/abspann_2.jpg", "move": "right",
+      "lines": [ { "speaker": "KLEPI", "text": "Die Häuser am Mainsteig bleiben stehen. Die vier Stühle auch. Herr Brückner sagt, er sucht drei neue Spieler." } ] },
+    { "note": "Das Messingschild der Praxis im Tageslicht, frisch geputzt; in der Spiegelung geht jemand in weißen Turnschuhen vorbei, ein Schnürsenkel offen",
+      "video": "assets/video/abspann_3.mp4", "rate": 0.949, "image": "assets/img/cut/abspann_3.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Ich stelle weiter die Fragen, bevor der Doktor kommt. Es sind dieselben wie vorher. Ich warte jetzt nur länger auf die Antwort." } ] },
+    { "title": "Klepi Noir", "dur": 4 },
+    { "title": "Geschichte, Bilder, Stimmen und Musik: lokal erzeugt in Würzburg", "dur": 4 },
+    { "title": "Alle Figuren und Ereignisse sind erfunden.", "dur": 4 }
+  ]
+}

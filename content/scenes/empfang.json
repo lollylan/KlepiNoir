@@ -1,0 +1,44 @@
+{
+  "id": "empfang",
+  "name": "Empfang und Wartezimmer",
+  "bounds": [-4.5, -3.5, 4.5, 3.5],
+  "atmo": {"sky": "#8a8f96", "fog": 0.004, "ambient": 0, "music": "praxis_tag", "ambience": "praxis_betrieb", "spiegel": {"material": ["linoleum"], "staerke": 0.55, "weich": 0.007}, "grade": {"saturation": 0.24, "contrast": 1.1, "exposure": 0.74}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [0, 1.9], "dir": 180}, "sprechzimmer": {"pos": [-3.2, 1.3], "dir": 90}, "labor": {"pos": [3.1, -1.2], "dir": -90}, "wenning_zimmer": {"pos": [2.5, -2.1], "dir": 0}},
+  "onEnter": {"run": "betreten", "if": "!war_empfang | neu_empfang"},
+  "lightmap": {"map": "assets/models/schauplaetze/empfang_licht.jpg", "scale": 3.308},
+  "model": "assets/models/schauplaetze/empfang.glb",
+  "parts": {"stuehle": "kapitel != 4", "stuehle_hoch": "kapitel == 4", "schirm": "kapitel == 1", "karte": "kapitel == 6"},
+  "material": {"bild_strasse_nacht_.5": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 2.6}, "bild_strasse_nacht_.35": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 3.6}},
+  "varianten": [
+    {"if": "kapitel == 4", "atmo": {"music": "praxis_nacht", "ambience": "regen_innen", "grade": {"saturation": 0.12, "contrast": 1.12, "exposure": 0.62}}}
+  ],
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [9.8, 5.6, 4.0], "target": [1.4, 0.3, 0.6], "color": "#fff0d8", "intensity": 240, "angle": 17, "dist": 0, "soft": 0.35},
+    {"type": "light", "kind": "spot", "pos": [-1.8, 3.2, 0.2], "target": [-1.8, 0, 0.1], "color": "#fff2dc", "intensity": 20, "angle": 66, "dist": 0, "soft": 0.9, "if": "kapitel != 4"},
+    {"type": "light", "kind": "spot", "pos": [1.9, 3.2, 0.5], "target": [1.9, 0, 0.8], "color": "#fff2dc", "intensity": 16, "angle": 66, "dist": 0, "soft": 0.9, "shadow": false, "if": "kapitel != 4"},
+    {"type": "neon", "text": "A", "pos": [7.2, 2.45, 2.1], "rot": -90, "size": [0.95, 1.1], "color": "#ff3226", "intensity": 1, "glow": 1.5},
+    {"type": "figur", "look": "warte_1", "pos": [2.35, 3.12], "dir": 180, "if": "kapitel == 1"},
+    {"type": "figur", "look": "warte_2", "pos": [4.08, 0.8], "dir": -90, "if": "kapitel == 1"},
+    {"type": "figur", "look": "warte_3", "pos": [4.08, 2.0], "dir": -90, "if": "kapitel == 1"},
+    {"type": "figur", "look": "warte_4", "pos": [-2.55, 3.12], "dir": 180, "if": "kapitel == 1"},
+    {"type": "figur", "look": "warte_5", "pos": [-3.75, 3.12], "dir": 180, "if": "kapitel == 1"}
+  ],
+  "backen": {"lichter": [{"kind": "flaeche", "pos": [4.3, 1.8, 1.4], "target": [0, 1, 1.4], "size": [2.4, 1.8], "color": "#dbe4f2", "intensity": 9}, {"kind": "flaeche", "pos": [-1.8, 3.2, 0.4], "target": [-1.8, 0, 0.4], "size": [1.2, 0.3], "color": "#fff3e0", "intensity": 7}, {"kind": "flaeche", "pos": [1.9, 3.2, 0.4], "target": [1.9, 0, 0.4], "size": [1.2, 0.3], "color": "#fff3e0", "intensity": 6}, {"kind": "flaeche", "pos": [0, 3.3, 0], "target": [0, 0, 0], "size": [7, 5], "color": "#f3efe6", "intensity": 0.35}], "teile": ["stuehle"]},
+  "hotspots": [
+    {"id": "anlage", "pos": [-0.9, 1, -1.15], "label": "Telefonanlage", "verb": "Ansehen"},
+    {"id": "dienstplan", "pos": [-3.6, 1, -3.3], "label": "Dienstplan", "verb": "Ansehen"},
+    {"id": "schirmstaender", "pos": [0.9, 0.5, 3.1], "label": "Schirmständer", "verb": "Ansehen"},
+    {"id": "stuehle", "pos": [2.8, 0.5, 2.4], "label": "Wartezimmer", "verb": "Ansehen"},
+    {"id": "karte", "pos": [-2.6, 0.8, -1.15], "label": "Karte am Tresen", "verb": "Lesen", "if": "kapitel == 6"},
+    {"id": "haustuer", "pos": [0, 0.6, 3.25], "label": "Treppenhaus", "verb": "Ansehen", "radius": 1.7},
+    {"id": "tuer_sprechzimmer", "pos": [-4.25, 0.6, 1.5], "label": "Sprechzimmer eins", "radius": 1.7, "to": "sprechzimmer", "spawn": "empfang"},
+    {"id": "tuer_labor", "pos": [4.25, 0.6, -1.2], "label": "Labor", "radius": 1.7, "to": "labor", "spawn": "empfang"},
+    {"id": "tuer_alt", "pos": [2.5, 0.6, -3.25], "label": "Altes Sprechzimmer", "radius": 1.7, "to": "wenning_zimmer", "spawn": "empfang"}
+  ],
+  "npcs": [
+    {"id": "henneberger", "pos": [-1.6, -2.4], "dir": 0, "if": "kapitel == 1 | kapitel == 4 | kapitel == 6"},
+    {"id": "mila", "pos": [-3.3, -0.4], "dir": 60, "if": "kapitel == 1 | kapitel == 4 | kapitel == 6"},
+    {"id": "engelhardt", "pos": [3.3, 2.2], "dir": -90, "if": "kapitel == 6"}
+  ]
+}

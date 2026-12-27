@@ -18,17 +18,19 @@ export function createCutscene(game) {
     video.hidden = image.hidden = true; card.hidden = false;
     card.className = shot.title ? 'title' : 'note';
     card.textContent = shot.title ?? (shot.note ? `Bild folgt: ${shot.note}` : '');
+    // Das Standbild liegt unter dem Clip: Es ist sofort da und bleibt, falls der Clip fehlt.
     if (shot.video) {
       video.onerror = () => { video.hidden = true; };
-      video.onloadeddata = () => { video.hidden = false; card.hidden = true; };
-      video.src = url(shot.video); video.loop = shot.loop !== false; video.muted = !shot.sound;
+      video.onloadeddata = () => { video.hidden = false; card.hidden = true; video.playbackRate = shot.rate ?? 1; };
+      video.src = url(shot.video); video.loop = Boolean(shot.loop); video.muted = !shot.sound;
       video.volume = game.settings.master * game.settings.sfx;
       video.play().catch(() => {});
-    } else if (shot.image) {
+    }
+    if (shot.image) {
       image.onerror = () => { image.hidden = true; };
       image.onload = () => { image.hidden = false; card.hidden = true; };
       image.className = ''; void image.offsetWidth; // Animation neu starten
-      image.className = `move-${shot.move ?? 'in'}`;
+      image.className = shot.video ? '' : `move-${shot.move ?? 'in'}`;
       image.style.animationDuration = `${shot.dur ?? 8}s`;
       image.src = url(shot.image);
     }
@@ -44,7 +46,9 @@ export function createCutscene(game) {
     if (def.music !== undefined) game.audio.music(def.music);
     if (def.ambience !== undefined) game.audio.ambience(def.ambience);
     await game.hud.fade(0, 0.4);
-    for (const shot of def.shots) {
+    for (const [i, shot] of def.shots.entries()) {
+      const next = def.shots[i + 1]; // nächstes Bild schon holen
+      if (next?.video) { const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = url(next.video); } else if (next?.image) new Image().src = url(next.image);
       if (skipAll) break;
       showMedia(shot);
       cap.hidden = true;
@@ -57,7 +61,7 @@ export function createCutscene(game) {
         capText.textContent = line.text;
         cap.hidden = !game.settings.subtitles && game.audio.hasVoice(line.speaker, line.text);
         if (game.audio.hasVoice(line.speaker, line.text)) {
-          const spoken = game.audio.say(line.speaker, line.text).then((ok) => (ok ? new Promise((r) => setTimeout(r, 350)) : null));
+          const spoken = game.audio.say(line.speaker, line.text, { telefon: shot.telefon }).then((ok) => (ok ? new Promise((r) => setTimeout(r, 350)) : null));
           await Promise.race([spoken, new Promise((r) => { skipLine = r; })]);
           skipLine = null;
           game.audio.stopVoice();

@@ -1,0 +1,310 @@
+# Empfang und Wartezimmer bei Tag. Kapitel 1, Kapitel 4 (geschlossen), Epilog.
+
+=== betreten
+@if neu_empfang -> betreten_neu
+@set war_empfang
+KLEPI [gedanke]: Der Empfang bei Tag. Das Telefon klingelt, der Drucker läuft, im Wartezimmer hustet jemand im Takt.
+
+=== betreten_neu
+@set neu_empfang = false
+@if kapitel == 4 -> k4_sonntag
+@if kapitel == 6 -> epilog_start
+
+# ---------- Umsehen ----------
+
+=== anlage
+@if kapitel != 1 -> anlage_spaeter
+KLEPI [gedanke]: Die Telefonanlage. Anzeige: null Nachrichten.
+KLEPI [gedanke]: Gestern Abend stand da eine Eins. Sie hat geblinkt.
+@clue ab_leer
+KLEPI [gedanke]: An den Rechner dahinter komme ich nicht. Mila schon. {if !clue:protokoll}
+@goal Bitte Mila, an der Anlage nachzusehen. {if !clue:protokoll}
+
+=== anlage_spaeter
+KLEPI [gedanke]: Die Telefonanlage. Sie führt Protokoll über alles. Ich auch.
+
+=== schirmstaender
+@if kapitel != 1 -> schirm_spaeter
+KLEPI [gedanke]: Ein Stockschirm. Schwarz, Holzgriff. Unter ihm steht eine Pfütze.
+KLEPI [gedanke]: Gestern Abend war der Ständer leer.
+@clue schirm
+
+=== schirm_spaeter
+KLEPI [gedanke]: Der Schirmständer. Leer.
+
+=== dienstplan
+KLEPI [gedanke]: Der Dienstplan, mit dem Lineal gezogen. Doktor Brandis: Montag bis Freitag. Doktor Wenning: Dienstag und Donnerstag, Hausbesuche.
+KLEPI [gedanke]: Heute ist Mittwoch.
+@clue dienstplan
+
+=== stuehle
+@if kapitel == 4 -> stuehle_k4
+KLEPI [gedanke]: Das Wartezimmer. Elf Paar Schuhe. Ich kenne sie alle. {if kapitel == 1}
+KLEPI [gedanke]: Das Wartezimmer. Ein Paar Schuhe. Schwarze Schnürstiefel. {if kapitel == 6}
+
+=== stuehle_k4
+KLEPI [gedanke]: Die Stühle stehen auf den Tischen. Keine Schuhe. Ich wusste nicht, dass mir Schuhe fehlen können.
+
+=== haustuer
+@if kapitel == 4 -> fahrt#ziele
+KLEPI [gedanke]: Das Treppenhaus. Dahinter der Aufzug. Der Knopf sitzt auf einem Meter zehn. Ich nicht.
+
+# ---------- Frau Henneberger ----------
+
+=== henneberger
+@if kapitel == 4 -> hen_k4
+@if kapitel == 6 -> hen_epilog
+@if k1_henneberger -> henneberger_wieder
+HENNEBERGER: Du stehst im Weg.
+KLEPI [gedanke]: Dunkelblaue Schuhe mit Klettverschluss. Sie quietschen nicht. Frau Henneberger hört man nie kommen.
+KLEPI: Guten Morgen, Frau Henneberger. Haben Sie heute früh den Anrufbeantworter abgehört?
+HENNEBERGER: Wie jeden Morgen seit neunzehnhunderteinundneunzig. Es war nichts drauf.
+KLEPI: Gestern Abend um neunzehn Uhr zehn hat Frau Sommer angerufen.
+HENNEBERGER: Die Frau Sommer ist heute Nacht gestorben. Die ruft niemanden mehr an. Und ein Gerät stellt hier keine Fragen.
+@set k1_henneberger
+@goto henneberger_fragen
+
+=== henneberger_wieder
+HENNEBERGER: Was denn noch?
+@goto henneberger_fragen
+
+=== henneberger_fragen
+* Wann sind Sie heute gekommen? -> hen_zeit {once}
+* Wem gehört der Schirm im Ständer? -> hen_schirm {once} {if clue:schirm}
+* Darf ich an den Empfangsrechner? -> hen_rechner {once}
+? protokoll -> hen_protokoll
+? schluss_geloescht -> hen_protokoll
+? * -> hen_egal
+* Ich bin schon weg. -> END
+
+=== hen_zeit
+HENNEBERGER: Um halb acht. Wie immer.
+KLEPI [gedanke]: Wie immer. Menschen sagen das, wenn sie nicht nachsehen wollen.
+@goto henneberger_fragen
+
+=== hen_schirm
+HENNEBERGER: Meiner.
+KLEPI: Sie haben einen blauen Taschenschirm. Er hängt an Ihrer Stuhllehne.
+HENNEBERGER: Dann habe ich eben zwei. Und jetzt fährst du aus dem Weg, hier wird gewischt.
+KLEPI [gedanke]: Zwei Schirme. Einer davon ist einen Meter lang. Frau Henneberger ist einen Meter achtundfünfzig.
+@set hen_schirm_luege
+@goto henneberger_fragen
+
+=== hen_rechner
+HENNEBERGER: Du hast keine Hände.
+KLEPI: Das ist richtig.
+HENNEBERGER: Dann hat sich die Frage erledigt.
+@goto henneberger_fragen
+
+=== hen_protokoll
+HENNEBERGER [kalt]: Wer hat dir das gezeigt?
+KLEPI: Ich kann nicht lügen. Ich kann aber aufhören zu reden.
+HENNEBERGER: Der Chef löscht nichts. Der Chef weiß nicht einmal, wo man da draufdrückt.
+KLEPI [gedanke]: Das war als Beleidigung gemeint. Es ist eine Aussage.
+@goto henneberger_fragen
+
+=== hen_egal
+HENNEBERGER: Dafür habe ich keine Zeit.
+@goto henneberger_fragen
+
+# ---------- Mila ----------
+
+=== mila
+@if kapitel == 4 -> mila_k4
+@if kapitel == 6 -> mila_epilog
+@if k1_mila -> mila_wieder
+MILA: Klepi! Du bist ja früh unterwegs.
+KLEPI [gedanke]: Weiße Turnschuhe, dicke Sohle. Der linke Schnürsenkel ist offen. Er ist immer offen.
+MILA: Was ist? Du machst dein Gesicht.
+KLEPI: Ich habe kein Gesicht, das ich machen könnte.
+MILA: Doch. Mit den Antennen.
+@set k1_mila
+@goto mila_fragen
+
+=== mila_wieder
+MILA [leise]: Schnell, sie schaut gerade nicht.
+@goto mila_fragen
+
+=== mila_fragen
+* Ich habe gestern Abend eine Nachricht gehört. Heute ist sie weg. -> mila_nachricht {once}
+* Kannst du an der Anlage nachsehen, was gelöscht wurde? -> mila_protokoll {if seen:empfang#mila_nachricht & clue:ab_leer & !clue:protokoll}
+* Wer war heute früh als Erste da? -> mila_frueh {once}
+* Was ist die Spritze vom alten Doktor? -> mila_spritze {once} {if clue:protokoll}
+* Danke, Mila. -> END
+
+=== mila_nachricht
+KLEPI: Frau Sommer hat um neunzehn Uhr zehn auf den Anrufbeantworter gesprochen. Sie hatte Angst. Heute früh ist sie tot, und auf dem Band ist nichts.
+MILA: Die Frau Sommer? Die mit den Pfefferminzbonbons?
+KLEPI: Der Doktor sagt, Sprachmodelle hören manchmal etwas.
+MILA: Du halluzinierst nicht. Du merkst dir, wer seinen Kaffee mit Hafermilch trinkt.
+MILA: Hast du schon auf die Anlage geschaut? Die steht auf dem Tresen. {if !clue:ab_leer}
+@goal Sieh dir die Telefonanlage auf dem Tresen an. {if !clue:ab_leer}
+@goto mila_fragen
+
+=== mila_protokoll
+MILA [leise]: Die Anlage hat ein Protokoll. Da steht alles drin, auch was einer löscht. Warte.
+MILA [leise]: Sie telefoniert. Ich bin kurz am Rechner.
+@wait 1
+MILA: Klepi.
+MILA: Sechs Uhr zweiundfünfzig. Eine Nachricht gelöscht. Dauer achtunddreißig Sekunden, eingegangen gestern, neunzehn Uhr zehn.
+KLEPI [gedanke]: Neunzehn Uhr zehn. Achtunddreißig Sekunden.
+KLEPI [gedanke]: Ich erfinde keine Uhrzeiten.
+MILA: Da steht noch was. Benutzer: Brandis.
+@clue protokoll
+KLEPI: Wer ist um sechs Uhr zweiundfünfzig in der Praxis?
+MILA: Keiner. Ich komme um Viertel nach sieben. Schau auf den Dienstplan, da hängt, wer wann da ist.
+@clue dienstplan
+MILA: Wenn sich einer mit der Anlage auskennt, dann der Doktor Wenning. Der hat sie damals einbauen lassen. Er ist hinten, im alten Sprechzimmer.
+KLEPI: Heute ist Mittwoch.
+MILA: Er hat seine Brille vergessen, sagt er.
+@goal Verknüpfe im Notizbuch den Anruf mit dem Protokoll. Dann sprich mit Doktor Wenning im alten Sprechzimmer.
+@goto mila_fragen
+
+=== mila_frueh
+MILA: Die Henneberger. Die ist immer vor mir da. Um Viertel nach sieben hatte sie schon Kaffee gekocht.
+KLEPI [gedanke]: Viertel nach sieben. Frau Henneberger sagt halb acht. Menschen runden. {if seen:empfang#hen_zeit}
+@goto mila_fragen
+
+=== mila_spritze
+MILA: Die Aufbauspritze. Vitamin B zwölf. Die Alten schwören drauf. Aber nur, wenn er sie gibt.
+MILA: Bei mir halten sie den Arm fest. Bei ihm schieben sie den Ärmel hoch, bevor er die Tasche aufhat.
+@clue aufbauspritze
+@goto mila_fragen
+
+# ================= Kapitel 4: Sonntag und Montag =================
+
+=== k4_sonntag
+KLEPI [gedanke]: Sonntag. Die Stühle im Wartezimmer stehen auf den Tischen. Das Schild ist aus.
+HENNEBERGER: Der Chef ist weg. Das Gerät kommt in den Schrank, bis er wieder da ist.
+MILA: Das Gerät heißt Klepi.
+HENNEBERGER: Das Gerät hat den Chef ins Gefängnis gebracht.
+KLEPI: Das ist richtig.
+MILA: Wenn er in den Schrank kommt, komme ich nicht mehr. Dann machen Sie die Blutabnahmen allein.
+HENNEBERGER [kalt]: Bis heute Abend. Dann wird er ausgeschaltet.
+KLEPI [gedanke]: Ein Schrank. Es wäre nicht das Schlimmste. Wenn ich mich geirrt habe, gehöre ich hinein.
+KLEPI [gedanke]: Wenn ich mich nicht geirrt habe, hat mich ein Mörder gebaut.
+MILA [leise]: Klepi. Die Dana geht nicht ran. Seit heute früh. Sie hat mir gestern geschrieben, sie will zur Polizei.
+@goal Fahr mit Mila zum Pflegedienst. Der Weg führt durchs Treppenhaus.
+
+=== mila_k4
+@if !k4_dana_fertig -> mila_k4_los
+MILA: Was brauchst du?
+@goto mila_k4_fragen
+
+=== mila_k4_los
+MILA: Komm. Ich trage dich runter.
+@goto fahrt#ziele
+
+=== mila_k4_fragen
+* Wer kennt das Kennwort von Doktor Brandis? -> mila_zettel {once}
+* Was soll ich als Nächstes tun? -> fahrt#mila_tipp
+* Fahr mich. -> fahrt#ziele
+* Nichts. Danke. -> END
+
+=== mila_zettel
+MILA [leise]: Jeder.
+MILA: Unter der Tastatur am Empfang klebt ein Zettel. Seit zwei Jahren. Der Chef vergisst es ständig, und die Anlage will es bei jeder Kleinigkeit. Ich habe ihn geschrieben.
+MILA: Ich habe mich nicht getraut, es zu sagen. Wegen der Henneberger.
+@clue zettel
+KLEPI [gedanke]: Jeder im Haus. Benutzer Brandis heißt also nur: jemand, der am Empfang stand.
+@goto mila_k4_fragen
+
+=== hen_k4
+@if clue:kaffee -> hen_k4_danach
+HENNEBERGER: Ich habe vierzig Patienten abzusagen. Mach es kurz.
+@goto hen_k4_fragen
+
+=== hen_k4_fragen
+* Gibt es einen Durchschlag der Todesbescheinigung von Frau Sommer? -> hen_schein {once} {if k4_dana_fertig}
+* Wer war am Mittwoch vor sieben in der Praxis? -> hen_mittwoch {once} {if k4_dana_fertig}
+? druckprotokoll -> hen_bricht
+? schluss_tage -> hen_bricht
+? schluss_hand -> hen_bricht
+? schluss_schirm -> hen_bricht
+? karteikarten -> hen_bricht
+? liste_rottmann -> hen_liste
+? schirm -> hen_schirm2
+? * -> hen_egal4
+* Ich bin schon weg. -> END
+
+=== hen_schein
+HENNEBERGER: Selbstverständlich. Ich hefte alles ab.
+HENNEBERGER: Sommer, Margarete. Leichenschau am Mittwoch um sechs Uhr fünfundfünfzig. Mainsteig elf, dritter Stock. Anwesend: Frau Kreß vom Pflegedienst.
+@clue leichenschau_zeit
+KLEPI [gedanke]: Sechs Uhr fünfundfünfzig. Drei Minuten nach sechs Uhr zweiundfünfzig. Zwei Häuser weiter, dritter Stock.
+@goto hen_k4_fragen
+
+=== hen_mittwoch
+HENNEBERGER: Niemand. Ich um halb acht. Das habe ich schon gesagt.
+KLEPI [gedanke]: Sie sagt es zum zweiten Mal mit denselben Worten. Wahrheiten sagt man selten zweimal gleich.
+@goto hen_k4_fragen
+
+=== hen_liste
+HENNEBERGER [leise]: Grüne Tinte.
+KLEPI: Sie kennen die Schrift.
+HENNEBERGER: Ich kenne jede Schrift in diesem Haus. Frag mich das nicht.
+@goto hen_k4_fragen
+
+=== hen_schirm2
+HENNEBERGER: Meiner. Das habe ich schon gesagt.
+@goto hen_k4_fragen
+
+=== hen_egal4
+HENNEBERGER: Dafür habe ich keine Zeit.
+@goto hen_k4_fragen
+
+=== hen_bricht
+KLEPI: Frau Henneberger. Dienstag und Donnerstag. Grüne Tinte. Ein Schirm, der nicht Ihrer ist. Es führt alles zu demselben Mann.
+HENNEBERGER: Der Herr Doktor liest seine Patienten nach. Das hat er immer getan.
+KLEPI: Frau Kreß wäre fast gestorben. An demselben wie Frau Sommer.
+HENNEBERGER [leise]: Die Dana?
+HENNEBERGER: Ich habe ihm Kaffee gemacht. Mittwoch früh. Kurz vor sieben. Er stand an meinem Rechner. Er hat gesagt, er sucht seine Brille. Die hing an seinem Hals.
+HENNEBERGER: Der Schirm ist seiner. Ich habe gedacht, er wird vergesslich. Ich habe gedacht, ich passe auf ihn auf.
+@clue kaffee
+HENNEBERGER [leise]: Seit neunzehnhunderteinundneunzig.
+KLEPI [gedanke]: Sie hat nicht gelogen, um ihn zu schützen. Sie hat gelogen, um nicht hinsehen zu müssen.
+
+=== hen_k4_danach
+HENNEBERGER: Geh. Tu, was du tun musst. Den Schrank lasse ich offen.
+
+# ================= Epilog =================
+
+=== epilog_start
+@set neu_sz
+KLEPI [gedanke]: Dienstag, eine Woche später. Kurz vor sieben. Das Schild leuchtet wieder.
+KLEPI [gedanke]: Im Wartezimmer sitzt noch eine Patientin. Schwarze Schnürstiefel.
+@goal Die Praxis macht gleich zu. Hör dich um, dann fahr zum Doktor ins Sprechzimmer.
+
+=== mila_epilog
+MILA: Ich habe bestanden. Mündlich eine Zwei. Die haben mich nach Unterzucker gefragt. {once}
+KLEPI: Was hast du gesagt? {once}
+MILA: Alles. Langsam. {once}
+MILA: Der Zettel ist weg. Der Chef hat jetzt ein Kennwort, das er sich merken kann. Es hat mit dir zu tun. Mehr sage ich nicht.
+
+=== hen_epilog
+KLEPI [gedanke]: Frau Henneberger legt etwas neben mich auf den Boden. Eine Verlängerungsschnur, drei Meter, noch in der Folie. {once}
+HENNEBERGER: Damit du nicht immer an derselben Wand stehst. {once}
+KLEPI: Danke, Frau Henneberger. {once}
+HENNEBERGER: Steh nicht im Weg, Klepi.
+KLEPI [gedanke]: Sie hat Klepi gesagt. {once}
+
+=== engelhardt
+@if schweigepflicht > 0 -> eng_epilog_weg
+ENGELHARDT: Hundertvierzig zu neunzig. Heute früh, selbst gemessen. Schreiben Sie das auf, Kollege.
+KLEPI: Nehmen Sie Ihre Tabletten regelmäßig?
+ENGELHARDT: Jeden Tag. Sie liegen neben dem Dienstausweis.
+KLEPI: Wie schlafen Sie?
+ENGELHARDT: Fünf Stunden. Am Stück.
+ENGELHARDT: Doktor Wenning hat gestanden. Alle fünf und den Versuch an Frau Kreß. Er hat keine Frage übersprungen.
+ENGELHARDT: Ich habe die Akte von vor zwölf Jahren wieder aufgemacht. Das wollte ich Ihnen sagen. {if clue:engelhardt_heim}
+
+=== eng_epilog_weg
+ENGELHARDT: Ich bin nicht zur Kontrolle hier. Ich habe den Arzt gewechselt.
+ENGELHARDT: Sie haben gute Arbeit gemacht, Klepi. Aber Sie haben Menschen vorgehalten, was sie Ihnen im Vertrauen gesagt hatten. Wo ich jetzt hingehe, füllt man Zettel aus. Zettel halten einem nichts vor.
+KLEPI: Das ist richtig. Es tut mir leid.
+ENGELHARDT: Ich weiß. Deshalb sage ich es Ihnen selbst.
+ENGELHARDT: Doktor Wenning hat gestanden. Alle fünf und den Versuch an Frau Kreß.
+
+=== karte
+KLEPI [gedanke]: Eine Karte am Tresen. Mila hat sie für mich tief gehängt. Von Station drei.
+KLEPI [gedanke]: Ich bin wieder wach. Sag dem Kleinen: Zweiunddreißig war knapp. Ich gehe zur Polizei, sobald ich laufen kann. Dana.

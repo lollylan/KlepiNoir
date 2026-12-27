@@ -26,11 +26,38 @@ export function createHud(game) {
     $('menu-title').textContent = kind === 'title' ? game.data.cfg.title : 'Pause';
     $('menu-sub').textContent = kind === 'title' ? game.data.cfg.subtitle ?? '' : '';
     const items = kind === 'title'
-      ? [button('Fortsetzen', () => game.continueGame(), !game.state.hasSave()), button('Neuer Fall', () => game.newGame()), button('Einstellungen', openSettings)]
-      : [button('Weiter', () => game.resume()), button('Einstellungen', openSettings), button('Zum Titel', () => game.toTitle())];
+      ? [...(game.state.hasSave() ? [button('Fortsetzen', () => game.continueGame())] : []), button('Neuer Fall', () => game.newGame()),
+        ...(game.state.slots().some(Boolean) ? [button('Spielstand laden', () => showSlots('laden'))] : []),
+        ...(game.state.solved() ? [button('Kapitel wählen', showChapters)] : []), button('Einstellungen', openSettings)]
+      : [button('Weiter', () => game.resume()), button('Spielstand sichern', () => showSlots('sichern')),
+        ...(game.state.slots().some(Boolean) ? [button('Spielstand laden', () => showSlots('laden'))] : []), button('Einstellungen', openSettings), button('Zum Titel', () => game.toTitle())];
     menuList.replaceChildren(...items);
     (menuList.querySelector('button:not(:disabled)'))?.focus();
   }
+
+  function sub(titel, items) {
+    $('menu-sub').textContent = titel;
+    menuList.replaceChildren(...items, button('Zurück', () => showMenu(menuKind)));
+    menuList.querySelector('button:not(:disabled)')?.focus();
+  }
+  function showSlots(art) {
+    const name = (s, i) => {
+      if (!s) return `Platz ${i + 1}: leer`;
+      const ch = game.data.cfg.chapters?.[s.data.chapter], t = new Date(s.wann).toLocaleString('de-DE', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+      return `Platz ${i + 1}: ${ch ? `${ch.no}, ` : ''}${t} Uhr`;
+    };
+    sub(art === 'sichern' ? 'Auf welchen Platz sichern?' : 'Welchen Spielstand laden?', game.state.slots().map((s, i) => button(name(s, i), () => {
+      if (art === 'sichern') { game.state.saveSlot(i); showSlots('sichern'); $('menu-sub').textContent = `Auf Platz ${i + 1} gesichert.`; return; }
+      if (game.state.loadSlot(i)) game.enterSaved();
+    }, art === 'laden' && !s)));
+  }
+  function showChapters() {
+    const da = game.state.chapters();
+    sub('Ab welchem Kapitel?', Object.entries(game.data.cfg.chapters).filter(([id]) => da[id]).map(([id, ch]) => button(`${ch.no}: ${ch.title}`, async () => {
+      if (game.state.loadChapter(id)) { hideMenu(); await api.chapter(id); await game.enterSaved(); }
+    })));
+  }
+  const hideMenu = () => { menu.hidden = true; menuKind = null; };
 
   function openSettings() {
     menuList.hidden = true; settingsEl.hidden = false;
@@ -56,9 +83,16 @@ export function createHud(game) {
     e.preventDefault();
   });
 
-  return {
-    showMenu,
-    hideMenu() { menu.hidden = true; menuKind = null; },
+  let ladeUhr = 0;
+  const api = {
+    showMenu, hideMenu,
+    /** Ladeanzeige, erst wenn es spürbar dauert. */
+    loading(text) {
+      clearTimeout(ladeUhr);
+      const el = $('loading');
+      if (!text) { el.hidden = true; return; }
+      ladeUhr = setTimeout(() => { el.firstElementChild.textContent = text; el.hidden = false; }, 700);
+    },
     get menuOpen() { return !menu.hidden; },
     prompt(target) {
       prompt.hidden = !target;
@@ -99,4 +133,5 @@ export function createHud(game) {
       }
     },
   };
+  return api;
 }

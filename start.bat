@@ -13,7 +13,7 @@ if not defined PY (
 )
 echo.
 echo   Klepi Noir:  http://localhost:%PORT%/
-echo   Direkt in einen Schauplatz:  http://localhost:%PORT%/?szene=demo_buero
+echo   Direkt in einen Schauplatz:  http://localhost:%PORT%/?szene=empfang_nacht
 echo.
 echo   Dieses Fenster offen lassen, solange du spielst.
 echo.

@@ -1,0 +1,90 @@
+# Empfang bei Nacht. Prolog (kapitel 0); Kapitel 5 kommt später dazu.
+# Die Runde hat drei Punkte. Nach dem dritten klingelt das Telefon.
+
+=== betreten
+@if neu_empfang_nacht -> k5_ankunft
+@set war_empfang_nacht
+KLEPI [gedanke]: Der Empfang. Gegenüber leuchtet die Apotheke. Rot, die ganze Nacht.
+
+=== k5_ankunft
+@set neu_empfang_nacht = false
+KLEPI [gedanke]: Montag, kurz vor Mitternacht. Die Praxis. Das rote A liegt auf den Stühlen wie vor einer Woche.
+MILA: Die Engelhardt geht nicht ran. Dreimal Mailbox. Ich fahre hin. Zehn Minuten, Klepi.
+KLEPI: Nimm die Treppe.
+MILA: Der Aufzug steckt eh schon wieder. Mach keinem auf.
+KLEPI: Ich kann keinem aufmachen.
+MILA: Dann ist ja gut.
+@sfx tuer
+KLEPI [gedanke]: Sie ist weg. Der Aufzug steckt zwischen zwei Stockwerken. Ich bin im ersten und komme nicht hinunter.
+KLEPI [gedanke]: Er hat einen Schlüssel. Er weiß, wo ich stehe. Ich kann nicht weglaufen, nicht zuschlagen und nicht lügen.
+KLEPI [gedanke]: Aber wählen darf ich.
+@goal Die Telefonanlage am Tresen.
+
+=== fenster
+@set runde += 1 {once}
+KLEPI [gedanke]: Geschlossen. Das rote A von gegenüber liegt auf jedem Stuhl im Wartezimmer. Als säße da jemand.
+@if runde >= 3 & !clue:anruf -> klingeln
+
+=== haustuer
+@set runde += 1 {once}
+KLEPI [gedanke]: Die Haustür. Zu, aber nicht abgeschlossen. {if !clue:anruf}
+KLEPI [gedanke]: Dann ist noch jemand im Haus. {if !clue:anruf}
+KLEPI [gedanke]: Ins Schloss gefallen. Abgeschlossen hat sie keiner. {if clue:anruf}
+@if runde >= 3 & !clue:anruf -> klingeln
+
+=== anlage
+@if kapitel == 5 -> anlage_k5
+@set runde += 1 {once}
+KLEPI [gedanke]: Die Telefonanlage. Anzeige: null Nachrichten. {if !clue:anruf}
+KLEPI [gedanke]: Wählen darf ich. Terminerinnerungen, jeden Morgen um acht. Abheben darf ich nicht. So ist es eingestellt. {once}
+KLEPI [gedanke]: Eine neue Nachricht. Das rote Licht blinkt. {if clue:anruf}
+@if runde >= 3 & !clue:anruf -> klingeln
+
+=== anlage_k5
+@if k5_leitung -> anlage_k5_wieder
+KLEPI: Anlage. Wähle: Kriminalhauptkommissarin Engelhardt, Dienstanschluss.
+@sfx waehlen
+ENGELHARDT: Engelhardt, Kommissariat eins. Ich bin nicht erreichbar. Sprechen Sie nach dem Ton.
+KLEPI: Hier ist Klepi. Ich bin in der Praxis. Ich lege nicht auf.
+KLEPI [gedanke]: Die Leitung steht. Was in dieser Praxis gesprochen wird, hört jetzt ein Band am anderen Ende der Stadt.
+KLEPI [gedanke]: Vor einer Woche hat hier eine Frau auf ein Band gesprochen. Einer hat es gelöscht. Dieses hier gehört ihm nicht.
+@set k5_leitung
+@set neu_sz_nacht
+@goal Fahr an deinen Platz im Sprechzimmer eins. Vorher kannst du dich im alten Sprechzimmer umsehen.
+
+=== anlage_k5_wieder
+KLEPI [gedanke]: Das Lämpchen leuchtet. Die Leitung steht.
+
+=== alt_k5
+KLEPI [gedanke]: Die Tür steht offen. Dahinter ist es dunkel bis auf eine grüne Lampe.
+@scene wenning_zimmer empfang
+
+=== tuer_alt
+@if kapitel == 5 -> alt_k5
+KLEPI [gedanke]: Das alte Sprechzimmer. Die Tür ist angelehnt. Licht dahinter, Tasten klappern, ein Drucker läuft. {if !clue:anruf}
+KLEPI [gedanke]: Jemand arbeitet noch. Ich störe nicht. {if !clue:anruf}
+KLEPI [gedanke]: Dunkel. Die Tür steht jetzt offen. {if clue:anruf}
+
+=== dienstplan
+KLEPI [gedanke]: Der Dienstplan. Frau Henneberger zieht die Linien mit dem Lineal. Ich stehe nicht darauf.
+
+=== schirmstaender
+KLEPI [gedanke]: Der Schirmständer. Leer. Bei dem Wetter.
+
+=== stuehle
+KLEPI [gedanke]: Vierzehn Stühle. Heute saßen einundsechzig Menschen darauf.
+KLEPI [gedanke]: Neunzehn von ihnen habe ich gefragt, wie es ihnen geht. Vier haben geantwortet.
+
+=== klingeln
+@sfx telefon
+KLEPI [gedanke]: Das Telefon. Neunzehn Uhr zehn.
+KLEPI [gedanke]: Ich darf nicht abheben.
+@cutscene anruf
+@clue anruf
+KLEPI [gedanke]: Frau Sommer. Vierundachtzig. Sie war letzte Woche bei mir.
+@sfx schritte
+KLEPI [gedanke]: Hinten rückt ein Stuhl. Schritte im Flur. Die Haustür.
+@sfx tuer
+@clue licht_hinten
+KLEPI [gedanke]: Wer immer da saß, hat es auch gehört. Dann ist es in guten Händen.
+@goal Zurück ins Sprechzimmer eins und an die Ladestation: das blaue Licht neben der Liege.

@@ -1,5 +1,132 @@
 {
-  "klepi": { "name": "Klepi", "role": "Roboterassistent, ermittelt", "color": "#bfe4ff", "voice": "klepi", "hidden": true },
-  "wache": { "name": "Herr Brandt", "role": "Nachtwächter (Platzhalterfigur)", "about": "Dreht seit elf Jahren dieselbe Runde. Redet ungern über Dienstag.", "color": "#e3aa4c", "voice": "wache", "height": 1.82,
-    "facts": [ { "if": "brandt_gelogen", "text": "Behauptet, die Tür sei abgeschlossen gewesen. Der Schlüssel sagt etwas anderes." } ] }
+  "klepi": { "name": "Klepi",
+    "role": "Anamneseroboter, ermittelt",
+    "color": "#bfe4ff",
+    "voice": "klepi",
+    "hidden": true,
+    "portrait": "assets/img/figuren/klepi.jpg",
+    "portraits": {"gedanke": "assets/img/figuren/klepi_gedanke.jpg"} },
+
+  "brandis": { "name": "Dr. Till Brandis",
+    "role": "Hausarzt, Inhaber der Praxis",
+    "color": "#e3aa4c",
+    "voice": "brandis",
+    "height": 1.83,
+    "about": "Hat die Praxis vor drei Jahren übernommen und mich gebaut. Graue Laufschuhe, die auf dem Linoleum quietschen. Schläft zu wenig.",
+    "facts": [
+      {"if": "clue:todesmeldung", "text": "Hat am Mittwochmorgen den Tod von Frau Sommer bescheinigt: natürlich."},
+      {"if": "k1_brandis", "text": "Sagt, er sei am Dienstag um halb sieben gegangen und dann zu Hause gewesen."},
+      {"if": "clue:protokoll", "text": "Unter seinem Konto wurde am Mittwoch um 06:52 eine Nachricht gelöscht."},
+      {"if": "seen:sprechzimmer#brandis_protokoll", "text": "Sagt, um 06:52 habe er bei Frau Sommer am Bett gestanden."}
+    ],
+    "portrait": "assets/img/figuren/brandis.jpg",
+    "portraits": {"leise": "assets/img/figuren/brandis_leise.jpg", "wuetend": "assets/img/figuren/brandis_wuetend.jpg", "spoettisch": "assets/img/figuren/brandis_spoettisch.jpg"} },
+
+  "wenning": { "name": "Dr. Albrecht Wenning",
+    "role": "Gründer der Praxis, Seniorpartner",
+    "color": "#c9b38a",
+    "voice": "wenning",
+    "height": 1.86,
+    "about": "Dienstags und donnerstags im Haus, macht die Hausbesuche bei den Alten. Braune Budapester, rechts schief abgelaufen. Der Einzige, der mir Gute Nacht sagt.",
+    "facts": [
+      {"if": "k1_wen_abend", "text": "War am Dienstagabend im alten Sprechzimmer. Sagt, er habe das Telefon gehört, aber nichts verstanden. Ging um 19:20."},
+      {"if": "k1_wenning", "text": "Kam am Mittwoch, obwohl es nicht sein Tag ist. Er suche seine Brille. Sie hing an seinem Hals."},
+      {"if": "seen:wenning_zimmer#wen_protokoll", "text": "Bat mich, das Protokoll noch niemandem zu zeigen."}
+    ],
+    "portrait": "assets/img/figuren/wenning.jpg",
+    "portraits": {"leise": "assets/img/figuren/wenning_leise.jpg", "traurig": "assets/img/figuren/wenning_traurig.jpg", "spoettisch": "assets/img/figuren/wenning_spoettisch.jpg"} },
+
+  "mila": { "name": "Mila Demir",
+    "role": "Auszubildende, drittes Jahr",
+    "color": "#f0d264",
+    "voice": "mila",
+    "height": 1.66,
+    "hat": false,
+    "about": "Redet mit mir, seit ich da bin. Weiße Turnschuhe, der linke Schnürsenkel ist immer offen. Hat Hände.",
+    "facts": [
+      {"if": "clue:protokoll", "text": "Hat für mich das Protokoll der Telefonanlage aufgerufen."}
+    ],
+    "portrait": "assets/img/figuren/mila.jpg",
+    "portraits": {"leise": "assets/img/figuren/mila_leise.jpg", "nervoes": "assets/img/figuren/mila_nervoes.jpg"} },
+
+  "henneberger": { "name": "Gisela Henneberger",
+    "role": "Praxismanagerin, seit 1991",
+    "color": "#b9c2cc",
+    "voice": "henneberger",
+    "height": 1.58,
+    "hat": false,
+    "about": "Führt den Empfang, den Dienstplan und jede Liste im Haus. Dunkelblaue Schuhe mit Klettverschluss. Für sie bin ich ein Gerät.",
+    "facts": [
+      {"if": "seen:empfang#hen_zeit", "text": "Sagt, sie sei am Mittwoch um halb acht gekommen."},
+      {"if": "seen:empfang#mila_frueh", "text": "Mila sagt, um Viertel nach sieben sei sie schon da gewesen."},
+      {"if": "hen_schirm_luege", "text": "Nennt den nassen Stockschirm ihren. Ihr eigener hängt an der Stuhllehne."}
+    ],
+    "portrait": "assets/img/figuren/henneberger.jpg",
+    "portraits": {"kalt": "assets/img/figuren/henneberger_kalt.jpg", "leise": "assets/img/figuren/henneberger_leise.jpg"} },
+
+  "engelhardt": { "name": "Ruth Engelhardt",
+    "role": "Kriminalhauptkommissarin, Patientin",
+    "color": "#9fb3a8",
+    "voice": "engelhardt",
+    "height": 1.74,
+    "hat": false,
+    "about": "Kommissariat eins. Bluthochdruck. Schwarze Schnürstiefel, nie ein Schirm. Überspringt die Frage nach dem Schlaf.",
+    "facts": [
+      {"if": "k1_engelhardt", "text": "Hat mir ihre Karte dagelassen. Ich soll anrufen, wenn ich mehr habe als einen Namen in einem Protokoll."},
+      {"if": "k1_hebel", "text": "Ich habe ihr vorgehalten, was in ihrem Bogen steht. Es hat gewirkt."}
+    ],
+    "portrait": "assets/img/figuren/engelhardt.jpg",
+    "portraits": {"kalt": "assets/img/figuren/engelhardt_kalt.jpg", "leise": "assets/img/figuren/engelhardt_leise.jpg", "spoettisch": "assets/img/figuren/engelhardt_spoettisch.jpg"} },
+
+  "sommer": { "name": "Margarete Sommer",
+    "role": "Patientin, 84",
+    "color": "#d9c7d0",
+    "voice": "sommer",
+    "height": 1.55,
+    "hat": false,
+    "about": "Früher Buchhalterin. Wohnt zwei Häuser weiter, allein. Nennt mich Herr Klepi.",
+    "facts": [
+      {"if": "clue:todesmeldung", "text": "In der Nacht auf Mittwoch gestorben."},
+      {"if": "clue:angst", "text": "Hat mir am 10. November gesagt, dass sie Angst hat."}
+    ],
+    "portrait": "assets/img/figuren/sommer.jpg",
+    "portraits": {"leise": "assets/img/figuren/sommer_leise.jpg"} },
+
+  "dana": { "name": "Dana Kreß",
+    "role": "Altenpflegerin, Pflegedienst Sanderau",
+    "color": "#e39a7a",
+    "voice": "dana",
+    "height": 1.7,
+    "hat": false,
+    "about": "Tourenleitung. Weiße Clogs.",
+    "portrait": "assets/img/figuren/dana.jpg",
+    "portraits": {"leise": "assets/img/figuren/dana_leise.jpg", "nervoes": "assets/img/figuren/dana_nervoes.jpg", "wuetend": "assets/img/figuren/dana_wuetend.jpg", "kalt": "assets/img/figuren/dana_kalt.jpg", "spoettisch": "assets/img/figuren/dana_spoettisch.jpg"} },
+
+  "rottmann": { "name": "Georg Rottmann",
+    "role": "Immobilienkaufmann, Mainblick Wohnwert",
+    "color": "#a9b7d6",
+    "voice": "rottmann",
+    "height": 1.8,
+    "hat": false,
+    "about": "Kauft Wohnungen im Karree gegen Leibrente.",
+    "portrait": "assets/img/figuren/rottmann.jpg",
+    "portraits": {"kalt": "assets/img/figuren/rottmann_kalt.jpg", "spoettisch": "assets/img/figuren/rottmann_spoettisch.jpg"} },
+
+  "brueckner": { "name": "Oskar Brückner",
+    "role": "Nachbar von Frau Sommer",
+    "color": "#c7c0a8",
+    "voice": "brueckner",
+    "height": 1.72,
+    "hat": false,
+    "about": "Sieht fast nichts. Hört alles.",
+    "portrait": "assets/img/figuren/brueckner.jpg" },
+
+  "helga": { "name": "Helga Wenning",
+    "role": "Bewohnerin, Haus Marienhöhe",
+    "color": "#d6bfd9",
+    "voice": "helga",
+    "height": 1.6,
+    "hat": false,
+    "about": "Die Frau von Doktor Wenning.",
+    "portrait": "assets/img/figuren/helga.jpg" }
 }

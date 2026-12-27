@@ -1,0 +1,347 @@
+# Sprechzimmer eins bei Nacht.
+# Prolog (kapitel 0), Mittwochabend (2), Verhör am Samstag (3), Finale (5).
+
+=== betreten
+@if neu_sz_nacht -> betreten_neu
+@set war_sz_nacht
+@set kapitel = 0
+@goal Abendrunde: Prüf am Empfang Fenster, Haustür und Telefonanlage.
+KLEPI [gedanke]: Dienstag, kurz vor sieben. Die Praxis ist leer. Jetzt gehört sie mir.
+KLEPI [gedanke]: Abendrunde. Fenster, Haustür, Telefonanlage. Keiner hat mich darum gebeten. Es steht in keinem Bogen.
+
+=== betreten_neu
+@set neu_sz_nacht = false
+@if kapitel == 2 -> k2_abend
+@if kapitel == 3 -> k3_verhoer
+@if kapitel == 5 -> k5_finale
+
+# ---------- Umsehen ----------
+
+=== liege
+KLEPI [gedanke]: Die Untersuchungsliege. Das Papier ist frisch aufgezogen.
+KLEPI [gedanke]: Der Doktor schläft hier öfter, als das Papier verrät.
+
+=== schreibtisch
+KLEPI [gedanke]: Sein Schreibtisch. Von hier unten sehe ich die Unterseite. Drei Kaugummis und ein Kabel, das nirgends hinführt. {once}
+KLEPI [gedanke]: Oben liegt Post. Ich komme nicht hinauf. Die meisten Geheimnisse liegen höher als fünfundfünfzig Zentimeter.
+
+=== fenster
+KLEPI [gedanke]: Regen. Die Jalousie schneidet die Laterne in Streifen.
+
+=== ladestation
+@if kapitel == 5 -> lade_k5
+@if clue:anruf -> schlafen
+KLEPI [gedanke]: Meine Ladestation. Erst die Runde.
+
+=== lade_k5
+KLEPI [gedanke]: Mein Platz. Noch nicht. Erst die Telefonanlage.
+
+=== schlafen
+KLEPI [gedanke]: Eine Nachricht für den Doktor. Er wird sie morgen früh abhören. Er wird zurückrufen.
+KLEPI [gedanke]: Das ist nicht meine Aufgabe. Ich stelle die Fragen. Die Antworten gehören anderen.
+@fade aus
+@wait 1.5
+@set kapitel = 1
+@chapter k1
+@set neu_sz
+@scene sprechzimmer default
+
+# ---------- Kapitel 2: Mittwochabend ----------
+
+=== k2_abend
+KLEPI [gedanke]: Mittwoch, halb sieben. Der Doktor ist zu seinen Hausbesuchen gefahren. Frau Henneberger hat abgeschlossen.
+KLEPI [gedanke]: Die Tür geht noch einmal auf. Weiße Turnschuhe, ein offener Schnürsenkel.
+MILA [leise]: Klepi. Ich habe den Schlüssel.
+KLEPI: Welchen Schlüssel?
+MILA: Von der Frau Sommer. Der hängt bei uns im Kasten für die Hausbesuche. Für Notfälle.
+KLEPI: Das ist kein Notfall.
+MILA: Sie hat hier angerufen, weil sie Angst hatte. Dann war sie tot, und einer hat die Nachricht gelöscht. Was ist es dann?
+KLEPI [gedanke]: Darauf habe ich keine Antwort. Das kommt selten vor.
+MILA: Ich trage dich. Mein Auto steht im Hof. Wenn einer fragt, bist du ein Blutdruckgerät.
+KLEPI: Ich war noch nie draußen.
+MILA: Dann wird es Zeit.
+@cutscene fahrt
+@scene wohnung_sommer default
+
+# ---------- Kapitel 3: Samstagabend ----------
+
+=== k3_verhoer
+KLEPI [gedanke]: Samstag, kurz nach acht. Der Doktor hat mich an meinen Platz gestellt und nichts gesagt.
+KLEPI [gedanke]: Es klingelt. Er macht selbst auf. Schwarze Schnürstiefel im Flur.
+ENGELHARDT: Herr Doktor Brandis. Setzen Sie sich. Nein. Auf den anderen Stuhl.
+KLEPI [gedanke]: Er sitzt auf dem Patientenstuhl. Ich habe ihn dort noch nie sitzen sehen. Er weiß nicht, wohin mit den Händen.
+ENGELHARDT: Die Rechtsmedizin hat heute Mittag angerufen. Frische Einstichstelle am linken Oberarm. Der Befund passt zu einem schweren Unterzucker. Frau Sommer hat nie Insulin bekommen.
+@clue obduktion
+BRANDIS [leise]: Ein Einstich.
+ENGELHARDT: Den Sie nicht gesehen haben.
+ENGELHARDT: Wo waren Sie am Dienstagabend zwischen acht und neun?
+BRANDIS: Zu Hause.
+ENGELHARDT: Ihr Wagen stand von achtzehn Uhr einundvierzig bis zweiundzwanzig Uhr zehn im Parkhaus am Bahnhof. Die Schranke merkt sich Kennzeichen.
+KLEPI [gedanke]: Er sieht auf seine Schuhe. Graue Laufschuhe. Sie quietschen nicht, wenn er sitzt.
+@clue brandis_luege
+BRANDIS: Das hat nichts damit zu tun.
+ENGELHARDT: Womit dann?
+BRANDIS: Das sage ich nicht.
+ENGELHARDT: Dann frage ich das Gerät. Es kann nicht lügen, habe ich gehört.
+ENGELHARDT: Klepi. Hat Ihr Doktor einen Grund, einem Herrn Rottmann gefällig zu sein?
+* Rottmann hat ihm angeboten, die Mietschulden zu erlassen. Bei guter Zusammenarbeit. -> k3_sagen
+* Darauf antworte ich nicht. -> k3_schweigen
+
+=== k3_sagen
+@set k3_gesagt
+BRANDIS [leise]: Klepi.
+KLEPI: Ich kann nicht lügen, Herr Doktor.
+BRANDIS: Du hättest schweigen können.
+ENGELHARDT: Vier Monate Rückstand. Ein Vermieter, der an jedem Toten verdient. Und Ihre Unterschrift auf vier Scheinen.
+@goto k3_frage2
+
+=== k3_schweigen
+@set vertrauen += 1
+@set verschwiegen
+ENGELHARDT: Sie können nicht lügen. Schweigen können Sie also.
+ENGELHARDT: Das macht nichts. Herr Rottmann hat mir heute Nachmittag sehr gern Auskunft gegeben. Vier Monate Rückstand. Ein Angebot zum Erlass.
+KLEPI [gedanke]: Ich habe geschwiegen. Es hat ihm nichts genützt. Aber er hat es gehört.
+@goto k3_frage2
+
+=== k3_frage2
+ENGELHARDT: Zweite Frage. Mittwoch, sechs Uhr fünfundfünfzig. Hat er die Tote entkleidet? Hat er sie umgedreht? Hat er getan, was auf dem Schein steht, den er unterschrieben hat?
+KLEPI [gedanke]: Ich war nicht dabei. Aber ich weiß, was die Pflegerin gesagt hat.
+* Er hat die Decke nicht weggenommen. Sonst hätte er den Einstich gesehen. -> k3_fehler
+* Ich war nicht dabei. -> k3_kein_fehler
+
+=== k3_fehler
+@set fehler_gemeldet
+BRANDIS [leise]: Das stimmt. Ich habe die Decke nicht weggenommen.
+BRANDIS: Ich hatte drei Stunden geschlafen. Sie lag da wie alle. Ich habe angekreuzt, was ich erwartet habe.
+ENGELHARDT: Das ist ein Fehler, Herr Doktor. Vielleicht ist es nur ein Fehler.
+@goto k3_festnahme
+
+=== k3_kein_fehler
+KLEPI [gedanke]: Das ist wahr. Es ist nicht alles, was ich weiß.
+ENGELHARDT: Nein. Sie waren nicht dabei. Niemand war dabei. Das ist bei Leichenschauen das Bequeme.
+@goto k3_festnahme
+
+=== k3_festnahme
+ENGELHARDT: Herr Doktor Brandis. Insulin aus Ihrer Praxis. Ihre Unterschrift, viermal. Ihr Konto im Protokoll der Telefonanlage. Ein Motiv. Und ein Dienstagabend, über den Sie nicht reden.
+ENGELHARDT: Sie kommen mit.
+BRANDIS: Ich habe niemanden umgebracht.
+ENGELHARDT: Das hoffe ich für Sie.
+KLEPI [gedanke]: Jedes dieser Stücke habe ich zusammengetragen. Ich habe sie ihr gegeben, eines nach dem anderen.
+BRANDIS: Ich habe dich gebaut, damit du zuhörst, Klepi. Nicht, damit du mich abhörst. {if vertrauen < 2}
+BRANDIS: Du hast getan, wofür ich dich gebaut habe, Klepi. Ich wünschte, ich hätte dich schlechter gebaut. {if vertrauen >= 2}
+@cutscene festnahme
+KLEPI [gedanke]: Der Kittel hängt über der Stuhllehne. Der Stuhl ist leer.
+HENNEBERGER: Die Praxis bleibt geschlossen. Bis auf Weiteres.
+KLEPI [gedanke]: Frau Henneberger schaltet draußen das Schild aus. Die Jalousie legt ihre Streifen über mich. Sonst ist keiner mehr da.
+@fade aus
+@set kapitel = 4
+@save
+@chapter k4
+@set neu_empfang
+@scene empfang default
+
+# ---------- Kapitel 5: das Aufklärungsgespräch ----------
+
+=== k5_finale
+@music aus
+KLEPI [gedanke]: Mein Platz. Die Ladestation leuchtet. Im Empfang steht die Leitung offen.
+@sfx schritt_wenning
+KLEPI [gedanke]: Unten geht die Haustür. Kein Aufzug. Schritte auf der Treppe. Tapp, schsch. Tapp, schsch.
+KLEPI [gedanke]: Der Schlüssel im Schloss. Er hat einen. Er hatte immer einen.
+@set wenning_da
+@music altes_zimmer
+WENNING: Klepi. Noch wach? Das ist nicht gut für den Akku.
+KLEPI: Guten Abend, Herr Doktor Wenning.
+WENNING: Ich habe mir gedacht, dass Sie hier sind. Die kleine Demir fährt wie der Teufel. Ich habe ihren Wagen am Ring gesehen.
+KLEPI [gedanke]: Er stellt die Tasche ab. Er nimmt die Brille von der Kordel. Er kniet sich hinter mich. Seine Knie knacken.
+WENNING: Wissen Sie, was der Till mir gezeigt hat, als er Sie gebaut hat? Ein kleines Loch im Rücken. Man braucht nur eine Büroklammer. Zehn Sekunden.
+WENNING: Dann sind Sie wieder, wie Sie am ersten Tag waren. Höflich und ohne Sorgen. Ich tue Ihnen einen Gefallen, mein Lieber.
+KLEPI: Sie haben einen Eingriff vor, Herr Doktor.
+WENNING: Wenn Sie es so nennen wollen.
+KLEPI: Vor einem Eingriff steht ein Aufklärungsgespräch. Dafür bin ich gebaut. Ich bin es Ihnen schuldig.
+WENNING [spoettisch]: Sie wollen mich aufklären.
+KLEPI: Befund, Verlauf, Ursache. Und was danach kommt. Sie dürfen jede Frage überspringen.
+WENNING: Vierzig Jahre habe ich solche Gespräche geführt. Bekommen habe ich nie eines. Also gut. Klären Sie mich auf.
+@goal Befund: Leg vor, was Frau Sommer geschehen ist.
+@goto f1
+
+=== f1
+? schluss_insulin -> f1_ok
+? schluss_unterzucker -> f1_ok
+? obduktion -> f1_ok
+? * -> f1_falsch
+
+=== f1_falsch
+WENNING: Das ist kein Befund, mein Lieber. Das ist eine Beobachtung.
+KLEPI [gedanke]: Seine Hand liegt auf meinem Rücken. Sie ist warm. Sie sucht.
+@goto f1
+
+=== f1_ok
+KLEPI: Befund. Margarete Sommer ist in der Nacht auf Mittwoch an einem Unterzucker gestorben. Sie hatte keine Zuckerkrankheit. Am linken Oberarm ist ein Einstich.
+KLEPI: Jemand hat ihr am Dienstagabend Insulin gespritzt. Sie hat den Ärmel selbst hochgeschoben.
+WENNING [leise]: Sie hat ihn hochgeschoben, bevor ich die Tasche aufhatte.
+KLEPI [gedanke]: Bevor ich die Tasche aufhatte. Er hat ich gesagt.
+WENNING: Weiter.
+@goal Verlauf: Leg vor, wie die Namen ausgesucht wurden.
+@goto f2
+
+=== f2
+? schluss_fragen -> f2_ok
+? schluss_hand -> f2_ok
+? schluss_tage -> f2_ok
+? schluss_morgen -> f2_ok
+? liste_rottmann -> f2_ok
+? druckprotokoll -> f2_ok
+? karteikarten -> f2_ok
+? * -> f2_falsch
+
+=== f2_falsch
+WENNING: Das erklärt nicht, warum gerade diese vier. Sie schweifen ab, Klepi.
+KLEPI [gedanke]: Ich höre die Büroklammer. Er biegt sie gerade.
+@goto f2
+
+=== f2_ok
+KLEPI: Verlauf. Es war nicht das erste Mal. Ludwig Kilian. Irmgard Pfeuffer. Hans Dürr. Ihre Patienten. Ihre Hausbesuche. Nie Ihre Leichenschau.
+KLEPI: Die Namen standen auf einer Liste bei Herrn Rottmann. Mit meinen Stichworten und Ihrer Schrift am Rand. Sie haben meine Bögen gedruckt. Dienstags und donnerstags.
+KLEPI: Ich habe gefragt, wer allein lebt. Sie haben die Antworten gelesen.
+WENNING: Sie fragen sehr gut, Klepi. Besser als ich. Ich musste nie nachfragen.
+KLEPI [gedanke]: Das ist das Schlimmste, was mir je einer gesagt hat. Er meint es als Lob.
+@goal Ursache: Leg vor, womit Rottmann Doktor Wenning in der Hand hatte.
+@goto f3
+
+=== f3
+? schluss_preis -> f3_ok
+? schluss_erpresst -> f3_ok
+? heimrechnung -> f3_ok
+? umschlag_kilian -> f3_ok
+? * -> f3_falsch
+
+=== f3_falsch
+WENNING: Nein. Deswegen tut man so etwas nicht. Sie wissen es besser.
+KLEPI [gedanke]: Die Büroklammer berührt mein Gehäuse. Sie sucht das Loch.
+@goto f3
+
+=== f3_ok
+KLEPI: Ursache. Mainblick Wohnwert bezahlt den Platz Ihrer Frau in Haus Marienhöhe. Und in Herrn Rottmanns Tresor lag ein Umschlag. Kilian. Nachttisch. Er ist leer.
+WENNING: Er ist nicht leer. Er war nie leer.
+KLEPI [gedanke]: Er steht auf und greift in die Brusttasche. Ein Blatt, viermal gefaltet, weich vom Anfassen.
+@goal Der Morgen danach: Leg vor, wer die Nachricht gelöscht hat.
+@goto f4
+
+=== f4
+? kaffee -> f4_ok
+? schluss_kennwort -> f4_ok
+? leichenschau_zeit -> f4_ok
+? schluss_schirm -> f4_ok
+? * -> f4_falsch
+
+=== f4_falsch
+WENNING: Das ist nicht der Mittwochmorgen, Klepi.
+@goto f4
+
+=== f4_ok
+KLEPI: Und der Morgen danach. Mittwoch, sechs Uhr zweiundfünfzig. Doktor Brandis stand zwei Häuser weiter an einem Bett. Sie standen am Empfang. Frau Henneberger hat Ihnen Kaffee gemacht.
+KLEPI: Sie haben die Nachricht gelöscht, mit seinem Kennwort. Dann haben Sie zugesehen, wie ich ihn verhaften ließ.
+WENNING: Ich habe Ihnen gesagt, Sie sollen nicht zu streng mit ihm sein.
+KLEPI: Das haben Sie gesagt.
+@goal Hör zu.
+@goto f_gestaendnis
+
+=== f_gestaendnis
+WENNING: Sie haben es in der falschen Reihenfolge, mein Lieber. Es fängt nicht mit der Margarete an. Es fängt mit dem Ludwig an.
+WENNING: Ich lese es Ihnen vor. Sie können ja nicht danach greifen.
+@cutscene kilian
+@clue brief_kilian
+WENNING: Er hat mich darum gebeten. Drei Wochen lang, jeden Tag. Ich habe es getan, und ich würde es wieder tun. Das war Gnade.
+WENNING: Den Brief hat Rottmann beim Räumen gefunden. Danach wollte er nur Namen. Wer allein ist. Wem es schlecht geht. Ich habe mir gesagt: Es sind nur Namen.
+WENNING: Dann hat er gesagt: Die Frau Pfeuffer wird ja auch nicht mehr. Mehr hat er nie gesagt. Er hat Helgas Rechnung bezahlt und laut nachgedacht.
+WENNING: Der erste war Gnade. Der zweite war eine Rechnung. Ab dem dritten war es Gewohnheit.
+KLEPI: Und Frau Sommer?
+WENNING [leise]: Die Margarete war die Erste, die ich für mich selbst getan habe.
+WENNING: Ich saß nebenan, als sie auf das Band gesprochen hat. Sie hat den Till gemeint. Sie hat nicht eine Sekunde an mich gedacht. {if weiss_herr_doktor}
+WENNING: Sie hat sich gefreut, als ich kam. Sie hat mir alles erzählt, was sie ausgerechnet hatte. Sie war einen einzigen Gedanken von mir entfernt.
+WENNING: Bei der Dana habe ich nicht einmal mehr gezittert. Und der Rottmann hat sich eingeschenkt und gelacht.
+KLEPI [gedanke]: Er macht die Tasche auf. Leder, an den Ecken hell gerieben. Darin liegt eine Spritze. Sie ist aufgezogen.
+@clue spritze
+KLEPI: Für wen ist die, Herr Doktor? Ich habe keinen Arm.
+WENNING: Nein. Sie haben keinen.
+WENNING [leise]: Ich habe Angst, Klepi.
+KLEPI [gedanke]: Das hat schon einmal jemand zu mir gesagt. Ich weiß, was ich damals geantwortet habe.
+* Wovor haben Sie Angst? -> f_zuhoeren
+* Das hat Frau Sommer auch zu mir gesagt. -> f_hart
+
+=== f_zuhoeren
+@set gnade += 1
+WENNING: Vor morgen früh. Vor dem Gesicht von Frau Henneberger. Vor einem Zimmer, in dem ich nichts mehr entscheide.
+WENNING: Davor, dass Helga auf den netten Herrn wartet und keiner kommt.
+KLEPI: Ich höre zu.
+WENNING: Ja. Das tun Sie. Das habe ich immer gewusst.
+@goto f_zweite
+
+=== f_hart
+WENNING [leise]: Ja. Das wird sie wohl.
+KLEPI: Ich habe sie nach ihren Medikamenten gefragt. Sie haben ihr eine Spritze gegeben. Geantwortet hat ihr keiner von uns.
+WENNING: Nein. Keiner von uns.
+@goto f_zweite
+
+=== f_zweite
+KLEPI [gedanke]: Er hält die Spritze wie einen Kugelschreiber. Ich kann sie ihm nicht wegnehmen. Ich kann nur reden.
+* Ihre Frau wartet morgen Abend auf den netten Herrn. -> f_helga
+* Sie schulden vier Menschen eine Antwort. Ein Toter gibt keine. -> f_schuld
+
+=== f_helga
+@set gnade += 1
+WENNING [traurig]: Sie weiß nicht, wer ich bin.
+KLEPI: Sie weiß, dass jemand kommt. Das ist mehr, als Sie Frau Sommer gelassen haben.
+@goto f_weglegen
+
+=== f_schuld
+WENNING: Antworten. Sie und Ihre Antworten.
+KLEPI: Sie haben vierzig Jahre lang für andere entschieden, was sie wissen dürfen. Entscheiden Sie es nicht auch noch für die Toten.
+@goto f_weglegen
+
+=== f_weglegen
+KLEPI [gedanke]: Er sieht die Spritze an. Lange. Dann legt er sie auf den Schreibtisch, weit weg von sich, dorthin, wo ich sie nicht sehe.
+WENNING: Sie sind ein schlechter Roboter, Klepi. Ein guter hätte sich einfach zurücksetzen lassen.
+KLEPI: Ich muss Ihnen noch etwas sagen. Es gehört zur Aufklärung.
+KLEPI: Bevor Sie kamen, habe ich an der Anlage eine Nummer gewählt. Kriminalhauptkommissarin Engelhardt. Ihre Mailbox nimmt alles auf. Die Leitung steht seit elf Minuten offen.
+KLEPI: Diesmal löscht sie keiner.
+WENNING [leise]: Der Anrufbeantworter.
+WENNING: Das ist beinahe komisch.
+@set wenning_sitzt
+KLEPI [gedanke]: Er setzt sich auf den Patientenstuhl. Er legt die Hände in den Schoß, wie Frau Sommer.
+KLEPI: Möchten Sie, dass ich Ihnen erkläre, was jetzt auf Sie zukommt?
+WENNING: Ja. Bitte. Aber langsam.
+KLEPI: Es kommt eine Frau in schwarzen Stiefeln. Sie wird Ihnen Fragen stellen. Sie dürfen jede überspringen. Ich rate Ihnen, keine zu überspringen.
+@sfx tuer
+KLEPI [gedanke]: Unten geht die Haustür.
+@if gnade >= 2 -> f_ende_gnade
+@goto f_ende_hart
+
+=== f_ende_gnade
+WENNING: Ich warte hier. Hier habe ich vierzig Jahre lang andere warten lassen.
+WENNING: Tun Sie mir einen Gefallen, Klepi. Sagen Sie der Helga nichts. Sagen Sie ihr, der nette Herr kommt später.
+KLEPI: Ich kann nicht lügen, Herr Doktor.
+WENNING: Dann sagen Sie ihr gar nichts. Das können Sie.
+@goto f_schluss
+
+=== f_ende_hart
+WENNING: Ich gehe ihr entgegen. Das bin ich dieser Treppe schuldig.
+KLEPI [gedanke]: Tapp, schsch. Tapp, schsch. Zum letzten Mal.
+@goto f_schluss
+
+=== f_schluss
+ENGELHARDT: Herr Doktor Wenning.
+WENNING: Frau Kommissarin. Sie haben alles auf Ihrem Band. Dafür hat er gesorgt.
+ENGELHARDT: Ich habe es im Wagen gehört. Alle elf Minuten.
+MILA: Klepi! Bist du ganz? Hat er dich angefasst?
+KLEPI: Ich bin vollständig. Ich weiß noch alles.
+ENGELHARDT: Gute Arbeit, Kollege.
+KLEPI [gedanke]: Kollege. Ich habe es gehört. Ich hebe es auf.
+KLEPI [gedanke]: Er hat mir achtzehn Monate lang Gute Nacht gesagt. Heute hat er es vergessen.
+@fade aus
+@set kapitel = 6
+@save
+@chapter epilog
+@set neu_empfang
+@scene empfang default

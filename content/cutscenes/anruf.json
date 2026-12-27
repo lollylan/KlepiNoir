@@ -1,0 +1,23 @@
+{
+  "music": null,
+  "shots": [
+    { "note": "Der dunkle Empfang, das Telefon auf dem Tresen klingelt, rotes Apothekenlicht fällt in Streifen über die Stühle; starre Kamera",
+      "video": "assets/video/anruf_1.mp4", "rate": 0.904, "image": "assets/img/cut/anruf_1.jpg", "move": "in", "sfx": "ab_ansage",
+      "telefon": true, "lines": [ { "speaker": "HENNEBERGER", "text": "Hausarztpraxis Doktor Brandis. Sie rufen außerhalb unserer Sprechzeiten an. Bitte sprechen Sie nach dem Ton." } ] },
+    { "note": "Nahaufnahme der Telefonanlage: ein kleiner Lautsprecher, daneben springt ein Lämpchen auf Aufnahme; sehr langsame Fahrt heran",
+      "video": "assets/video/anruf_2.mp4", "rate": 0.957, "image": "assets/img/cut/anruf_2.jpg", "move": "in", "sfx": "piep",
+      "telefon": true, "lines": [ { "speaker": "SOMMER", "text": "Herr Doktor, hier ist die Sommer. Margarete Sommer." } ] },
+    { "note": "Klepis Blick von unten zur Tresenkante: darüber nur das Telefonkabel und die Decke, unerreichbar; leichtes Zittern im Bild",
+      "video": "assets/video/anruf_3.mp4", "rate": 1.0, "image": "assets/img/cut/anruf_3.jpg", "move": "out",
+      "telefon": true, "lines": [ { "speaker": "SOMMER", "text": "Ich unterschreibe nicht. Das wollte ich Ihnen sagen." } ] },
+    { "note": "Ein Lichtspalt unter einer angelehnten Holztür am Ende des Flurs; darin ein Schatten, der eben noch ging und jetzt stillsteht",
+      "video": "assets/video/anruf_4.mp4", "rate": 0.55, "image": "assets/img/cut/anruf_4.jpg", "move": "in",
+      "telefon": true, "lines": [ { "speaker": "SOMMER", "text": "Drei aus unserem Haus haben unterschrieben, und alle drei sind tot." } ] },
+    { "note": "Regen läuft an einer Fensterscheibe herunter, dahinter verschwommen das rote A der Apotheke",
+      "video": "assets/video/anruf_5.mp4", "rate": 1.0, "image": "assets/img/cut/anruf_5.jpg", "move": "left",
+      "telefon": true, "lines": [
+        { "speaker": "SOMMER", "text": "Ich habe Angst." },
+        { "speaker": "SOMMER", "text": "Rufen Sie mich bitte zurück. Heute noch." } ] },
+    { "note": "Die Anzeige der Anlage im Dunkeln: eine rote Eins, die blinkt", "video": "assets/video/anruf_6.mp4", "rate": 1.0, "image": "assets/img/cut/anruf_6.jpg", "move": "in", "sfx": "aufgelegt", "dur": 3.5 }
+  ]
+}

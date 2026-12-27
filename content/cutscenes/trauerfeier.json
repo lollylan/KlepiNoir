@@ -1,0 +1,22 @@
+{
+  "music": "friedhof",
+  "ambience": "regen_aussen",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Hauptfriedhof im Regen von oben: ein Dutzend schwarze Schirme um einen hellen Sarg, graues Tageslicht, kahle Bäume; die Kamera sinkt langsam",
+      "video": "assets/video/trauer_1.mp4", "rate": 0.99, "image": "assets/img/cut/trauer_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Freitag. Von oben sieht eine Beerdigung aus wie ein Kreis aus Schirmen. Ich sehe sie nie von oben." } ] },
+    { "note": "Derselbe Kreis aus 55 cm Höhe: nasser Kies, Hosenbeine, Mantelsäume; scharf im Vordergrund graue Laufschuhe, durchnässt, die nicht stillstehen",
+      "video": "assets/video/trauer_2.mp4", "rate": 1.0, "image": "assets/img/cut/trauer_2.jpg", "move": "right",
+      "lines": [ { "speaker": "KLEPI", "text": "Graue Laufschuhe zum schwarzen Anzug. Der Doktor." } ] },
+    { "note": "Weiße Clogs mit durchsichtigen Überziehern im Kies, daneben handgenähte schwarze Oxfords, deren Sohlen trocken sind; zwischen beiden ein Schritt Abstand",
+      "video": "assets/video/trauer_3.mp4", "rate": 0.914, "image": "assets/img/cut/trauer_3.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Weiße Clogs. Schwarze Ledersohlen, trocken. Die beiden kennen sich und stehen so, als kennten sie sich nicht." } ] },
+    { "note": "Braune Budapester im Kies, alt und gepflegt, der rechte Absatz sichtbar schief abgelaufen; darüber die Spitze eines schwarzen Stockschirms mit Holzgriff, von der Wasser tropft",
+      "video": "assets/video/trauer_4.mp4", "rate": 0.909, "image": "assets/img/cut/trauer_4.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Braune Budapester, rechts schief. Doktor Wenning. Er steht am nächsten am Sarg." } ] },
+    { "note": "Schwarze Schnürstiefel, geputzt, abseits unter einem Baum; kein Schirm, Regen läuft über das Leder",
+      "video": "assets/video/trauer_5.mp4", "rate": 0.964, "image": "assets/img/cut/trauer_5.jpg", "move": "out",
+      "lines": [ { "speaker": "KLEPI", "text": "Und schwarze Schnürstiefel, abseits. Sie ist nicht zum Trauern hier." } ] }
+  ]
+}

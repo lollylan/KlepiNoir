@@ -1,0 +1,145 @@
+# Unterwegs mit Mila: Ziele wählen (Hotspot „Milas Wagen“ in jeder Außenszene) und Milas Tipp, wenn man nicht weiterweiß.
+
+=== ziele
+MILA: Wohin, Klepi?
+* Zum Pflegedienst am Ring -> zu_pflege_k2 {if kapitel == 2 & clue:kalender_abdruck & clue:brueckner_schritt & clue:geschwitzt & clue:vertrag_offen & clue:kartenrunde & !k2_dana_fertig}
+* Zum Alten Kranen -> zu_mainkai {if kapitel == 2 & k2_treffen & !k2_dana_fertig}
+* Zurück in die Praxis -> zu_praxis_k2 {if kapitel == 2 & k2_dana_fertig}
+* Zu Rottmann ins Büro -> zu_rottmann_k3 {if kapitel == 3 & k3_einladung & !k3_rottmann_fertig}
+* Zurück in die Praxis -> zu_praxis_k3 {if kapitel == 3 & k3_rottmann_fertig}
+* Zum Pflegedienst. Dana geht nicht ran. -> zu_pflege_k4 {if kapitel == 4 & !k4_dana_fertig}
+* In die Praxis -> zu_praxis_k4 {if kapitel == 4 & k4_dana_fertig}
+* In den Keller, zum Archiv -> zu_keller {if kapitel == 4 & k4_dana_fertig}
+* Zur Wohnung von Frau Sommer -> zu_wohnung_k4 {if kapitel == 4 & k4_dana_fertig}
+* Nach Haus Marienhöhe -> zu_residenz {if kapitel == 4 & clue:karteikarten}
+* Zu Rottmann. Heute noch. -> zu_rottmann_k4 {if kapitel == 4 & clue:karteikarten & clue:liste_rottmann & clue:druckprotokoll & clue:heimrechnung & clue:kaffee & !clue:schuhe_schreibtisch}
+* Noch nicht. -> mila_tipp
+
+=== zu_pflege_k2
+@scene pflegedienst default
+
+=== zu_mainkai
+MILA: Zehn Uhr am Kranen. Das ist wie im Film. Nur nasser.
+@scene mainkai default
+
+=== zu_praxis_k2
+@set neu_labor
+@scene labor empfang
+
+=== zu_rottmann_k3
+MILA: Oberstes Stockwerk. Da gibt es wenigstens einen Aufzug, der geht.
+@scene rottmann default
+
+=== zu_praxis_k3
+@set neu_sz_nacht
+@fade aus
+@scene sprechzimmer_nacht default
+
+=== zu_pflege_k4
+@set neu_pflege
+@scene pflegedienst default
+
+=== zu_praxis_k4
+@scene empfang default
+
+=== zu_keller
+MILA: Ich drücke. Du fährst.
+@scene keller default
+
+=== zu_wohnung_k4
+@set neu_wohnung
+@scene wohnung_sommer default
+
+=== zu_residenz
+@scene residenz default
+
+=== zu_rottmann_k4
+MILA: Um die Zeit? Da ist keiner mehr.
+KLEPI: Sein Licht brennt. Man sieht es von der Brücke aus.
+@set neu_rottmann
+@scene rottmann default
+
+# ---------- Milas Tipp ----------
+
+=== mila_tipp
+@if kapitel == 2 -> tipp_k2
+@if kapitel == 3 -> tipp_k3
+@if kapitel == 4 -> tipp_k4
+MILA: Ich bin da, Klepi.
+
+=== tipp_k2
+@if !clue:geschwitzt -> tipp_k2_dana
+@if !clue:kalender_abdruck -> tipp_k2_kalender
+@if !clue:vertrag_offen -> tipp_k2_tisch
+@if !clue:kartenrunde -> tipp_k2_foto
+@if !clue:brueckner_schritt -> tipp_k2_nachbar
+@if !k2_treffen -> tipp_k2_pflege
+@if !k2_dana_fertig -> tipp_k2_kranen
+MILA: Zurück in die Praxis. Mir ist kalt, und du willst in den Kühlschrank schauen.
+
+=== tipp_k2_dana
+MILA: Red mit der Pflegerin. Die hat sie gefunden. Frag, wie.
+
+=== tipp_k2_kalender
+MILA: In der Küche hängt ein Kalender. Da stimmt was nicht mit dem Datum.
+
+=== tipp_k2_tisch
+MILA: Auf dem Küchentisch liegt was. Ich lese es dir vor.
+
+=== tipp_k2_foto
+MILA: Das Foto an der Wand. Schau mal, wer da sitzt.
+
+=== tipp_k2_nachbar
+MILA: An der Tür steht ein Nachbar. Der will was loswerden.
+
+=== tipp_k2_pflege
+MILA: Die Dana weiß mehr, als sie sagt. Schau im Büro ins Regal und in den Papierkorb. Und dann leg ihr vor, was du findest.
+
+=== tipp_k2_kranen
+MILA: Zehn Uhr, Alter Kranen. Hat sie gesagt.
+
+=== tipp_k3
+@if !k3_einladung -> tipp_k3_rottmann
+@if !clue:modell -> tipp_k3_modell
+@if !k3_rottmann_fertig -> tipp_k3_miete
+MILA: Zurück in die Praxis. Die Kommissarin wollte heute Abend kommen.
+
+=== tipp_k3_rottmann
+MILA: Der im blauen Anzug, da hinten. Das ist der Rottmann. Dem gehört unser Haus.
+
+=== tipp_k3_modell
+MILA: Er hat uns eingeladen. Und wenn wir da sind: Schau dir das Modell an, mit dem er so angibt.
+
+=== tipp_k3_miete
+MILA: Frag ihn nach dem Doktor. Er hat am Grab so komisch von der Miete geredet.
+
+=== tipp_k4
+@if !k4_dana_fertig -> tipp_k4_dana
+@if !clue:liste_rottmann -> tipp_k4_telefon
+@if !clue:karteikarten -> tipp_k4_keller
+@if !clue:druckprotokoll -> tipp_k4_drucker
+@if !clue:heimrechnung -> tipp_k4_heim
+@if !clue:kaffee -> tipp_k4_henne
+@if !clue:schuhe_schreibtisch -> tipp_k4_rottmann
+MILA: Wessen Schuhe waren das, Klepi? Du kennst doch alle. Schau in dein Notizbuch.
+
+=== tipp_k4_dana
+MILA: Die Dana geht seit heute früh nicht ran. Sie hat Bürodienst. Fahren wir hin.
+
+=== tipp_k4_telefon
+MILA: Im Büro vom Pflegedienst lag ihr Telefon am Boden. Hast du das gesehen?
+
+=== tipp_k4_keller
+MILA: Grüne Tinte. So schreibt bei uns keiner mehr. Aber im Keller liegen vierzig Jahre Karteikarten.
+
+=== tipp_k4_drucker
+MILA: Wer deine Bögen gelesen hat, hat sie vielleicht gedruckt. Der Drucker im Labor merkt sich alles. Hast du selbst gesagt.
+
+=== tipp_k4_heim
+MILA: Der Doktor Wenning ist jeden Abend bei seiner Frau, in der Marienhöhe. Wenn du ihn fragen willst, dann dort.
+
+=== tipp_k4_henne
+MILA: Die Henneberger weiß was. Leg ihr vor, was du über Dienstag und Donnerstag hast. Oder den Schirm.
+
+=== tipp_k4_rottmann
+MILA: Der Rottmann ist der Einzige, der es bezeugen kann. Wenn er will.

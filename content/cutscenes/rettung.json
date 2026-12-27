@@ -1,0 +1,14 @@
+{
+  "music": "rettung",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Büroboden unter flackerndem Neonlicht aus 55 cm Höhe: eine Frau in Fleecejacke liegt auf der Seite, das Haar nass an der Stirn; zwei junge Hände halten ihre Hand, am Handgelenk eine gelbe Regenjacke",
+      "video": "assets/video/rettung_1.mp4", "rate": 0.904, "image": "assets/img/cut/rettung_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Ich kann keinen Puls fühlen und keinen Arm halten. Ich kann sagen, was zu tun ist. Heute hat das gereicht." } ] },
+    { "note": "Nah: ein Blutzuckermessgerät in einer zitternden Hand, auf der Anzeige die Zahl 32",
+      "video": "assets/video/rettung_2.mp4", "rate": 0.833, "image": "assets/img/cut/rettung_2.jpg", "move": "in", "dur": 3 },
+    { "note": "Die Glastür des Ladenlokals von innen, dahinter Blaulicht im Regen; zwei Paar orange Stiefel kommen herein, gesehen vom Boden",
+      "video": "assets/video/rettung_3.mp4", "rate": 1.0, "image": "assets/img/cut/rettung_3.jpg", "move": "right", "sfx": "martinshorn",
+      "lines": [ { "speaker": "KLEPI", "text": "Acht Minuten. Ich habe jede davon gezählt." } ] }
+  ]
+}

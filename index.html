@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Klepi Noir</title>
   <meta name="description" content="Ein Noir-Krimi im Browser. Klepi, der kleine Roboter aus der Hausarztpraxis, ermittelt.">
   <meta name="theme-color" content="#0c0b0a">
@@ -17,7 +17,7 @@
   <div class="bar bottom" aria-hidden="true"></div>
 
   <p id="goal" hidden></p>
-  <p id="prompt" hidden><kbd>E</kbd> <span id="prompt-verb"></span> <strong id="prompt-label"></strong></p>
+  <p id="prompt" hidden><kbd>Leertaste</kbd> <span id="prompt-verb"></span> <strong id="prompt-label"></strong></p>
   <p id="toast" role="status" hidden></p>
 
   <section id="dialogue" hidden aria-live="polite">
@@ -28,6 +28,12 @@
       <span id="dlg-more" hidden aria-hidden="true"></span>
       <ol id="dlg-choices"></ol>
     </div>
+    <button id="dlg-log" type="button">Verlauf <kbd>L</kbd></button>
+  </section>
+
+  <section id="log" hidden aria-label="Gesprächsverlauf">
+    <header><h2>Verlauf</h2><button id="log-close" type="button">Schließen <kbd>L</kbd></button></header>
+    <div id="log-list" tabindex="0"></div>
   </section>
 
   <section id="notebook" hidden aria-label="Notizbuch">
@@ -51,8 +57,16 @@
     <button id="cut-skip" type="button">Überspringen <kbd>Esc</kbd></button>
   </section>
 
-  <div id="chapter" hidden><p id="chapter-no"></p><h2 id="chapter-title"></h2></div>
+  <div id="chapter" hidden><h2 id="chapter-title"></h2><p id="chapter-no"></p></div>
   <div id="fade"></div>
+  <p id="loading" role="status" hidden><span></span></p>
+
+  <div id="touch" hidden>
+    <div id="touch-pad" aria-hidden="true"><i id="touch-knob"></i></div>
+    <button type="button" data-act="use" class="gross">Handeln</button>
+    <button type="button" data-act="notebook">Notizbuch</button>
+    <button type="button" data-act="pause">Pause</button>
+  </div>
 
   <section id="menu" hidden>
     <div class="menu-inner">
@@ -65,12 +79,14 @@
         <label>Stimmen <input type="range" min="0" max="1" step="0.05" data-key="voice"></label>
         <label>Geräusche <input type="range" min="0" max="1" step="0.05" data-key="sfx"></label>
         <label>Grafik
-          <select data-key="quality"><option value="hoch">Hoch</option><option value="mittel">Mittel</option><option value="niedrig">Niedrig</option></select>
+          <select data-key="quality"><option value="auto">Automatisch</option><option value="hoch">Hoch</option><option value="mittel">Mittel</option><option value="niedrig">Niedrig</option></select>
         </label>
+        <label class="check"><input type="checkbox" data-key="auto"> Zeilen laufen von selbst weiter</label>
         <label class="check"><input type="checkbox" data-key="subtitles"> Untertitel in Zwischensequenzen</label>
         <button id="settings-back" type="button">Zurück</button>
       </form>
-      <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> bewegen · Maus ziehen: umsehen · <kbd>E</kbd> handeln · <kbd>Tab</kbd> Notizbuch · <kbd>Esc</kbd> Pause</p>
+      <p class="keys touch-hilfe">Linke Bildhälfte: fahren. Rechte Bildhälfte: umsehen. Tippen: weiter.</p>
+      <p class="keys tasten-hilfe"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fahren · <kbd>Q</kbd><kbd>E</kbd> oder Maus ziehen: drehen · <kbd>Leertaste</kbd> handeln · <kbd>L</kbd> Verlauf · <kbd>Tab</kbd> Notizbuch · <kbd>Esc</kbd> Pause</p>
     </div>
   </section>
 

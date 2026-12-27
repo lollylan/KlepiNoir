@@ -1,0 +1,19 @@
+{
+  "music": "fahrt",
+  "ambience": "regen_auto",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Hinterhof bei Nacht im Regen: ein alter Kleinwagen, die Beifahrertür offen, auf dem Sitz ein kleiner weißer Umriss, den eine Hand in gelber Regenjacke anschnallt; Blick von schräg oben",
+      "video": "assets/video/fahrt_1.mp4", "rate": 0.55, "image": "assets/img/cut/fahrt_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Ich bin achtzehn Monate alt. Ich bin noch nie über eine Türschwelle getragen worden." } ] },
+    { "note": "Aus dem Wageninneren durch die Windschutzscheibe: Scheibenwischer, dahinter zerlaufene Stadtlichter und nasser Asphalt, am Lenkrad zwei Hände; die Wischer geben den Takt",
+      "video": "assets/video/fahrt_2.mp4", "rate": 1.0, "image": "assets/img/cut/fahrt_2.jpg", "move": "right",
+      "lines": [ { "speaker": "KLEPI", "text": "Draußen ist größer, als man es mir beschrieben hat. Und nasser." } ] },
+    { "note": "Seitenscheibe mit Regentropfen, darin als blasse Spiegelung zwei Antennen und zwei runde Augen; dahinter ziehen Gründerzeitfassaden vorbei",
+      "video": "assets/video/fahrt_3.mp4", "rate": 0.904, "image": "assets/img/cut/fahrt_3.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Zwei Häuser weiter. Mila fährt trotzdem. Sie sagt, ein Blutdruckgerät trägt man nicht durch den Regen." } ] },
+    { "note": "Ein Treppenhaus von unten nach oben gesehen, Holzgeländer in der Spirale, ganz oben ein einzelnes Licht; das Minutenlicht klickt und es wird dunkler",
+      "video": "assets/video/fahrt_4.mp4", "rate": 0.941, "image": "assets/img/cut/fahrt_4.jpg", "move": "out", "sfx": "lichtschalter",
+      "lines": [ { "speaker": "KLEPI", "text": "Dritter Stock. Kein Aufzug. Frau Sommer ist diese Treppe vierzig Jahre lang gegangen." } ] }
+  ]
+}

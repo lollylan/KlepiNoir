@@ -1,0 +1,188 @@
+# Büro des Pflegedienstes Sanderau. Kapitel 2 (Donnerstag), Kapitel 4 (Sonntag: Dana).
+
+=== betreten
+@if neu_pflege -> k4_dana
+@set war_pflege
+KLEPI [gedanke]: Donnerstag. Pflegedienst Sanderau, ein Ladenlokal am Ring. Im Fenster hängt ein Zettel: Wir suchen Verstärkung.
+KLEPI [gedanke]: Die Neonröhre flackert. Keiner hat Zeit, sie zu wechseln.
+@goal Finde heraus, was Dana Kreß verschweigt.
+
+# ---------- Umsehen ----------
+
+=== tourenplan
+@if kapitel == 4 -> tourenplan_k4
+KLEPI [gedanke]: Der Tourenplan. Dreißig Namen, dreißig Uhrzeiten. Frühtour, erste Zeile: Sommer, Mainsteig elf. Eingetragen: sechs Uhr zwanzig.
+@clue fundzeit {if k2_zeit_gefragt}
+KLEPI [gedanke]: Sie hat halb sieben gesagt. Zehn Minuten stand sie allein an diesem Bett, bevor sie angerufen hat. {if k2_zeit_gefragt}
+
+=== tourenplan_k4
+KLEPI [gedanke]: Sonntag. Eine Zeile, eine Pflegerin. Dana Kreß, Bürodienst.
+
+=== schluesselkasten
+KLEPI [gedanke]: Ein Schlüsselkasten. Dreißig Haken, dreißig Wohnungen. Wer hier arbeitet, kommt überall hinein.
+
+=== ordner
+KLEPI [gedanke]: Ein Ordner im untersten Fach. Auf dem Rücken steht: Abgänge.
+MILA: Abgänge. So nennen die das?
+MILA: Kilian, Ludwig. Februar vor zwei Jahren. Pfeuffer, Irmgard, März. Dürr, Hans, Juli. Bei allen dreien steht dasselbe Kürzel: Vertrag M W.
+KLEPI: Mainblick Wohnwert.
+MILA: Und bei allen dreien: verstorben zu Hause, nachts.
+@clue drei_tote
+
+=== papierkorb
+KLEPI [gedanke]: Ein Papierkorb. Papierkörbe stehen auf meiner Höhe. Ich mag sie.
+KLEPI [gedanke]: Ein aufgerissener Umschlag. Absender: Mainblick Wohnwert. Im Fenster steht noch der Betreff. Vermittlungsprämie, fünfhundert Euro.
+@clue praemien
+
+=== tassen
+KLEPI [gedanke]: Auf dem Schreibtisch stehen zwei Tassen. Mila sagt: Tee, noch lauwarm. Eine ist halb leer. Eine ist unberührt.
+@clue zwei_tassen
+KLEPI [gedanke]: Sie hatte Besuch. Sie hat ihm etwas angeboten. Man bietet niemandem Tee an, vor dem man Angst hat.
+
+=== telefon_dana
+@if clue:liste_rottmann -> telefon_wieder
+KLEPI [gedanke]: Ihr Telefon. Es ist ihr aus der Hand gefallen. Der Bildschirm ist noch an.
+MILA: Das dürfen wir nicht, Klepi.
+KLEPI: Lies nur, was oben steht.
+MILA: Eine Nachricht. An mich. Nicht abgeschickt. Sag dem Klepi, ich hab ein Foto von der Liste. Vom Rottmann seinem Schreibtisch.
+MILA: Da ist das Foto. Namen. Alle vom Mainsteig. Dahinter Stichworte.
+MILA: Lebt allein. Keine Angehörigen in der Nähe. Wohneigentum.
+KLEPI [gedanke]: Das sind meine Worte.
+MILA: Und am Rand hat einer was dazugeschrieben. Mit grüner Tinte. Schwach. Hält sich. Bald.
+@clue liste_rottmann
+KLEPI [gedanke]: Bald. Das steht neben dem Namen Sommer.
+@goal Wessen Handschrift ist das? Und wie kam jemand an deine Bögen?
+
+=== telefon_wieder
+KLEPI [gedanke]: Lebt allein. Keine Angehörigen in der Nähe. Wohneigentum. Ich höre mich selbst fragen.
+
+# ---------- Dana, Donnerstag ----------
+
+=== dana
+@if k2_treffen -> dana_wartet
+@if k2_dana_buero -> dana_buero_wieder
+DANA: Ihr schon wieder. Ich habe gesagt: nicht heute.
+KLEPI: Das war gestern.
+DANA [spoettisch]: Sehr genau, das Blutdruckgerät.
+@set k2_dana_buero
+@goto dana_b_fragen
+
+=== dana_buero_wieder
+DANA: Ich habe zu tun.
+@goto dana_b_fragen
+
+=== dana_wartet
+DANA: Zehn Uhr. Kranen. Geh jetzt.
+
+=== dana_b_fragen
+* Wie viele Ihrer Kunden haben an Rottmann verkauft? -> db_verkauf {once}
+* Sie waren im Juli bei mir, Frau Kreß. Sie sagten: zwei Mieten im Rückstand. -> db_hebel
+? drei_tote -> db_tote
+? schluss_muster -> db_tote
+? praemien -> db_praemien
+? fundzeit -> db_zeit
+? * -> db_egal
+* Wir gehen. -> END
+
+=== db_verkauf
+DANA: Woher soll ich das wissen? Ich wasche Leute. Ich lese nicht ihre Post.
+KLEPI [gedanke]: Im Papierkorb liegt ihre eigene. {if clue:praemien}
+@goto dana_b_fragen
+
+=== db_tote
+KLEPI: Kilian, Pfeuffer, Dürr. Alle drei haben an Mainblick Wohnwert verkauft. Alle drei sind tot. Frau Sommer hat es am Dienstag auf ein Band gesprochen. Jetzt ist sie es auch.
+DANA [leise]: Sie hat es gewusst?
+DANA: Nicht hier. Die Wände sind aus Pappe, und meine Chefin kommt um vier.
+@goto db_treffen
+
+=== db_praemien
+KLEPI: Fünfhundert Euro. Für einen Namen und eine Telefonnummer.
+DANA [wuetend]: Du wühlst in meinem Müll?
+KLEPI: Ich bin auf der Höhe von Ihrem Müll, Frau Kreß. Ich muss nicht wühlen.
+DANA [leise]: Das ist nicht verboten. Die Leute wollen verkaufen. Ich sage nur, wer.
+@goto db_treffen
+
+=== db_hebel
+@set schweigepflicht += 1
+@set k2_hebel
+DANA [kalt]: Das habe ich einem Fragebogen gesagt. Wegen meinem Rücken.
+KLEPI: Der Fragebogen bin ich.
+DANA [leise]: Dann weißt du ja, warum ich fünfhundert Euro nehme, wenn einer sie mir hinhält.
+@clue praemien
+KLEPI [gedanke]: Sie hat geantwortet, weil ich etwas wusste, das sie mir für ihren Rücken gesagt hat. Nicht hierfür.
+DANA: Und frag mich nie wieder so.
+@goto db_treffen
+
+=== db_treffen
+DANA: Heute Abend, zehn Uhr. Am Alten Kranen. Bring die Kleine mit, aber sonst keinen.
+@set k2_treffen
+@goal Zehn Uhr am Alten Kranen. Dana will reden.
+
+=== db_zeit
+KLEPI: Im Tourenplan steht sechs Uhr zwanzig. Angerufen haben Sie um halb sieben.
+DANA [leise]: Ich habe zehn Minuten da gestanden. Ich habe gedacht: die Vierte.
+KLEPI [gedanke]: Die Vierte. Sie zählt mit.
+@goto dana_b_fragen
+
+=== db_egal
+DANA: Das sagt mir nichts.
+@goto dana_b_fragen
+
+# ---------- Dana, Sonntag ----------
+
+=== k4_dana
+@set neu_pflege = false
+@music aus
+KLEPI [gedanke]: Sonntag. Das Licht brennt. Die Tür ist nicht abgeschlossen.
+MILA: Dana? Frau Kreß?
+MILA [nervoes]: Klepi. Sie liegt hinter dem Schreibtisch.
+KLEPI: Nicht schütteln. Sag mir, was du siehst.
+MILA [nervoes]: Sie atmet. Sie ist ganz nass. Das Haar, der Kragen. Kalt und nass.
+KLEPI [gedanke]: Das habe ich diese Woche schon einmal gehört.
+* Das ist das Herz. -> k4_falsch
+* Das ist ein Unterzucker. -> k4_richtig
+
+=== k4_falsch
+KLEPI [gedanke]: Nein. Nass geschwitzt, bewusstlos, achtunddreißig Jahre alt. Herz hat das diese Woche schon einmal einer genannt.
+@goto k4_richtig
+
+=== k4_richtig
+KLEPI: Das ist ein Unterzucker. Mila, hör zu. Ich sage es langsam.
+MILA [nervoes]: Sag mir, was ich machen soll. Sag es langsam. Meine Hände zittern.
+KLEPI: Erstens. Eins eins zwei. Du wählst, ich rede. Stell laut.
+KLEPI: Zweitens. Sie ist nicht wach. Nichts in den Mund, sie verschluckt sich. Dreh sie auf die Seite.
+MILA: Sie liegt auf der Seite.
+KLEPI: Drittens. In ihrer Tasche ist ein Messgerät. Jede Pflegerin hat eins.
+MILA: Zweiunddreißig. Klepi, da steht zweiunddreißig.
+KLEPI: Sag das der Leitstelle. Genau so. Bewusstlos, Blutzucker zweiunddreißig, keine Diabetikerin.
+@cutscene rettung
+KLEPI [gedanke]: Der Notarzt hat acht Minuten gebraucht. Mila hat ihre Hand gehalten. Ich habe gezählt.
+KLEPI [gedanke]: Am linken Oberarm klebt ein Pflaster. Es ist frisch.
+@clue dana_unterzucker
+MILA: Sie lebt. Der Notarzt sagt: zehn Minuten später nicht mehr.
+MILA: Du hast das gewusst. Einfach so.
+KLEPI: Ich habe es einmal nicht gewusst. Das reicht.
+KLEPI [gedanke]: Mila wählt die Nummer von der Karte.
+ENGELHARDT: Engelhardt.
+KLEPI: Hier ist Klepi. Dana Kreß liegt mit einem Blutzucker von zweiunddreißig im Rettungswagen. Sie ist keine Diabetikerin. Sie hat ein frisches Pflaster am Arm.
+ENGELHARDT: Wann?
+KLEPI: In der letzten Stunde.
+ENGELHARDT: Doktor Brandis sitzt seit gestern Abend bei mir im Keller.
+@clue brandis_haft
+KLEPI: Dann war er es nicht.
+ENGELHARDT: Dann hat er einen Helfer. Oder Sie haben mir den Falschen geliefert, Gerät.
+KLEPI [gedanke]: Ich habe ihr den Falschen geliefert.
+KLEPI: Ich möchte mit ihm sprechen.
+ENGELHARDT: Sie haben zwei Minuten. Ich höre mit.
+BRANDIS: Klepi.
+KLEPI: Herr Doktor. Wo waren Sie am Dienstagabend?
+BRANDIS: Im Hotel am Bahnhof. Bei einem Mann von einer Kette, die Praxen kauft. Ich wollte verkaufen, Klepi. Die Praxis, die Leute, dich.
+BRANDIS: Ich habe mich geschämt, es zu sagen. Ich habe nicht unterschrieben.
+KLEPI [gedanke]: Er hat sich geschämt. Dafür sitzt er in einem Keller.
+BRANDIS: Schau in meinen Kittel. Linke Tasche. {if vertrauen >= 2}
+BRANDIS: Und noch etwas. Bei Kilian, vor zwei Jahren, hatte ich ein Gefühl. Ich habe es weggeschoben. Es ging um jemanden, dem ich nichts zutrauen wollte. {if vertrauen >= 2}
+BRANDIS: Finde heraus, wer es war. Du bist der Einzige, der noch fragt. {if vertrauen < 2}
+ENGELHARDT: Die zwei Minuten sind um. Klepi: Bringen Sie mir einen, der es war. Nicht einen, der es gewesen sein könnte.
+@set k4_dana_fertig
+@music pflegedienst
+@goal Dana wollte dir etwas schicken. Sieh dich im Büro um.

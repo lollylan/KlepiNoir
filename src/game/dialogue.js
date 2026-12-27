@@ -11,6 +11,7 @@ export function createDialogue(game) {
   let advance = null;    // Auflöser für "weiter"
   let menu = null;       // { items, index, resolve }
   let running = false;
+  const verlauf = [];    // gesprochene Zeilen zum Zurückblättern
 
   function getScript(name) {
     if (!scripts.has(name)) {
@@ -30,26 +31,33 @@ export function createDialogue(game) {
     const ch = game.data.characters[step.speaker.toLowerCase()] ?? { name: step.speaker };
     const thought = step.mood === 'gedanke';
     game.state.addPerson(step.speaker.toLowerCase());
+    const da = game.world.npc(step.speaker.toLowerCase()); // Wer spricht und im Raum steht, kommt ins Bild
+    if (da) game.camera.setFocus(da.pos);
     nameEl.textContent = thought ? `${ch.name} denkt` : ch.name;
     nameEl.style.color = ch.color ?? '';
     box.classList.toggle('thought', thought);
     const img = ch.portraits?.[step.mood] ?? ch.portrait;
     portrait.hidden = !img;
     if (img && portrait.dataset.src !== img) { portrait.dataset.src = img; portrait.src = url(img); }
+    box.hidden = false;
     listEl.replaceChildren();
     more.hidden = true;
     textEl.textContent = '';
     const voiced = game.audio.hasVoice(step.speaker, step.text);
     typing = { text: step.text, shown: 0, voiced };
-    if (voiced) game.audio.say(step.speaker, step.text);
-    await waitAdvance();
+    verlauf.push({ name: thought ? `${ch.name} denkt` : ch.name, text: step.text, thought, color: ch.color });
+    if (verlauf.length > 200) verlauf.shift();
+    const spoken = voiced ? game.audio.say(step.speaker, step.text, { telefon: step.mood === 'telefon' || game.data.cfg.telefon?.[step.where.split(':')[0]]?.includes(step.speaker) }) : wait(1.2 + step.text.length * 0.055);
+    const dran = waitAdvance();
+    if (game.settings.auto) spoken.then(() => wait(0.45)).then(() => { if (typing?.text === step.text && advance && game.mode === 'dialogue') { typing.shown = typing.text.length; textEl.textContent = typing.text; press(); } });
+    await dran;
     game.audio.stopVoice();
   }
 
   function choose(choices, canPresent) {
     const items = choices.map((c) => ({ label: c.text, value: c }));
     if (canPresent) items.push({ label: 'Einen Hinweis vorlegen', value: 'present', present: true });
-    more.hidden = true;
+    box.hidden = false; more.hidden = true;
     listEl.replaceChildren(...items.map((it, i) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
@@ -77,7 +85,7 @@ export function createDialogue(game) {
   async function exec(step, ctx) {
     const st = game.state.get(), a = step.args;
     switch (step.cmd) {
-      case 'set': applySet(a, st); break;
+      case 'set': applySet(a, st); game.world.refresh(); break;
       case 'clue':
         if (game.state.addClue(a)) { game.audio.sfx('clue'); game.hud.toast(`Neuer Hinweis: ${game.data.clues[a]?.name ?? a}`); }
         break;
@@ -90,15 +98,15 @@ export function createDialogue(game) {
         if (m && evalCond(m[1].trim(), st)) return { goto: m[2] };
         break;
       }
-      case 'scene': { const [id, spawn] = a.split(/\s+/); ctx.after = () => game.gotoScene(id, spawn); return { end: true }; }
+      case 'scene': { const [id, spawn] = a.split(/\s+/); ctx.after = () => { if (ctx.chapter) { st.scene = id; st.spawn = spawn ?? 'default'; game.state.markChapter(ctx.chapter); } return game.gotoScene(id, spawn); }; return { end: true }; }
       case 'credits': ctx.after = () => game.credits(); return { end: true };
       case 'cutscene': box.hidden = true; await game.playCutscene(a, true); box.hidden = false; break;
-      case 'chapter': st.chapter = a; box.hidden = true; await game.hud.chapter(a); box.hidden = false; break;
+      case 'chapter': st.chapter = a; ctx.chapter = a; box.hidden = true; await game.hud.chapter(a); box.hidden = false; break;
       case 'music': game.audio.music(a === 'aus' ? null : a); break;
       case 'ambience': game.audio.ambience(a === 'aus' ? null : a); break;
       case 'sfx': game.audio.sfx(a); break;
       case 'wait': await wait(Number(a) || 1); break;
-      case 'fade': await game.hud.fade(a === 'aus' ? 1 : 0); break;
+      case 'fade': box.hidden = a === 'aus'; await game.hud.fade(a === 'aus' ? 1 : 0); break;
       case 'look': { const t = game.world.target(a); if (t) game.camera.setFocus(t.pos); break; }
       case 'save': game.state.save(); break;
       default: console.warn(`${step.where}: unbekannter Befehl @${step.cmd}`);
@@ -111,6 +119,7 @@ export function createDialogue(game) {
     if (running) return;
     running = true;
     const ctx = { after: null };
+    listEl.replaceChildren(); nameEl.textContent = ''; textEl.textContent = '';
     let [file, node] = ref.includes('#') ? ref.split('#') : [base ?? game.state.get().scene, ref];
     const st = game.state.get();
     const prev = game.setMode('dialogue');
@@ -151,7 +160,7 @@ export function createDialogue(game) {
         if (jump.includes('#')) [file, node] = jump.split('#'); else node = jump;
       }
     } finally {
-      box.hidden = true; typing = null; menu = null; advance = null; running = false;
+      box.hidden = true; listEl.replaceChildren(); typing = null; menu = null; advance = null; running = false;
       game.camera.setFocus(null);
       game.setMode(prev === 'dialogue' ? 'play' : prev);
       game.world.refresh();
@@ -172,7 +181,7 @@ export function createDialogue(game) {
   }
 
   return {
-    run, getScript,
+    run, getScript, verlauf,
     get running() { return running; },
     update(dt, pressed) {
       if (typing && typing.shown < typing.text.length) {

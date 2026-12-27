@@ -1,0 +1,24 @@
+# Archiv im Keller. Kapitel 4.
+
+=== ankunft
+KLEPI [gedanke]: Der Keller. Mila hat den Knopf gedrückt. Der Aufzug hat es sich überlegt und ist gefahren.
+KLEPI [gedanke]: Eine Birne, vierzig Jahre Papier. Hier unten liegt jeder, der je in dieser Praxis war. Nach dem Alphabet.
+
+=== karteikarten
+@if clue:karteikarten -> karten_wieder
+KLEPI [gedanke]: Ein Karteikasten, K bis S. Jemand hat ihn auf den Boden gestellt. Zum ersten Mal meint es ein Möbel gut mit mir.
+MILA: Kilian. Pfeuffer. Dürr steht weiter vorn, warte. Sommer. Ich lege sie dir hin.
+KLEPI [gedanke]: Vier Karten. Einträge seit neunzehnhundertsechsundachtzig. Steile Schrift, grüne Tinte. Das kleine g sieht aus wie eine Acht.
+KLEPI [gedanke]: Hausbesuch. Hausbesuch. Hausbesuch. Bis letzte Woche. Immer dieselbe Hand.
+@clue karteikarten
+MILA: Das ist die Schrift vom Doktor Wenning. Die kann keiner lesen außer der Henneberger.
+KLEPI [gedanke]: Er ist der Einzige, der mir Gute Nacht sagt.
+
+=== karten_wieder
+KLEPI [gedanke]: Grüne Tinte. Das g wie eine Acht. Vierzig Jahre lang dieselbe Hand.
+
+=== regal
+KLEPI [gedanke]: Regale bis zur Decke. Ich sehe die untersten zwei Reihen. A bis C.
+
+=== birne
+KLEPI [gedanke]: Eine nackte Birne an einem Kabel. Sie schaukelt, wenn oben einer geht. Oben geht keiner.

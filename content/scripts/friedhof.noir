@@ -1,0 +1,194 @@
+# Hauptfriedhof, Freitag elf Uhr. Kapitel 3.
+
+=== ankunft
+KLEPI [gedanke]: Freitag, elf Uhr. Hauptfriedhof. Mila hat mich in den Kies gestellt, neben einen Kranz.
+KLEPI [gedanke]: Von den Menschen sehe ich Mäntel und Schirme. Von unten sehe ich, wer sie sind.
+@clue schuhe
+@goal Hör dich am Grab um.
+
+=== sarg
+KLEPI [gedanke]: Ein Sarg aus heller Eiche. Darauf weiße Chrysanthemen. Kein Angehöriger hat sie bestellt. Frau Henneberger hat gesammelt.
+
+=== kraenze
+KLEPI [gedanke]: Zwei Kränze. Auf der einen Schleife steht: Praxis Doktor Brandis. Auf der anderen: In stillem Gedenken, Mainblick Wohnwert.
+KLEPI [gedanke]: Er hat einen Kranz geschickt. Für eine Frau, die nicht unterschrieben hat.
+
+# ---------- Doktor Wenning ----------
+
+=== wenning
+@if k3_wenning -> fw_wieder
+KLEPI [gedanke]: Braune Budapester im nassen Kies. Darüber ein schwarzer Stockschirm mit Holzgriff.
+@clue schirm_friedhof
+WENNING: Klepi. Dass Sie gekommen sind. Die Margarete hätte sich gefreut. Sie hat oft von Ihnen erzählt. Der höfliche junge Mann beim Doktor.
+KLEPI: Ich habe sie nach ihrem Schlaf gefragt. Sie hat gesagt, sie hat Angst.
+WENNING: Und was haben Sie geantwortet?
+KLEPI: Ich habe nach ihren Medikamenten gefragt.
+WENNING [leise]: Sehen Sie, mein Lieber. Das tun wir alle. Wir fragen nach den Medikamenten.
+@set k3_wenning
+@goto fw_fragen
+
+=== fw_wieder
+WENNING: Bleiben Sie ruhig bei mir stehen. Unter dem Schirm ist Platz.
+@goto fw_fragen
+
+=== fw_fragen
+* Die Kriminalpolizei hat die Einäscherung angehalten. -> fw_kripo {once}
+* Hätte man ihr sagen müssen, was mit den anderen geschehen ist? -> fw_sagen {once}
+* Wie geht es Ihrer Frau? -> fw_helga {once}
+? schirm -> fw_schirm
+? schluss_schirm -> fw_schirm
+? schluss_muster -> fw_muster
+? kartenrunde -> fw_muster
+? * -> fw_egal
+* Ich lasse Sie allein, Herr Doktor. -> END
+
+=== fw_kripo
+WENNING: Ich habe es gehört. Man schneidet sie auf. Eine Frau, die sich ihr Leben lang für alle Umstände entschuldigt hat.
+WENNING: Ich hoffe, Sie wissen, was Sie da angestoßen haben, Klepi. Ich sage das ohne Vorwurf.
+KLEPI [gedanke]: Er sagt es ohne Vorwurf. Es kommt trotzdem an.
+@goto fw_fragen
+
+=== fw_sagen
+WENNING: Was denn sagen? Dass ihre Freunde gestorben sind? Das wusste sie.
+WENNING: Die meisten wollen es gar nicht so genau wissen, mein Lieber. Sie wollen, dass einer da ist. Manchmal ist es das Gnädigste, wenn ein Mensch nichts mehr merkt.
+KLEPI: Ich bin dafür gebaut, es den Menschen zu sagen.
+WENNING: Ja. Das sind Sie. Ich habe mich oft gefragt, ob das ein Fortschritt ist.
+@goto fw_fragen
+
+=== fw_helga
+WENNING [traurig]: Sie erkennt mich nicht mehr. Sie hält mich für einen netten Herrn, der abends kommt. Ich bin gern der nette Herr.
+WENNING: Haus Marienhöhe. Es ist das Beste, was es gibt. Es kostet auch so.
+@goto fw_fragen
+
+=== fw_schirm
+KLEPI: Am Mittwoch um sieben stand so ein Schirm in unserem Ständer. Nass.
+WENNING: Solche Schirme gibt es viele, mein Lieber. Meiner ist älter als Sie.
+KLEPI [gedanke]: Das ist keine Antwort. Sonst gibt er immer eine.
+@goto fw_fragen
+
+=== fw_muster
+KLEPI: Vier Leute an einem Kartentisch. Alle vier sind tot.
+WENNING: Ich habe sie alle vier gekannt. Ich habe bei allen vieren am Bett gesessen. Fragen Sie mich nicht, wie das ist.
+KLEPI [gedanke]: Bei allen vieren am Bett. Ich habe nicht gefragt, wann.
+@goto fw_fragen
+
+=== fw_egal
+WENNING: Nicht hier, Klepi. Nicht an einem Grab.
+@goto fw_fragen
+
+# ---------- Rottmann ----------
+
+=== rottmann
+@if k3_einladung -> fr_wieder
+KLEPI [gedanke]: Schwarze Oxfords, handgenäht. Die Sohlen sind trocken. Er ist bis ans Grab gefahren worden.
+ROTTMANN: Und das ist das berühmte Gerät. Rottmann. Mir gehört das Haus, in dem Sie wohnen.
+KLEPI: Ich wohne nicht. Ich bin dort in Betrieb.
+ROTTMANN [spoettisch]: Noch besser. Die Betriebskosten zahlt Ihr Doktor auch nicht pünktlich.
+ROTTMANN: Herr Kollege! Ich lade alle auf ein Glas in den Ratskeller ein. Auf die Verstorbene.
+WENNING: Danke, nein. Ich trinke nicht mehr, seit meine Frau krank ist. Keinen Tropfen.
+@clue wenning_trinkt_nicht
+ROTTMANN: Schade. Und Sie, mein Kleiner? Kommen Sie mich besuchen. Oberstes Stockwerk, man sieht bis zur Festung. Bringen Sie jemanden mit, der Knöpfe drücken kann.
+KLEPI [gedanke]: Herr Kollege. So nennt er Doktor Wenning. Ich wüsste gern, in welchem Fach.
+@set k3_einladung
+@goal Rottmann hat dich eingeladen. Lass dich von Mila hinfahren.
+
+=== fr_wieder
+ROTTMANN: Nicht hier, mein Kleiner. Geschäfte bespricht man im Trockenen.
+
+# ---------- Engelhardt ----------
+
+=== engelhardt
+ENGELHARDT: Sie sind zu klein für eine Beerdigung. {once}
+KLEPI [gedanke]: Schwarze Schnürstiefel. Sie steht abseits, dort, wo man alle sieht. {once}
+ENGELHARDT: Der Sarg da vorn fährt nach der Feier nicht ins Krematorium. Er fährt in die Rechtsmedizin. Das wissen bisher drei Leute. Sie sind der vierte. {once}
+@goto fe_fragen
+
+=== fe_fragen
+* Was suchen die Rechtsmediziner? -> fe_suche {once}
+* Was stand schon einmal auf einem Schein? -> fe_heim {once} {if schweigepflicht == 0}
+? schluss_insulin -> fe_insulin
+? insulin_fehlt -> fe_insulin
+? * -> fe_egal
+* Ich höre mich um. -> END
+
+=== fe_suche
+ENGELHARDT: Eine Einstichstelle. Und Zucker, dort, wo er sich nach dem Tod noch messen lässt. Wenn Sie recht haben, finden die beides.
+KLEPI: Und wenn ich nicht recht habe?
+ENGELHARDT: Dann habe ich eine alte Frau umsonst aufschneiden lassen, weil ein Gerät angerufen hat.
+@goto fe_fragen
+
+=== fe_heim
+ENGELHARDT [leise]: Vor zwölf Jahren. Ein Heim in der Zellerau. Elf Tote in einem Winter. Auf jedem Schein stand natürlich.
+ENGELHARDT: Ich habe die Akte zugemacht. Ein Jahr später hat eine Nachtschwester gestanden. Für vier davon.
+@clue engelhardt_heim
+KLEPI: Deshalb schlafen Sie nicht.
+ENGELHARDT: Das haben Sie nicht aus Ihrem Bogen. Das habe ich Ihnen eben gesagt. Merken Sie sich den Unterschied.
+@goto fe_fragen
+
+=== fe_insulin
+ENGELHARDT: Wenn es Insulin war, kommt es aus einer Praxis, einer Apotheke oder einem Nachttisch. In Ihrer Praxis steht ein Kühlschrank, in dem etwas fehlt.
+ENGELHARDT: Ich komme morgen Abend vorbei. Sagen Sie Ihrem Doktor, er soll da sein.
+@goto fe_fragen
+
+=== fe_egal
+ENGELHARDT: Später.
+@goto fe_fragen
+
+# ---------- Brandis ----------
+
+=== brandis
+@if k3_brandis -> fb_wieder
+KLEPI [gedanke]: Graue Laufschuhe zum schwarzen Anzug. Er hat keine anderen.
+BRANDIS: Du hast die Kripo angerufen.
+KLEPI: Ja.
+BRANDIS: Ich habe deine Nachricht um zwei Uhr nachts gehört. Danke, dass du es mir vorher gesagt hast. Glaube ich. {if k2_gewarnt}
+BRANDIS: Ich habe es von einer Kommissarin erfahren, die um acht in meinem Wartezimmer stand. Nicht von dir. {if k2_nicht_gewarnt}
+BRANDIS: Sie schneiden sie auf, Klepi. Meine Patientin. Wegen eines Scheins, den ich unterschrieben habe.
+@set k3_brandis
+@goto fb_fragen
+
+=== fb_wieder
+BRANDIS: Was noch?
+@goto fb_fragen
+
+=== fb_fragen
+* Haben Sie sie gründlich untersucht? -> fb_untersucht {once}
+* Wo waren Sie am Dienstagabend? -> fb_abend {once}
+* Ich bin auf Ihrer Seite, Herr Doktor. -> fb_seite {once}
+? vier_scheine -> fb_scheine
+? * -> fb_egal
+* Ich lasse Sie. -> END
+
+=== fb_untersucht
+BRANDIS: Ich habe getan, was man tut.
+KLEPI: Die Pflegerin sagt, Sie haben die Decke nicht weggenommen.
+BRANDIS [leise]: Ich kam aus dem Notdienst. Ich hatte drei Stunden geschlafen. Sie lag da wie alle. Ja. Ich habe die Decke nicht weggenommen.
+KLEPI [gedanke]: Das ist diese Woche das erste Mal, dass er mir eine ganze Antwort gibt.
+@goto fb_fragen
+
+=== fb_abend
+BRANDIS: Zu Hause. Das habe ich dir gesagt.
+KLEPI [gedanke]: Er sieht dabei auf seine Schuhe. Ich bin auf der Höhe seiner Schuhe. Es hilft ihm nicht.
+@goto fb_fragen
+
+=== fb_seite
+@set vertrauen += 1
+BRANDIS: Du bist ein Gerät, Klepi. Du hast keine Seite.
+BRANDIS [leise]: Aber danke.
+@goto fb_fragen
+
+=== fb_scheine
+BRANDIS: Viermal ich. Ich weiß. Ich habe heute Nacht alle vier Akten gelesen.
+KLEPI: Und?
+BRANDIS: Und bei keinem hätte ich es anders gemacht. Das ist es ja.
+@goto fb_fragen
+
+=== fb_egal
+BRANDIS: Nicht jetzt.
+@goto fb_fragen
+
+# ---------- Dana ----------
+
+=== dana
+DANA [leise]: Schau mich nicht an. Der Rottmann steht da drüben.
+DANA: Ich habe nichts gesagt. Sag du auch nichts. Ich überlege noch.

@@ -1,0 +1,15 @@
+{
+  "music": "mainkai",
+  "ambience": "regen_aussen",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Der Alte Kranen am Mainkai bei Nacht, schwarz gegen den Himmel, im Hintergrund die angestrahlte Festung; Regen fällt schräg durch das Laternenlicht; langsame Fahrt nach vorn",
+      "video": "assets/video/mainkai_1.mp4", "rate": 0.906, "image": "assets/img/cut/mainkai_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Donnerstag, zehn Uhr abends. Die Stadt hat ihre Festung angeknipst und ist schlafen gegangen." } ] },
+    { "note": "Nasses Kopfsteinpflaster aus 55 cm Höhe, darin gespiegelt eine Laterne und die Festung auf dem Kopf; am oberen Bildrand ein Paar weiße Clogs mit Überziehern, die auf der Stelle treten",
+      "video": "assets/video/mainkai_2.mp4", "rate": 0.934, "image": "assets/img/cut/mainkai_2.jpg", "move": "right",
+      "lines": [ { "speaker": "KLEPI", "text": "Weiße Clogs. Sie tritt von einem Fuß auf den anderen. Menschen tun das, bevor sie etwas sagen, das sie lange nicht gesagt haben." } ] },
+    { "note": "Eine Frau in Fleecejacke unter der Laterne, von hinten und von unten, Zigarettenrauch steigt ins Licht; ihr Gesicht bleibt im Schatten",
+      "video": "assets/video/mainkai_3.mp4", "rate": 1.0, "image": "assets/img/cut/mainkai_3.jpg", "move": "out", "dur": 4 }
+  ]
+}

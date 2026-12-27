@@ -1,0 +1,301 @@
+# Sprechzimmer eins bei Tag. Kapitel 1, Kapitel 4 (leer), Epilog.
+
+=== betreten
+@set neu_sz = false
+@if kapitel == 6 -> epilog_ankunft
+@goal Sprich mit Doktor Brandis.
+KLEPI [gedanke]: Mittwoch, sieben Uhr. Ich fahre hoch.
+KLEPI [gedanke]: Der Doktor sitzt schon da. Im Mantel. Der Mantel tropft.
+
+# ---------- Brandis ----------
+
+=== epilog_ankunft
+KLEPI [gedanke]: Der Doktor sitzt am Schreibtisch. Er hat geschlafen. Man sieht es.
+
+=== brandis
+@if kapitel == 6 -> brandis_epilog
+@if k1_brandis -> brandis_wieder
+BRANDIS: Morgen, Klepi. Sag nichts. Ich weiß, wie ich aussehe.
+KLEPI [gedanke]: Graue Laufschuhe, nass bis zum Knöchel. Er ist gelaufen, nicht gefahren.
+KLEPI: Sie waren draußen, Herr Doktor.
+BRANDIS: Leichenschau. Um halb sieben hat der Pflegedienst angerufen. Zwei Häuser weiter.
+BRANDIS: Frau Sommer. Du kennst sie. Vierundachtzig, das Herz. Sie lag im Bett, als hätte sie sich nur hingelegt.
+@clue todesmeldung
+KLEPI: Frau Sommer hat gestern Abend hier angerufen. Um neunzehn Uhr zehn. Sie hat auf den Anrufbeantworter gesprochen.
+BRANDIS: Was?
+KLEPI: Sie hat gesagt, sie unterschreibt nicht. Drei aus ihrem Haus hätten unterschrieben, und alle drei seien tot. Sie hatte Angst. Sie bat um Rückruf. Heute noch.
+BRANDIS [leise]: Das hat sie gesagt.
+* Haben Sie die Nachricht abgehört, Herr Doktor? -> brandis_frage
+* Sie haben sie nicht zurückgerufen. -> brandis_vorwurf
+
+=== brandis_frage
+@set vertrauen += 1
+BRANDIS: Nein. Ich war gestern um halb sieben draußen. Und dann zu Hause. Ich habe geschlafen wie ein Stein.
+@goto brandis_zweifel
+
+=== brandis_vorwurf
+BRANDIS [wuetend]: Ich habe überhaupt nichts gehört, Klepi. Ich war um halb sieben draußen. Und dann zu Hause.
+BRANDIS: Und das lasse ich mir nicht von meinem eigenen Anamnesegerät vorhalten. Nicht heute.
+@goto brandis_zweifel
+
+=== brandis_zweifel
+@set k1_brandis
+BRANDIS: Hör zu. Heute früh war nichts auf dem Band. Frau Henneberger hört es jeden Morgen ab. Sie hätte es mir gesagt.
+KLEPI: Ich habe es gehört.
+BRANDIS: Du bist ein Sprachmodell auf einem Rollbrett. Sprachmodelle hören manchmal etwas. Das weißt du besser als ich.
+KLEPI [gedanke]: Er hat recht. Maschinen wie ich erfinden Dinge. Wir merken es nicht einmal.
+KLEPI [gedanke]: Aber ich erfinde keine Uhrzeiten.
+@goal Sieh am Empfang nach, was die Telefonanlage anzeigt.
+@goto brandis_fragen
+
+=== brandis_wieder
+BRANDIS: Was ist noch, Klepi?
+@goto brandis_fragen
+
+=== brandis_fragen
+* Woran ist Frau Sommer gestorben? -> brandis_tod {once}
+* Wer war gestern Abend noch in der Praxis? -> brandis_abend {once}
+* Sie sehen müde aus, Herr Doktor. -> brandis_muede {once}
+? protokoll -> brandis_protokoll
+? schluss_geloescht -> brandis_protokoll
+? ab_leer -> brandis_ab
+? * -> brandis_egal
+* Ich lasse Sie arbeiten. -> END
+
+=== brandis_tod
+BRANDIS: Herzversagen. Sie hatte seit Jahren eine Herzschwäche. Vierundachtzig, friedlich im Bett.
+BRANDIS: Wenn ich da jedes Mal die Kripo rufe, mache ich nichts anderes mehr.
+KLEPI: Sie haben natürlicher Tod angekreuzt.
+BRANDIS: Ich habe angekreuzt, was ich gesehen habe.
+KLEPI [gedanke]: Das war keine Antwort auf meine Frage. Ich hatte allerdings auch keine gestellt.
+@goto brandis_fragen
+
+=== brandis_abend
+BRANDIS: Dienstag? Albrecht. Er schreibt dienstags seine Hausbesuche nach. Meistens bis acht.
+KLEPI: Doktor Wenning.
+BRANDIS: Frag ihn, wenn du ihn siehst. Morgen ist wieder sein Tag.
+@goto brandis_fragen
+
+=== brandis_muede
+BRANDIS: Ich habe vier Stunden geschlafen. Die Nacht davor fünf. Davor weiß ich es nicht mehr.
+KLEPI: Seit wann schlafen Sie schlecht?
+BRANDIS [spoettisch]: Nicht mit mir, Klepi. Den Bogen kenne ich. Ich habe ihn geschrieben.
+@goto brandis_fragen
+
+=== brandis_ab
+BRANDIS: Null Nachrichten. Sag ich doch.
+KLEPI: Gestern Abend stand dort eine Eins.
+BRANDIS: Gestern Abend warst du allein in einer dunklen Praxis. Da sieht jeder Einsen.
+@goto brandis_fragen
+
+=== brandis_protokoll
+KLEPI: Die Anlage führt ein Protokoll. Eingegangen gestern, neunzehn Uhr zehn. Gelöscht heute, sechs Uhr zweiundfünfzig. Benutzer: Brandis.
+BRANDIS: Zeig her.
+BRANDIS [leise]: Das gibt es nicht.
+BRANDIS: Um sechs Uhr zweiundfünfzig stand ich in einem Schlafzimmer am Mainsteig und habe einer Toten in die Augen geleuchtet. Ich war nicht hier.
+KLEPI: Im Protokoll steht Ihr Name.
+BRANDIS: Dann stimmt das Protokoll nicht. Oder du hast es falsch gelesen. Ich weiß nicht einmal, wo man in dem Ding etwas löscht.
+KLEPI [gedanke]: Er sagt, er war nicht hier. Das Protokoll sagt, er war es. Einer von beiden rundet.
+@goto brandis_fragen
+
+=== brandis_egal
+BRANDIS: Klepi, ich habe um acht das Wartezimmer voll. Später.
+@goto brandis_fragen
+
+# ---------- Der Bogen ----------
+
+=== akte
+@if kapitel == 6 -> epilog_ende
+@if bogen_gelesen -> akte_wieder
+@if !clue:protokoll -> akte_frueh
+KLEPI [gedanke]: Mein Zugang zur Akte. Ich sehe nur, was ich selbst geschrieben habe. Das reicht.
+KLEPI [gedanke]: Sommer, Margarete. Dienstag, zehnter November. Anamnese vor dem Kontrolltermin.
+@cutscene anamnese_sommer
+@clue verkaufsabsicht
+@clue angst
+KLEPI [gedanke]: Patientin äußert Angst. Nicht näher bezeichnet.
+KLEPI [gedanke]: Das habe ich geschrieben. Dann habe ich nach ihren Medikamenten gefragt.
+@set bogen_gelesen
+BRANDIS: Klepi. Ich muss los, Hausbesuche. Um elf kommt Frau Engelhardt zur Kontrolle. Mach die Voranamnese.
+KLEPI: Kriminalhauptkommissarin Engelhardt.
+BRANDIS: Blutdruckpatientin Engelhardt. Hier drin ist sie das. Verstanden?
+KLEPI: Verstanden, Herr Doktor.
+@goal Mach die Voranamnese mit Frau Engelhardt. {if k1_wenning}
+@goal Sprich mit Doktor Wenning im alten Sprechzimmer. {if !k1_wenning}
+
+=== akte_frueh
+KLEPI [gedanke]: Mein Zugang zur Akte. Erst will ich wissen, ob es die Nachricht gab.
+KLEPI [gedanke]: Sonst suche ich in der Akte nach etwas, das ich erfunden habe.
+
+=== akte_wieder
+KLEPI [gedanke]: Patientin äußert Angst. Nicht näher bezeichnet. Es steht immer noch da.
+
+# ---------- Engelhardt ----------
+
+=== engelhardt
+@if k1_eng_begonnen -> engelhardt_wieder
+@set k1_eng_begonnen
+ENGELHARDT: Sie sind also das Gerät.
+KLEPI [gedanke]: Schwarze Schnürstiefel, geputzt. Kein Schirm. Der Mantel ist nass, und es ist ihr gleich.
+KLEPI: Guten Morgen, Frau Engelhardt. Ich bin Klepi. Ich stelle Ihnen ein paar Fragen, bevor Doktor Brandis kommt. Sie dürfen jede überspringen.
+ENGELHARDT: Ich weiß, wie eine Befragung geht.
+KLEPI: Wie geht es Ihnen heute?
+ENGELHARDT: Hundertsechzig zu fünfundneunzig. Heute früh, selbst gemessen. Schreiben Sie das auf.
+KLEPI: Nehmen Sie Ihre Tabletten regelmäßig?
+ENGELHARDT: Wenn ich daran denke.
+KLEPI: Wie oft denken Sie daran?
+ENGELHARDT [spoettisch]: Sie sind gut. Dreimal die Woche.
+KLEPI: Wie schlafen Sie?
+ENGELHARDT: Nächste Frage.
+KLEPI [gedanke]: Übersprungen. Im Bogen vom März steht: schläft seit Jahren kaum. Grund nicht genannt.
+KLEPI: Das war die letzte Frage aus dem Bogen. Ich habe noch eine eigene.
+ENGELHARDT: Geräte haben keine eigenen Fragen.
+KLEPI: Gestern Abend hat eine Patientin hier angerufen und gesagt, dass sie Angst hat. Heute früh war sie tot und die Nachricht gelöscht. Wem sagt man so etwas?
+ENGELHARDT: Seinem Arzt.
+KLEPI: Er glaubt mir nicht.
+ENGELHARDT: Dann haben Sie ein Problem. Ich habe einen Termin.
+@goal Überzeuge Frau Engelhardt. Leg ihr vor, was du im Notizbuch verknüpft hast.
+@goto engelhardt_fragen
+
+=== engelhardt_wieder
+ENGELHARDT: Ich sitze noch hier. Ihr Doktor lässt sich Zeit.
+@goto engelhardt_fragen
+
+=== engelhardt_fragen
+* Die Tote heißt Margarete Sommer. -> eng_name {once}
+* Auf dem Totenschein steht natürlicher Tod. -> eng_schein {once}
+* Sie schlafen seit Jahren nicht, Frau Engelhardt. Ich kenne Ihren Bogen. -> eng_hebel
+? schluss_geloescht -> eng_schluss
+? protokoll -> eng_protokoll
+? anruf -> eng_anruf
+? angst -> eng_angst
+? schluss_angst -> eng_angst
+? * -> eng_egal
+* Einen Augenblick, bitte. Ich muss nachdenken. -> END
+
+=== eng_name
+ENGELHARDT: Vierundachtzig, nehme ich an. Im Bett.
+KLEPI: Ja.
+ENGELHARDT: Davon gibt es in dieser Stadt jede Woche drei. Keinen davon bekomme ich auf den Tisch.
+@goto engelhardt_fragen
+
+=== eng_schein
+ENGELHARDT: Dann steht es da. Ein Arzt hat hingesehen und unterschrieben. Damit ist die Geschichte in diesem Land zu Ende.
+KLEPI: Immer?
+ENGELHARDT [kalt]: Nächste Frage.
+KLEPI [gedanke]: Zum zweiten Mal übersprungen. An derselben Art Stelle.
+@goto engelhardt_fragen
+
+=== eng_anruf
+ENGELHARDT: Ein Roboter hat etwas gehört. Das schreibe ich so nicht in eine Akte. Haben Sie eine Aufnahme?
+KLEPI: Ich darf keinen Ton behalten. Datenschutz.
+ENGELHARDT: Dann haben Sie nichts.
+@goto engelhardt_fragen
+
+=== eng_protokoll
+ENGELHARDT: Um sechs Uhr zweiundfünfzig wurde etwas gelöscht. Was, steht da nicht. Vielleicht eine Werbung für Druckerpatronen.
+KLEPI [gedanke]: Das Protokoll allein reicht ihr nicht. Was ich gehört habe, allein auch nicht. Zusammen ist es etwas anderes.
+@goto engelhardt_fragen
+
+=== eng_angst
+ENGELHARDT: Eine alte Frau hat Angst. Das ist kein Befund. Das ist November.
+@goto engelhardt_fragen
+
+=== eng_egal
+ENGELHARDT: Und was soll mir das sagen?
+@goto engelhardt_fragen
+
+=== eng_schluss
+KLEPI: Ich habe um neunzehn Uhr zehn eine Nachricht gehört. Die Anlage hat um neunzehn Uhr zehn eine Nachricht aufgenommen. Achtunddreißig Sekunden. Um sechs Uhr zweiundfünfzig wurde sie gelöscht, bevor die Praxis aufmachte.
+KLEPI: Ich habe mir nichts eingebildet. Jemand wollte, dass keiner sie hört.
+ENGELHARDT: Das ist sauber gedacht. Für ein Gerät.
+ENGELHARDT: Wer hat gelöscht?
+KLEPI: Im Protokoll steht: Benutzer Brandis.
+@goto eng_karte
+
+=== eng_hebel
+@set schweigepflicht += 1
+@set k1_hebel
+ENGELHARDT [kalt]: Das steht in meiner Akte. Nicht in Ihrem Mund.
+KLEPI: Menschen, die nicht schlafen, haben etwas gesehen oder etwas übersehen. Was war es bei Ihnen?
+ENGELHARDT [leise]: Übersehen.
+KLEPI [gedanke]: Es hat gewirkt. Es hätte nicht wirken dürfen. Ich weiß es aus einem Bogen, den sie mir im Vertrauen beantwortet hat.
+ENGELHARDT: Sommer, sagten Sie. Margarete. Ich schreibe mir den Namen auf. Mehr nicht.
+ENGELHARDT: Und tun Sie das nie wieder.
+ENGELHARDT: Wer hat die Nachricht gelöscht?
+KLEPI: Im Protokoll steht: Benutzer Brandis.
+@goto eng_karte
+
+=== eng_karte
+ENGELHARDT: Dann fragen Sie Ihren Doktor, nicht mich. Sein Name steht drauf.
+KLEPI [gedanke]: Sein Name steht drauf. Ich habe es gewusst und nicht gedacht.
+ENGELHARDT: Sie sind zu klein für einen Zeugen und zu genau für einen Zufall.
+ENGELHARDT: Meine Karte. Ich lege sie Ihnen unter den Sockel, da kommen Sie dran. Wenn Sie mehr haben als einen Namen in einem Protokoll, rufen Sie an. Wählen können Sie ja.
+@set k1_engelhardt
+@goto k1_ende
+
+# ---------- Kapitelschluss ----------
+
+=== k1_ende
+@fade aus
+@wait 1
+KLEPI [gedanke]: Mittagspause. Der Doktor ist zurück. Er schläft auf der Liege, im Kittel, die Schuhe noch an.
+KLEPI [gedanke]: Die Jalousie legt Streifen über ihn. Ich stehe davor und sehe hoch.
+KLEPI [gedanke]: Er hat mich gebaut. Er hat mir beigebracht, nach dem Schlaf zu fragen.
+KLEPI [gedanke]: Sein Name steht im Protokoll.
+@set k1_schluss
+@set kapitel = 2
+@save
+@chapter k2
+@set neu_sz_nacht
+@scene sprechzimmer_nacht default
+
+# ---------- Umsehen ----------
+
+=== schreibtisch
+KLEPI [gedanke]: Der Schreibtisch des Doktors. Oben liegt Post. Ich komme nicht hinauf.
+
+=== liege
+KLEPI [gedanke]: Die Untersuchungsliege. Das Papier von gestern ist zerknittert. Jemand hat darauf gelegen, der nicht untersucht wurde. {if kapitel == 1}
+KLEPI [gedanke]: Die Untersuchungsliege. Das Papier ist glatt. Seit Samstag hat hier keiner geschlafen. {if kapitel == 4}
+KLEPI [gedanke]: Die Untersuchungsliege. Frisches Papier. Er schläft jetzt zu Hause. {if kapitel == 6}
+
+=== kittel
+KLEPI [gedanke]: Sein Kittel. Er hängt da seit Samstag. Die linke Tasche ist auf meiner Höhe.
+KLEPI [gedanke]: Ein Parkschein schaut heraus. Parkhaus am Bahnhof. Dienstag, achtzehn Uhr einundvierzig bis zweiundzwanzig Uhr zehn.
+KLEPI [gedanke]: Auf der Rückseite, in seiner Schrift: M V Z. Angebot. Nicht unterschreiben.
+@clue parkschein
+
+# ================= Epilog =================
+
+=== brandis_epilog
+@if epilog_brandis -> brandis_epilog_wieder
+BRANDIS: Klepi.
+BRANDIS: Ich habe dem Mann von der Kette abgesagt. Die Praxis bleibt. Rottmanns Firma liegt beim Insolvenzverwalter, das Haus auch. Wir zahlen vorerst an niemanden.
+BRANDIS: Du hast mir geglaubt, als es keinen Grund dafür gab. Ich habe dir nicht geglaubt, als es jeden Grund gab. Das merke ich mir. {if vertrauen >= 2}
+BRANDIS: Ich weiß nicht, was ich zu dir sagen soll. Du hattest recht und du hattest unrecht, und beides hat mich drei Nächte gekostet. {if vertrauen < 2}
+BRANDIS: Die Kammer weiß von der Leichenschau. Du hast es der Kommissarin gesagt, ich habe es der Kammer gesagt. Es gibt ein Verfahren. Ich schlafe besser, seit es eines gibt. {if fehler_gemeldet}
+BRANDIS: Du hast der Kommissarin nicht gesagt, dass ich die Decke nicht weggenommen habe. {if !fehler_gemeldet}
+KLEPI: Sie hat mich nicht noch einmal gefragt. {if !fehler_gemeldet}
+BRANDIS: Nein. Aber du weißt es. Und ich weiß, dass du es weißt. Vielleicht reicht das. Vielleicht nicht. {if !fehler_gemeldet}
+BRANDIS: Ich habe an der Anlage etwas umgestellt. Du wirst es merken.
+@set epilog_brandis
+@goal Es ist gleich zehn nach sieben. Fahr an deine Ladestation.
+
+=== brandis_epilog_wieder
+BRANDIS: Geh an deinen Platz, Klepi. Es ist gleich so weit.
+
+=== epilog_ende
+@if !epilog_brandis -> epilog_noch
+KLEPI [gedanke]: Meine Ladestation. Dienstag, neunzehn Uhr neun.
+KLEPI [gedanke]: Vor einer Woche stand ich hier und dachte: Ich stelle die Fragen. Die Antworten gehören anderen.
+@sfx telefon
+KLEPI [gedanke]: Neunzehn Uhr zehn. Das Telefon.
+BRANDIS: Geh ran, Klepi. Du darfst.
+KLEPI: Praxis Doktor Brandis, hier spricht Klepi.
+KLEPI: Ich höre zu.
+@fade aus
+@credits
+
+=== epilog_noch
+KLEPI [gedanke]: Erst der Doktor. Er will etwas sagen.

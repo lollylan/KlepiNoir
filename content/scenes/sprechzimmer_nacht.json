@@ -1,0 +1,33 @@
+{
+  "id": "sprechzimmer_nacht",
+  "name": "Sprechzimmer eins, bei Nacht",
+  "bounds": [-3, -2.5, 3, 2.5],
+  "atmo": {"sky": "#020308", "fog": 0.012, "ambient": 0, "music": "praxis_nacht", "ambience": "regen_innen", "spiegel": {"material": ["linoleum"], "staerke": 0.55, "weich": 0.007}, "staub": {"raum": [-1.5, 0.2, -2, 2.5, 2.4, 2], "anzahl": 90, "dichte": 0.25}, "grade": {"saturation": 0.16, "contrast": 1.1, "exposure": 1.35}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [-1.7, -0.6], "dir": 60}, "empfang": {"pos": [1.8, 1.1], "dir": -90}},
+  "onEnter": {"run": "betreten", "if": "!war_sz_nacht | neu_sz_nacht"},
+  "lightmap": {"map": "assets/models/schauplaetze/sprechzimmer_nacht_licht.jpg", "scale": 1.2334},
+  "model": "assets/models/schauplaetze/sprechzimmer.glb",
+  "parts": {"stuhl_arzt": "", "stuhl_patient": "kapitel != 3 & !wenning_sitzt", "kittel": "seen:sprechzimmer_nacht#k3_festnahme"},
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [2.6, 4.3, -6.2], "target": [0.1, 0.6, 0.2], "color": "#a9bde8", "intensity": 150, "angle": 16, "dist": 0, "soft": 0.3},
+    {"type": "light", "kind": "spot", "pos": [0.3, 1.12, -1.72], "target": [0.24, 0.7, -1.6], "color": "#ffbd70", "intensity": 13, "angle": 62, "dist": 0, "soft": 0.8, "flicker": 0.12},
+    {"type": "light", "kind": "point", "pos": [0.27, 1.0, -1.62], "color": "#ffb060", "intensity": 0.9, "dist": 0},
+    {"type": "light", "kind": "point", "pos": [-2.35, 0.28, -1.2], "color": "#4fb4ff", "intensity": 0.9, "dist": 0}
+  ],
+  "backen": {"lichter": [{"kind": "flaeche", "pos": [0.6, 1.85, -2.36], "target": [0.6, 1.2, 1], "size": [1.6, 1.7], "color": "#7f98d0", "intensity": 0.7}, {"kind": "flaeche", "pos": [0, 3.3, 0], "target": [0, 0, 0], "size": [4, 3], "color": "#9aa8cc", "intensity": 0.42}], "teile": ["stuhl_arzt", "stuhl_patient"]},
+  "hotspots": [
+    {"id": "ladestation", "pos": [-2.3, 0.3, -1.2], "label": "Ladestation", "verb": "Andocken", "radius": 1.9},
+    {"id": "schreibtisch", "pos": [-0.5, 0.6, -0.95], "label": "Schreibtisch", "verb": "Ansehen"},
+    {"id": "liege", "pos": [-2.1, 0.5, 0.9], "label": "Untersuchungsliege", "verb": "Ansehen"},
+    {"id": "fenster", "pos": [0.6, 1, -2.35], "label": "Fenster", "verb": "Ansehen"},
+    {"id": "tuer", "pos": [2.75, 0.6, 1.5], "label": "Empfang", "radius": 1.7, "to": "empfang_nacht", "spawn": "sprechzimmer", "if": "kapitel == 0 | kapitel == 5"}
+  ],
+  "npcs": [
+    {"id": "mila", "pos": [1.9, 1.2], "dir": -90, "look": "mila_jacke", "run": "k2_abend", "if": "kapitel == 2"},
+    {"id": "brandis", "pos": [1.0, -0.85], "dir": 15, "look": "brandis_sitz", "blick": 1.1, "grenze": 80, "run": "k3_verhoer", "if": "kapitel == 3"},
+    {"id": "engelhardt", "pos": [2.05, 0.05], "dir": -110, "run": "k3_verhoer", "if": "kapitel == 3"},
+    {"id": "wenning", "pos": [-1.35, 0.1], "dir": -150, "look": "wenning_nacht", "run": "k5_finale", "if": "kapitel == 5 & wenning_da & !wenning_sitzt"},
+    {"id": "wenning", "pos": [1.0, -0.85], "dir": 15, "look": "wenning_sitz", "blick": 1.15, "grenze": 80, "run": "k5_finale", "if": "kapitel == 5 & wenning_sitzt"}
+  ]
+}

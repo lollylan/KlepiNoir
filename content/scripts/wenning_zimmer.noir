@@ -1,0 +1,116 @@
+# Das alte Sprechzimmer. Kapitel 1, Kapitel 5 (Nacht, vor dem Finale).
+
+=== ankunft
+KLEPI [gedanke]: Das alte Sprechzimmer. Holz bis unter die Decke. Hier drin ist es immer neunzehnhundertsechsundachtzig.
+
+# ---------- Umsehen ----------
+
+=== roentgen
+@if kapitel == 5 -> roentgen_k5
+KLEPI [gedanke]: Der Röntgenbetrachter. Er ist an. Es hängt kein Bild darin. Doktor Wenning mag das Licht.
+
+=== roentgen_k5
+KLEPI [gedanke]: Der Röntgenbetrachter. Er leuchtet, und es hängt nichts darin. Vierzig Jahre lang hat er hier in Menschen hineingesehen.
+
+=== regal
+@if kapitel == 5 -> regal_k5
+KLEPI [gedanke]: Dankeskarten. Vierzig Jahre. Die untersten kann ich lesen.
+KLEPI [gedanke]: Für alles, Herr Doktor. Sie waren immer da.
+
+=== regal_k5
+KLEPI [gedanke]: Die unterste Reihe. Ich lese die Namen jetzt anders.
+KLEPI [gedanke]: Irmgard Pfeuffer. Hans Dürr. Margarete Sommer. Für alles, Herr Doktor.
+@clue dankeskarten
+
+=== foto
+KLEPI [gedanke]: Ein Foto ist vom Schreibtisch gerutscht und lehnt am Tischbein. Eine junge Frau vor dem Praxisschild. Sie hält den Schraubenzieher.
+KLEPI [gedanke]: Auf der Rückseite steht: Unser erster Tag.
+@clue foto_helga
+KLEPI [gedanke]: Er hat das alles für sie getan. Das macht es nicht kleiner. Es macht es nur schwerer.
+
+=== tasche
+KLEPI [gedanke]: Seine Arzttasche. Leder, an den Ecken hell gerieben. Sie steht offen. Von unten sehe ich nur den Boden.
+
+# ---------- Doktor Wenning ----------
+
+=== wenning
+@if k1_wenning -> wenning_wieder
+WENNING: Klepi, mein Lieber. Kommen Sie herein. Vorsicht an der Schwelle, die ist älter als ich.
+KLEPI [gedanke]: Braune Budapester, oft neu besohlt. Der rechte Absatz ist schief abgelaufen. Er zieht das Bein eine Spur nach.
+KLEPI [gedanke]: Ich kenne diese Schuhe seit meinem ersten Tag.
+@clue wenning_schuhe
+KLEPI: Guten Morgen, Herr Doktor Wenning. Heute ist Mittwoch.
+WENNING: Das ist es. Ich habe gestern meine Brille liegen lassen. Ohne die bin ich ein alter Mann mit guten Absichten.
+KLEPI [gedanke]: Die Brille hängt an einer Kordel um seinen Hals. Menschen suchen oft, was sie tragen.
+WENNING: Sie sehen aus, als hätten Sie etwas auf dem Herzen. Setzen Sie sich. Verzeihung. Bleiben Sie stehen.
+@set k1_wenning
+@goto wenning_fragen
+
+=== wenning_wieder
+WENNING: Da sind Sie ja wieder. Was kann ich für Sie tun, mein Lieber?
+@goto wenning_fragen
+
+=== wenning_fragen
+* Frau Sommer ist heute Nacht gestorben. -> wen_sommer {once}
+* Sie waren gestern Abend noch hier. -> wen_abend {once}
+* Glauben Sie, dass ich mir etwas eingebildet habe? -> wen_glauben {once}
+* Was halten Sie von Doktor Brandis? -> wen_brandis {once} {if seen:wenning_zimmer#wen_abend}
+? protokoll -> wen_protokoll
+? schluss_geloescht -> wen_protokoll
+? schirm -> wen_schirm
+? * -> wen_egal
+* Auf Wiedersehen, Herr Doktor. -> wen_ende
+
+=== wen_sommer
+WENNING [traurig]: Die Margarete. Ich habe es eben gehört.
+WENNING: Ich kenne sie seit sechsundachtzig. Sie hat mir damals die erste Abrechnung gemacht, weil ich es nicht konnte. Buchhalterin. Bei ihr hat jede Zahl gestimmt.
+KLEPI: Doktor Brandis sagt, es war das Herz.
+WENNING: Es ist am Ende immer das Herz, mein Lieber. Irgendwann bleibt es stehen, und wir schreiben einen Grund daneben.
+@goto wenning_fragen
+
+=== wen_abend
+KLEPI: Um neunzehn Uhr zehn hat das Telefon geklingelt. Ihre Tür war angelehnt. Haben Sie die Nachricht gehört?
+WENNING: Ich habe es klingeln hören. Verstanden habe ich nichts. Der Drucker lief, und meine Ohren sind auch nicht mehr die besten.
+WENNING: Ich bin dann bald gegangen. Gegen halb acht.
+KLEPI: Die Haustür fiel um neunzehn Uhr zwanzig ins Schloss.
+WENNING: Dann war es zwanzig nach. In meinem Alter rundet man auf.
+KLEPI [gedanke]: Menschen lügen selten mit Absicht. Meistens runden sie nur.
+@set k1_wen_abend
+@goto wenning_fragen
+
+=== wen_glauben
+WENNING: Was haben Sie denn gehört?
+KLEPI: Dass sie nicht unterschreibt. Dass drei aus ihrem Haus unterschrieben haben und tot sind. Dass sie Angst hat.
+WENNING [leise]: Das haben Sie gehört.
+WENNING: Ich glaube, dass Sie genau zuhören, Klepi. Genauer als wir. Ob es das gibt, was einer gehört hat, ist eine andere Frage.
+WENNING: Was hat sie Ihnen denn letzte Woche erzählt? Sie haben doch Ihre Bögen. Lesen Sie nach. Dann wissen Sie, ob es zu ihr passt.
+KLEPI [gedanke]: Er ist heute der Einzige, der mich nicht ein Gerät genannt hat.
+@goto wenning_fragen
+
+=== wen_brandis
+WENNING: Der Till ist ein guter Arzt. Besser, als ich in seinem Alter war.
+WENNING: Aber er ist müde. Müde Leute machen Fehler. Seien Sie nicht zu streng mit ihm.
+KLEPI: Welche Fehler?
+WENNING: Das habe ich nicht gesagt, mein Lieber. Ich habe nur gesagt: nicht zu streng.
+@goto wenning_fragen
+
+=== wen_protokoll
+KLEPI: Die Anlage hat um sechs Uhr zweiundfünfzig eine Nachricht gelöscht. Unter dem Konto von Doktor Brandis.
+WENNING: Unter Tills Konto.
+WENNING [leise]: Ach, Till.
+WENNING: Sagen Sie das noch niemandem, Klepi. Lassen Sie mich erst mit ihm reden. Manches klärt sich, wenn man es nicht gleich aufschreibt.
+KLEPI [gedanke]: Er will mich schonen. Oder den Doktor. Bei ihm ist das dasselbe.
+@goto wenning_fragen
+
+=== wen_schirm
+WENNING: Ein Stockschirm? Frau Henneberger hat ein Herz für herrenlose Schirme. Fragen Sie sie.
+@goto wenning_fragen
+
+=== wen_egal
+WENNING: Das müssen Sie mir erklären, mein Lieber. Da komme ich nicht mit.
+@goto wenning_fragen
+
+=== wen_ende
+WENNING: Machen Sie es gut, Klepi. Und fahren Sie nicht so dicht an der Heizung vorbei. Das tut Ihren Rädern nicht gut.
+@goal Lies an deinem Aktenzugang im Sprechzimmer den Bogen von Frau Sommer. {if !bogen_gelesen}
+@goal Mach die Voranamnese mit Frau Engelhardt im Sprechzimmer. {if bogen_gelesen}

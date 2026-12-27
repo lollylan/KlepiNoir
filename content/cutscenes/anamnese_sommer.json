@@ -1,0 +1,33 @@
+{
+  "music": "erinnerung",
+  "narrator": "KLEPI",
+  "shots": [
+    { "title": "Dienstag, zehnter November", "dur": 2.5 },
+    { "note": "Sprechzimmer bei Tag aus Klepis Höhe: zwei alte Hände liegen auf einer Handtasche im Schoß, Jalousielicht auf der Strickjacke; langsame Fahrt heran",
+      "video": "assets/video/anamnese_1.mp4", "rate": 0.923, "image": "assets/img/cut/anamnese_1.jpg", "move": "in",
+      "lines": [
+        { "speaker": "KLEPI", "text": "Guten Tag, Frau Sommer. Ich stelle Ihnen ein paar Fragen, bevor der Doktor kommt." },
+        { "speaker": "SOMMER", "text": "Ich will Ihnen nicht die Zeit stehlen, Herr Klepi." } ] },
+    { "note": "Ihr Gesicht von schräg unten, weißes Haar im Dutt, eine Brosche am Kragen; sie sieht zum Fenster, nicht in die Kamera",
+      "video": "assets/video/anamnese_2.mp4", "rate": 0.55, "image": "assets/img/cut/anamnese_2.jpg", "move": "right",
+      "lines": [
+        { "speaker": "KLEPI", "text": "Wohnen Sie zur Miete oder im Eigentum?" },
+        { "speaker": "SOMMER", "text": "Im Eigentum. Noch. Ein Herr Rottmann will es mir abkaufen, gegen eine Rente. Ich darf wohnen bleiben." },
+        { "speaker": "SOMMER", "text": "Ich werde wohl unterschreiben. Die Rente reicht ja sonst nicht." } ] },
+    { "note": "Ihre Schuhe unter dem Stuhl: geputzte schwarze Schnürschuhe, die Füße ordentlich nebeneinander, daneben der Schatten von Klepis Sockel",
+      "video": "assets/video/anamnese_3.mp4", "rate": 0.745, "image": "assets/img/cut/anamnese_3.jpg", "move": "left",
+      "lines": [
+        { "speaker": "KLEPI", "text": "Leben Sie allein?" },
+        { "speaker": "SOMMER", "text": "Seit zweiunddreißig Jahren. Donnerstags haben wir Karten gespielt, zu viert. Jetzt bin ich der ganze Tisch." } ] },
+    { "note": "Nah: ihre Hände fassen den Griff der Handtasche fester, die Knöchel werden hell",
+      "video": "assets/video/anamnese_4.mp4", "rate": 0.909, "image": "assets/img/cut/anamnese_4.jpg", "move": "in",
+      "lines": [
+        { "speaker": "KLEPI", "text": "Wie schlafen Sie?" },
+        { "speaker": "SOMMER", "mood": "leise", "text": "Ich habe Angst, Herr Klepi." } ] },
+    { "note": "Klepis Spiegelung in der Glastür des Medikamentenschranks: klein, weiß, reglos, die Antennen gerade",
+      "video": "assets/video/anamnese_5.mp4", "rate": 1.0, "image": "assets/img/cut/anamnese_5.jpg", "move": "out",
+      "lines": [ { "speaker": "KLEPI", "text": "Das verstehe ich. Nehmen Sie regelmäßig Medikamente ein?" } ] },
+    { "note": "Ein Bildschirm, eine einzige Formularzeile scharf: Patientin äußert Angst. Nicht näher bezeichnet. Der Cursor blinkt dahinter",
+      "video": "assets/video/anamnese_6.mp4", "rate": 1.0, "image": "assets/img/cut/anamnese_6.jpg", "move": "in", "dur": 4 }
+  ]
+}

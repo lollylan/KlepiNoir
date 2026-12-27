@@ -1,0 +1,30 @@
+{
+  "id": "sprechzimmer",
+  "name": "Sprechzimmer eins",
+  "bounds": [-3, -2.5, 3, 2.5],
+  "atmo": {"sky": "#8a8f96", "fog": 0.004, "ambient": 0, "music": "praxis_tag", "ambience": "praxis_betrieb", "spiegel": {"material": ["linoleum"], "staerke": 0.55, "weich": 0.007}, "staub": {"raum": [-1.5, 0.2, -2, 2.5, 2.4, 2], "anzahl": 120, "dichte": 0.3}, "grade": {"saturation": 0.24, "contrast": 1.08, "exposure": 1.05}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [-1.7, -0.6], "dir": 60}, "empfang": {"pos": [1.8, 1.1], "dir": -90}},
+  "onEnter": {"run": "betreten", "if": "neu_sz"},
+  "lightmap": {"map": "assets/models/schauplaetze/sprechzimmer_licht.jpg", "scale": 5.4622},
+  "model": "assets/models/schauplaetze/sprechzimmer.glb",
+  "parts": {"stuhl_arzt": "kapitel != 6 & kapitel != 1 | kapitel != 6 & bogen_gelesen", "stuhl_patient": "kapitel != 1 | !bogen_gelesen | !k1_wenning | k1_engelhardt", "kittel": "kapitel == 4"},
+  "material": {"bild_strasse_nacht_.5": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 2.6}, "bild_strasse_nacht_.35": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 3.6}},
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [3.0, 5.6, -6.6], "target": [-0.2, 0.5, 0.4], "color": "#ffeccb", "intensity": 330, "angle": 15, "dist": 0, "soft": 0.3},
+    {"type": "light", "kind": "spot", "pos": [0.3, 1.12, -1.72], "target": [0.24, 0.7, -1.6], "color": "#ffbd70", "intensity": 9, "angle": 62, "dist": 0, "soft": 0.8}
+  ],
+  "backen": {"lichter": [{"kind": "flaeche", "pos": [0.6, 1.85, -2.36], "target": [0.6, 1.2, 1], "size": [1.6, 1.7], "color": "#dbe4f2", "intensity": 11}, {"kind": "flaeche", "pos": [0, 3.3, 0], "target": [0, 0, 0], "size": [4, 3], "color": "#f3efe6", "intensity": 0.55}], "teile": ["stuhl_arzt", "stuhl_patient"]},
+  "hotspots": [
+    {"id": "akte", "pos": [-2.3, 0.3, -1.2], "label": "Aktenzugang an der Ladestation", "verb": "Öffnen", "radius": 1.9},
+    {"id": "schreibtisch", "pos": [-0.5, 0.6, -0.95], "label": "Schreibtisch", "verb": "Ansehen"},
+    {"id": "liege", "pos": [-2.1, 0.5, 0.1], "label": "Untersuchungsliege", "verb": "Ansehen"},
+    {"id": "kittel", "pos": [0.4, 0.6, -2.2], "label": "Kittel über der Stuhllehne", "verb": "Ansehen", "if": "kapitel == 4"},
+    {"id": "tuer", "pos": [2.75, 0.6, 1.5], "label": "Empfang", "radius": 1.7, "to": "empfang", "spawn": "sprechzimmer"}
+  ],
+  "npcs": [
+    {"id": "brandis", "pos": [-0.5, -2.12], "dir": 0, "look": "brandis_mantel", "blick": 1.15, "grenze": 40, "if": "kapitel == 1 & !bogen_gelesen"},
+    {"id": "brandis", "pos": [-0.5, -2.12], "dir": 0, "look": "brandis_epilog", "blick": 1.15, "grenze": 40, "if": "kapitel == 6"},
+    {"id": "engelhardt", "pos": [1.0, -0.85], "dir": 15, "look": "engelhardt_sitz", "blick": 1.15, "grenze": 80, "if": "kapitel == 1 & bogen_gelesen & k1_wenning & !k1_engelhardt"}
+  ]
+}

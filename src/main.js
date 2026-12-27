@@ -13,6 +13,8 @@ import { createNotebook } from './game/notebook.js';
 import { createCutscene } from './game/cutscene.js';
 import { createHud } from './ui/hud.js';
 import { evalCond } from './game/script.js';
+import { createTouch } from './ui/touch.js';
+import { createLog } from './ui/log.js';
 
 const canvas = document.getElementById('view');
 const game = {
@@ -26,10 +28,12 @@ const game = {
 window.game = game;
 
 async function boot() {
-  const [cfg, characters, clues, deductions] = await Promise.all([
+  const [cfg, characters, clues, deductions, koerper, figuren] = await Promise.all([
     loadJSON('content/game.json'), loadJSON('content/characters.json'), loadJSON('content/clues.json'), loadOptionalJSON('content/deductions.json', []),
+    loadOptionalJSON('assets/img/figuren/koerper.json', {}),
+    new URLSearchParams(location.search).get('figuren') === 'bild' ? {} : loadOptionalJSON('assets/models/figuren.json', {}), // ?figuren=bild: zum Vergleich nur die flachen Bilder
   ]);
-  game.data = { cfg, characters, clues, deductions };
+  game.data = { cfg, characters, clues, deductions, koerper, figuren };
   document.title = cfg.title;
 
   const { state, settings } = game;
@@ -43,7 +47,9 @@ async function boot() {
   const dialogue = game.dialogue = createDialogue(game);
   const notebook = game.notebook = createNotebook(game);
   const cutscene = game.cutscene = createCutscene(game);
-  const input = createInput(canvas);
+  const input = game.input = createInput(canvas);
+  createTouch(game, input, canvas);
+  const log = game.log = createLog(game);
   renderer.setGrade();
   addEventListener('pointerdown', () => audio.unlock(), { once: true });
   addEventListener('keydown', () => audio.unlock(), { once: true });
@@ -55,7 +61,9 @@ async function boot() {
     game.setMode('loading');
     await hud.fade(1);
     const st = state.get();
+    hud.loading('Einen Augenblick');
     const def = await world.load(id);
+    hud.loading(null);
     loaded = true;
     st.scene = id; st.spawn = spawn;
     const s = world.spawn(spawn);
@@ -80,10 +88,14 @@ async function boot() {
     hud.hideMenu();
     state.reset();
     const start = cfg.start;
+    world.preload(start.scene); // lädt schon, während die Zwischensequenz läuft
     if (start.cutscene) await cutscene.play(start.cutscene, true);
     if (start.chapter) { state.get().chapter = start.chapter; await hud.chapter(start.chapter); }
+    Object.assign(state.get(), { scene: start.scene, spawn: start.spawn });
+    if (start.chapter) state.markChapter(start.chapter);
     await game.gotoScene(start.scene, start.spawn);
   };
+  game.enterSaved = async () => { hud.hideMenu(); const st = state.get(); await game.gotoScene(st.scene, st.spawn); };
   game.continueGame = async () => {
     if (!state.load()) return game.newGame();
     hud.hideMenu();
@@ -101,6 +113,7 @@ async function boot() {
     hud.showMenu('title');
   };
   game.credits = async () => {
+    state.markSolved();
     if (cfg.credits) await cutscene.play(cfg.credits, true);
     await game.toTitle();
   };
@@ -109,7 +122,8 @@ async function boot() {
     audio.sfx('click');
     if (t.kind === 'npc') {
       player.face(t.pos);
-      if (!t.def.fixed) t.object.rotation.y = Math.atan2(player.pos.x - t.pos.x, player.pos.z - t.pos.z);
+      if (t.person) world.wendeZu(t, player.pos);
+      else if (!t.def.fixed && !game.data.koerper[t.def.look ?? t.id]) t.object.rotation.y = Math.atan2(player.pos.x - t.pos.x, player.pos.z - t.pos.z);
       dialogue.run(t.def.run ?? t.id, { focus: t.pos });
     } else if (t.def.to && !t.def.run) {
       game.gotoScene(t.def.to, t.def.spawn);
@@ -119,12 +133,13 @@ async function boot() {
     }
   }
 
-  let last = performance.now(), time = 0;
+  let last = performance.now(), lastReal = last, time = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now; time += dt;
     const inp = input.poll();
     const mode = game.mode;
+    renderer.messe(now - lastReal); lastReal = now;
     if (mode === 'play') {
       state.get().time += dt;
       player.update(dt, inp, camera.yaw);
@@ -133,9 +148,11 @@ async function boot() {
       if (inp.pressed.has('use') && t) interact(t);
       else if (inp.pressed.has('notebook')) notebook.open();
       else if (inp.pressed.has('pause')) game.pause();
+      else { const z = world.zone(player.pos); if (z) dialogue.run(z.run); }
     } else {
       if (loaded) player.update(dt, null, camera.yaw);
-      if (mode === 'dialogue') dialogue.update(dt, inp.pressed);
+      if (mode === 'log') { if (inp.pressed.has('log') || inp.pressed.has('pause')) log.close(); }
+      else if (mode === 'dialogue') { if (inp.pressed.has('log')) log.open(); else dialogue.update(dt, inp.pressed); }
       else if (mode === 'cutscene') cutscene.update(inp.pressed);
       else if (mode === 'notebook' && (inp.pressed.has('notebook') || inp.pressed.has('pause'))) notebook.close();
       else if (mode === 'pause' && inp.pressed.has('pause')) game.resume();
@@ -143,7 +160,7 @@ async function boot() {
     if (loaded) {
       camera.update(dt, mode === 'play' ? inp : null, player);
       world.update(dt, time, player.pos, camera.camera);
-      renderer.render(world.scene, camera.camera, time);
+      renderer.render(world.scene, camera.camera, time, world.vorRender);
     }
     audio.update(dt);
     hud.update(dt);

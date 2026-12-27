@@ -1,0 +1,32 @@
+{
+  "id": "wenning_zimmer",
+  "name": "Das alte Sprechzimmer",
+  "bounds": [-2.5, -2.5, 2.5, 2.5],
+  "atmo": {"sky": "#030304", "fog": 0.006, "ambient": 0, "music": "altes_zimmer", "ambience": "praxis_betrieb", "spiegel": {"material": ["parkett"], "staerke": 0.45, "weich": 0.008}, "staub": {"raum": [-2.2, 0.3, -1.8, 1.5, 2.4, 1.8], "anzahl": 140, "dichte": 0.35}, "grade": {"accent": 0.5, "saturation": 0.42, "contrast": 1.1, "exposure": 1.3}},
+  "camera": {"mode": "follow", "distance": 2.4},
+  "spawns": {"default": {"pos": [0, 1.05], "dir": 180}, "empfang": {"pos": [0, 1.05], "dir": 180}},
+  "onEnter": {"run": "ankunft", "once": true},
+  "lightmap": {"map": "assets/models/schauplaetze/wenning_zimmer_licht.jpg", "scale": 1.0453},
+  "model": "assets/models/schauplaetze/wenning_zimmer.glb",
+  "parts": {"foto": "kapitel == 5", "tasche": "kapitel == 1 & clue:protokoll"},
+  "varianten": [
+    {"if": "kapitel == 5", "atmo": {"music": "praxis_nacht", "ambience": "regen_innen", "grade": {"accent": 0.45, "saturation": 0.26, "contrast": 1.16, "exposure": 0.95}}}
+  ],
+  "build": [
+    {"type": "light", "kind": "spot", "pos": [-2.3, 1.5, -0.5], "target": [1, 0.9, -0.1], "color": "#dfeaff", "intensity": 17, "angle": 64, "dist": 0, "soft": 0.7},
+    {"type": "light", "kind": "spot", "pos": [0.55, 1.06, -1.42], "target": [0.5, 0.7, -1.3], "color": "#ffc078", "intensity": 15, "angle": 66, "dist": 0, "soft": 0.8},
+    {"type": "light", "kind": "point", "pos": [0.55, 1.25, -1.3], "color": "#ffb563", "intensity": 1.6, "dist": 0}
+  ],
+  "backen": {"lichter": [{"kind": "flaeche", "pos": [0, 3.3, 0], "target": [0, 0, 0], "size": [4, 4], "color": "#e8cfa8", "intensity": 0.34}], "teile": ["tasche"]},
+  "hotspots": [
+    {"id": "roentgen", "pos": [-2.2, 1, -0.5], "label": "Röntgenbetrachter", "verb": "Ansehen"},
+    {"id": "regal", "pos": [1.8, 0.5, 0.3], "label": "Dankeskarten", "verb": "Lesen"},
+    {"id": "tasche", "pos": [-1, 0.3, -0.1], "label": "Arzttasche", "verb": "Ansehen", "if": "kapitel == 1 & clue:protokoll"},
+    {"id": "foto", "pos": [0.2, 0.6, -0.65], "label": "Foto auf dem Schreibtisch", "verb": "Ansehen", "if": "kapitel == 5"},
+    {"id": "tuer", "pos": [0, 0.6, 2.25], "label": "Empfang", "radius": 1.7, "to": "empfang", "spawn": "wenning_zimmer", "if": "kapitel != 5"},
+    {"id": "tuer_nacht", "pos": [0, 0.6, 2.25], "label": "Empfang", "radius": 1.7, "to": "empfang_nacht", "spawn": "wenning_zimmer", "if": "kapitel == 5"}
+  ],
+  "npcs": [
+    {"id": "wenning", "pos": [0.9, -0.3], "dir": 150, "if": "kapitel == 1 & clue:protokoll"}
+  ]
+}

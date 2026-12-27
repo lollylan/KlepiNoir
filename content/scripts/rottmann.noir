@@ -1,0 +1,196 @@
+# Büro von Mainblick Wohnwert. Kapitel 3 (Freitagnachmittag), Kapitel 4 (Montagnacht).
+
+=== betreten
+@if neu_rottmann -> k4_nacht
+@set war_rottmann
+KLEPI [gedanke]: Mainblick Wohnwert. Oberstes Stockwerk, Glas bis zum Boden. Dahinter die Stadt und die Festung.
+KLEPI [gedanke]: Der Teppich ist so dick, dass meine Räder einsinken. Hier soll keiner schnell wieder hinaus.
+@goal Sieh dich um und sprich mit Rottmann.
+
+=== k4_nacht
+@set neu_rottmann = false
+@music aus
+KLEPI [gedanke]: Montag, kurz vor elf. Mila hat mich vor den Schreibtisch gestellt und fährt den Wagen aus dem Halteverbot.
+KLEPI [gedanke]: Herr Rottmann sitzt in seinem Stuhl. Er sieht aus dem Fenster. Er dreht sich nicht um.
+@goal Sprich Rottmann an.
+
+# ---------- Umsehen ----------
+
+=== modell
+@if kapitel == 4 -> modell_k4
+KLEPI [gedanke]: Ein Modell, beleuchtet. Der Block am Mainsteig. Ich erkenne die Straße und den Hof.
+KLEPI [gedanke]: Die vier Altbauten fehlen. An ihrer Stelle stehen weiße Würfel mit Dachgärten. Auch dort, wo die Praxis ist.
+@clue modell
+
+=== modell_k4
+KLEPI [gedanke]: Das Modell leuchtet noch. In den weißen Würfeln wohnt keiner, den ich kenne.
+
+=== pen
+KLEPI [gedanke]: Auf dem Schreibtisch, sagt Mila, liegen ein Insulinpen und eine Rolle Traubenzucker. Griffbereit, wie bei anderen der Kugelschreiber.
+@clue rottmann_pen
+
+=== fenster
+KLEPI [gedanke]: Die Festung, angestrahlt. Von hier oben gehört sie zur Einrichtung.
+
+=== tresor
+@if kapitel == 4 -> tresor_k4
+KLEPI [gedanke]: Ein Tresor, in die Wand gelassen. Ungewöhnlich tief. Hier bückt sich jemand gern nach seinen Geheimnissen.
+
+=== tresor_k4
+@if !k4_rottmann_gesehen -> erst_rottmann
+KLEPI [gedanke]: Der Tresor steht offen. Er ist auf meiner Höhe. Zum ersten Mal diese Woche ist etwas auf meiner Höhe.
+KLEPI [gedanke]: Verträge, gebündelt. Bargeld, unberührt. Und ganz vorn ein Umschlag, aufgerissen, leer.
+KLEPI [gedanke]: Darauf steht in Rottmanns Schrift: Kilian. Nachttisch.
+@clue umschlag_kilian
+KLEPI [gedanke]: Wer das Geld liegen lässt und einen Brief mitnimmt, ist nicht wegen des Geldes gekommen.
+@goto k4_pruefen
+
+=== glaeser
+@if !k4_rottmann_gesehen -> erst_rottmann
+KLEPI [gedanke]: Die Schreibtischplatte ist aus Glas. Von unten sehe ich alles, was darauf steht.
+KLEPI [gedanke]: Eine Flasche, bauchig. Zwei Gläser. Eines ist leer. Das andere ist voll bis zum Rand.
+@clue zwei_glaeser
+KLEPI [gedanke]: Daneben sein Pen. Die Kappe ist ab.
+@goto k4_pruefen
+
+=== papier
+KLEPI [gedanke]: Ein Blatt ist vom Tisch gefallen. Es liegt mit der Schrift nach oben. Ich kann es lesen.
+KLEPI [gedanke]: Ich zahle meine Miete oder ich ziehe aus. Zusammenarbeiten werde ich mit Ihnen nicht. Brandis.
+@clue absage
+KLEPI [gedanke]: Er hat abgelehnt. Zwei Monate, bevor ich ihn verhaften ließ.
+
+=== erst_rottmann
+KLEPI [gedanke]: Erst Herr Rottmann. Er sitzt da und sagt nichts. Das passt nicht zu ihm.
+
+=== rottmann_tot
+@if k4_rottmann_gesehen -> rottmann_tot_wieder
+KLEPI: Herr Rottmann?
+KLEPI [gedanke]: Seine Hand hängt neben der Lehne. Sie ist nass. Der Kragen auch.
+KLEPI [gedanke]: Ich kenne das jetzt. Ich kann keinen Puls fühlen. Ich habe keine Hände.
+KLEPI: Herr Rottmann. Hören Sie mich?
+KLEPI [gedanke]: Er hört mich nicht mehr. Wählen kann ich nicht, hier steht keine Anlage. Mila ist unten.
+@set k4_rottmann_gesehen
+@goal Sieh dich um, bevor Mila zurück ist: der Schreibtisch, der Tresor.
+@goto k4_pruefen
+
+=== rottmann_tot_wieder
+KLEPI [gedanke]: Er sieht aus dem Fenster. Die Festung sieht zurück.
+@goto k4_pruefen
+
+=== k4_pruefen
+@if clue:zwei_glaeser & clue:umschlag_kilian & k4_rottmann_gesehen -> k4_aufzug
+@end
+
+=== k4_aufzug
+@sfx aufzug
+KLEPI [gedanke]: Der Aufzug. Er kommt herauf.
+KLEPI [gedanke]: Mila nimmt die Treppe. Mila nimmt immer die Treppe.
+KLEPI [gedanke]: Ich kann nicht weglaufen. Ich kann nicht zuschlagen. Ich bin fünfundfünfzig Zentimeter groß. Der Schreibtisch ist sechsundsiebzig.
+@cutscene schuhe
+@clue schuhe_schreibtisch
+KLEPI [gedanke]: Er ist gegangen. Er hat mich nicht gesehen. Niemand sieht unter Tische.
+MILA: Klepi! Der Aufzug war besetzt, ich bin gelaufen. Was ist mit dem Rottmann? Klepi?
+KLEPI: Ruf den Notarzt. Es ist zu spät, aber ruf ihn.
+MILA [nervoes]: Wer war hier?
+KLEPI [gedanke]: Ich habe kein Gesicht gesehen. Ich habe Schuhe gesehen.
+@goal Wessen Schuhe waren das? Verknüpfe im Notizbuch, was du gesehen hast, mit dem, was du kennst.
+
+# ---------- Rottmann, Freitag ----------
+
+=== rottmann
+@if k3_rottmann -> rb_wieder
+ROTTMANN: Da ist er ja. Stellen Sie ihn irgendwohin, junge Frau. Nicht auf das Modell.
+ROTTMANN: Also, mein Kleiner. Sie stellen Fragen, höre ich. Fragen Sie.
+@set k3_rottmann
+@goto rb_fragen
+
+=== rb_wieder
+ROTTMANN: Noch etwas?
+@goto rb_fragen
+
+=== rb_fragen
+* Was verdienen Sie am Mainsteig? -> rb_geschaeft {once}
+* Frau Sommer wollte nicht unterschreiben. -> rb_sommer {once}
+* Was haben Sie mit Doktor Brandis zu schaffen? -> rb_brandis {once}
+* Sie spritzen seit elf Jahren Insulin, Herr Rottmann. Ich kenne Ihren Bogen. -> rb_hebel {once}
+? modell -> rb_modell
+? schluss_muster -> rb_muster
+? schluss_karree -> rb_muster
+? drei_tote -> rb_muster
+? praemien -> rb_praemien
+? vertrag_offen -> rb_vertrag
+? * -> rb_egal
+* Danke für Ihre Zeit. -> rb_ende
+
+=== rb_geschaeft
+ROTTMANN: Ich kaufe Wohnungen von alten Leuten. Sie bekommen jeden Monat Geld und bleiben wohnen, solange sie leben. Danach gehört die Wohnung mir. Das ist anständig, und es ist legal.
+KLEPI: Je früher einer stirbt, desto weniger zahlen Sie.
+ROTTMANN: Ich kaufe Wohnungen. Menschen sterben. Das ist kein Geschäftsmodell, das ist Biologie.
+@goto rb_fragen
+
+=== rb_sommer
+ROTTMANN: Da sind Sie falsch unterrichtet. Frau Sommer hat vor zwei Wochen einen Vorvertrag unterschrieben. Die Wohnung fällt an die Firma.
+@clue vorvertrag
+KLEPI [gedanke]: Vor zwei Wochen. Am Montag hat sein Mitarbeiter ihr noch einen Vertrag gebracht. Wozu, wenn sie schon unterschrieben hatte? {if clue:letzter_anruf}
+@goto rb_fragen
+
+=== rb_brandis
+ROTTMANN: Ihr Doktor ist ein anständiger Mann. Anständige Männer sind schlechte Mieter.
+ROTTMANN: Vier Monate Rückstand. Ich habe ihm geschrieben. Ein großzügiges Angebot. Lesen Sie es ihm vor, junge Frau.
+MILA: Sehr geehrter Herr Doktor Brandis. Ich bin bereit, den Rückstand zu erlassen. Bei guter Zusammenarbeit. Mit freundlichen Grüßen.
+@clue mietbrief
+KLEPI: Was heißt gute Zusammenarbeit?
+ROTTMANN: Was Sie wollen, mein Kleiner. Ich habe nie jemanden um etwas gebeten. Ich habe nur laut nachgedacht.
+KLEPI: Was hat er geantwortet?
+ROTTMANN: Fragen Sie ihn.
+@goto rb_fragen
+
+=== rb_hebel
+@set schweigepflicht += 1
+@set k3_hebel
+ROTTMANN [kalt]: Das ist jetzt aber unfein.
+KLEPI: Sie wissen besser als jeder andere, was Insulin mit einem Menschen macht, der es nicht braucht.
+ROTTMANN: Ich weiß, was es mit mir macht, wenn ich es brauche. Den Rest überlasse ich Leuten, die Spritzen geben. Ich bekomme sie nur.
+KLEPI [gedanke]: Leute, die Spritzen geben. Er hat gelächelt, als er es sagte. Ich habe dafür mit etwas bezahlt, das mir nicht gehört.
+@goto rb_fragen
+
+=== rb_modell
+KLEPI: In Ihrem Modell stehen die Häuser nicht mehr, in denen Ihre Verkäufer wohnen.
+ROTTMANN: Ein Modell zeigt die Zukunft. Dafür ist es da.
+KLEPI: Vier von ihnen haben sie schon hinter sich.
+ROTTMANN [spoettisch]: Sie haben einen trockenen Humor für ein Haushaltsgerät.
+@goto rb_fragen
+
+=== rb_muster
+KLEPI: Kilian, Pfeuffer, Dürr. Drei Verträge, drei Tote in zwei Jahren.
+ROTTMANN: Achtundachtzig, einundneunzig, sechsundachtzig. Ich rechne mit Sterbetafeln, mein Kleiner. Diese drei lagen im Erwartungswert.
+KLEPI [gedanke]: Er hat die Zahlen im Kopf. Alle drei. Ohne nachzusehen.
+@goto rb_fragen
+
+=== rb_praemien
+ROTTMANN: Vermittlungsprämien. Die zahlt jeder Makler. Fragen Sie die Dame lieber, ob sie sie versteuert.
+@goto rb_fragen
+
+=== rb_vertrag
+KLEPI: Auf ihrem Küchentisch lag der Vertrag. Ohne Unterschrift.
+ROTTMANN: Eine Zweitschrift. Für ihre Unterlagen.
+KLEPI [gedanke]: Der Stift lag daneben.
+@goto rb_fragen
+
+=== rb_egal
+ROTTMANN: Das ist nicht mein Geschäftsfeld.
+@goto rb_fragen
+
+=== rb_ende
+@if !clue:mietbrief -> rb_noch_miete
+@if !clue:modell -> rb_noch_modell
+ROTTMANN: Grüßen Sie Ihren Doktor. Und sagen Sie ihm: Das Angebot gilt nicht ewig.
+@set k3_rottmann_fertig
+@goal Zurück in die Praxis. Die Kommissarin hat sich angekündigt.
+
+=== rb_noch_miete
+ROTTMANN: Sie gehen schon? Sie haben mich gar nicht nach Ihrem Doktor gefragt.
+@goto rb_fragen
+
+=== rb_noch_modell
+ROTTMANN: Sehen Sie sich vorher das Modell an. Es ist mein ganzer Stolz.

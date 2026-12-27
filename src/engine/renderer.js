@@ -32,18 +32,20 @@ void main(){
   c = (c - 0.5) * contrast + 0.5;
   vec2 q = vUv - 0.5;
   c *= 1.0 - vignette * smoothstep(0.25, 0.95, length(q * vec2(1.0, 0.8)) * 1.35);
-  c += (hash(gl_FragCoord.xy + fract(time) * 91.7) - 0.5) * grain * (1.2 - l);
   c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+  float korn = hash(floor(gl_FragCoord.xy / 1.5) + fract(time) * 91.7) - 0.5;
+  c += korn * grain * (0.35 + 0.65 * smoothstep(0.02, 0.4, c.g)) * (1.15 - c.g); // Korn erst nach der Tonkurve, in tiefem Schwarz fast weg
   gl_FragColor = vec4(c * (1.0 - fade), 1.0);
 }`;
 
 export const DEFAULT_GRADE = {
-  bloom: 0.38, exposure: 1.25, saturation: 0.22, accent: 0.9, contrast: 1.12, vignette: 0.55, grain: 0.05,
+  bloom: 0.38, exposure: 1.25, saturation: 0.22, accent: 0.9, contrast: 1.12, vignette: 0.55, grain: 0.085,
   shadowTint: [0.9, 0.97, 1.08], highTint: [1.06, 1.0, 0.92],
 };
 
 export function createRenderer(canvas, settings) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  renderer.info.autoReset = false;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -76,9 +78,12 @@ export function createRenderer(canvas, settings) {
     renderer.render(quadScene, quadCam);
   }
 
-  let w = 0, h = 0;
+  // Grafikstufe: fest gewählt oder automatisch nach Bildrate
+  settings.stufe = settings.quality === 'auto' ? 'hoch' : settings.quality;
+  let w = 0, h = 0, langsam = 0, takt = 0;
+  const STUFEN = ['hoch', 'mittel', 'niedrig'];
   function resize(camera) {
-    const ratio = Math.min(devicePixelRatio, { hoch: 2, mittel: 1.25, niedrig: 1 }[settings.quality] ?? 1.25);
+    const ratio = Math.min(devicePixelRatio, { hoch: 2, mittel: 1.25, niedrig: 0.85 }[settings.stufe] ?? 1.25);
     const cw = canvas.clientWidth, ch = canvas.clientHeight;
     const nw = Math.round(cw * ratio), nh = Math.round(ch * ratio);
     if (nw === w && nh === h) return;
@@ -101,9 +106,19 @@ export function createRenderer(canvas, settings) {
     },
     /** 0 = sichtbar, 1 = schwarz */
     setFade(v) { final.uniforms.fade.value = v; },
-    setQuality() { w = 0; renderer.shadowMap.enabled = settings.quality !== 'niedrig'; },
-    render(scene, camera, time) {
+    /** Bricht die Bildrate mehrere Sekunden lang ein, geht es eine Stufe hinunter. Gedrosselte Hintergrundfenster zählen nicht. */
+    messe(ms) {
+      if (settings.quality !== 'auto' || document.hidden || !document.hasFocus() || ms > 400) { langsam = 0; return; }
+      takt += (ms - takt) * 0.05;
+      langsam = takt > 30 ? langsam + ms : 0;
+      const i = STUFEN.indexOf(settings.stufe);
+      if (langsam > 5000 && i < 2) { settings.stufe = STUFEN[i + 1]; langsam = 0; takt = 16; w = 0; renderer.shadowMap.enabled = settings.stufe !== 'niedrig'; console.info(`Grafikstufe automatisch auf ${settings.stufe}`); }
+    },
+    setQuality() { settings.stufe = settings.quality === 'auto' ? 'hoch' : settings.quality; w = 0; renderer.shadowMap.enabled = settings.stufe !== 'niedrig'; },
+    render(scene, camera, time, vorher) {
+      renderer.info.reset();
       resize(camera);
+      vorher?.(camera, time);
       renderer.setRenderTarget(rtScene);
       renderer.render(scene, camera);
       const px = 1 / rtA.width, py = 1 / rtA.height;

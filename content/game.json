@@ -1,9 +1,18 @@
 {
   "title": "Klepi Noir",
-  "subtitle": "Arbeitstitel. Der Prototyp zeigt das Gerüst, die eigentliche Geschichte folgt.",
+  "subtitle": "Natürlicher Tod",
   "player": { "height": 0.55, "speed": 2.4, "runSpeed": 4.2 },
-  "start": { "cutscene": "demo_auftakt", "chapter": "demo", "scene": "demo_buero", "spawn": "default" },
-  "chapters": { "demo": { "no": "Prototyp", "title": "Die Nacht der offenen Schublade" } },
-  "credits": null,
+  "start": { "cutscene": "auftakt", "chapter": "prolog", "scene": "sprechzimmer_nacht", "spawn": "default" },
+  "chapters": {
+    "prolog": { "no": "Prolog", "title": "Dienstschluss" },
+    "k1": { "no": "Kapitel eins", "title": "Natürlicher Tod" },
+    "k2": { "no": "Kapitel zwei", "title": "Hausbesuch" },
+    "k3": { "no": "Kapitel drei", "title": "Zweite Leichenschau" },
+    "k4": { "no": "Kapitel vier", "title": "Sozialanamnese" },
+    "k5": { "no": "Kapitel fünf", "title": "Aufklärung" },
+    "epilog": { "no": "Epilog", "title": "Sprechstunde" }
+  },
+  "telefon": { "labor": ["ENGELHARDT"], "pflegedienst": ["ENGELHARDT", "BRANDIS"], "empfang_nacht": ["ENGELHARDT"] },
+  "credits": "abspann",
   "titleMusic": "titel"
 }

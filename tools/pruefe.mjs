@@ -1,11 +1,12 @@
 // Prüft alle Inhalte auf tote Verweise und Tippfehler: node tools/pruefe.mjs
 // Fehler = das Spiel würde an der Stelle hängen. Hinweis = fehlt noch, läuft aber (Bilder, Ton, Modelle).
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadContent, allLines, at } from './inhalt.mjs';
 import { COMMANDS } from '../src/game/script.js';
 
 const c = loadContent();
 const errors = [], notes = [];
+const koerper = existsSync(at('assets/img/figuren/koerper.json')) ? JSON.parse(readFileSync(at('assets/img/figuren/koerper.json'), 'utf8')) : {};
 const err = (m) => errors.push(m), note = (m) => notes.push(m);
 const used = new Set();
 
@@ -18,7 +19,7 @@ function nodeExists(ref, base) {
 const needNode = (ref, base, where) => { if (!nodeExists(ref, base)) err(`${where}: Knoten "${ref}" gibt es nicht`); };
 const needClue = (id, where) => { if (id !== '*' && !c.clues[id]) err(`${where}: Hinweis "${id}" fehlt in clues.json`); };
 const needChar = (sp, where) => { if (!c.characters[sp.toLowerCase()]) err(`${where}: Figur "${sp}" fehlt in characters.json`); };
-const condClues = (cond, where) => { for (const m of (cond ?? '').matchAll(/clue:([\w-]+)/g)) needClue(m[1], where); };
+const condClues = (cond, where) => { if (/[()]/.test(cond ?? '')) err(`${where}: Klammern in der Bedingung "${cond}" kennt das Format nicht`); for (const m of (cond ?? '').matchAll(/clue:([\w-]+)/g)) needClue(m[1], where); };
 
 for (const [name, s] of Object.entries(c.scripts)) {
   s.errors.forEach((e) => err(e));
@@ -53,6 +54,12 @@ for (const [id, sc] of Object.entries(c.scenes)) {
     if (h.to && !h.run) { if (!c.scenes[h.to]) err(`${w}: Ziel "${h.to}" von ${h.id} fehlt`); } else needNode(h.run ?? h.id, id, `${w}, ${h.id}`);
     condClues(h.if, w);
   }
+  if (sc.lightmap && !existsSync(at(sc.lightmap.map))) note(`${w}: Lichtkarte ${sc.lightmap.map} fehlt noch`);
+  if (sc.model && !sc.lightmap) note(`${w}: keine Lichtkarte gebacken`);
+  for (const it of [...(sc.build ?? []), ...(sc.npcs ?? []), ...(sc.zones ?? []), ...(sc.varianten ?? [])]) condClues(it.if, w);
+  for (const c0 of Object.values(sc.parts ?? {})) condClues(c0, w);
+  for (const z of sc.zones ?? []) needNode(z.run, id, w);
+  for (const it of [...(sc.build ?? []).filter((x) => x.type === 'figur'), ...(sc.npcs ?? [])]) { const k = it.look ?? it.id; if (!koerper[k]) note(`${w}: Ganzkörperbild "${k}" fehlt noch`); }
   for (const n of sc.npcs ?? []) {
     needNode(n.run ?? n.id, id, `${w}, ${n.id}`);
     if (!c.characters[n.character ?? n.id]) err(`${w}: Figur "${n.character ?? n.id}" fehlt`);
@@ -77,6 +84,7 @@ for (const [id, cs] of Object.entries(c.cutscenes)) {
 const st = c.cfg.start ?? {};
 if (!c.scenes[st.scene]) err(`game.json: Startschauplatz "${st.scene}" fehlt`);
 if (st.cutscene && !c.cutscenes[st.cutscene]) err(`game.json: Start-Zwischensequenz "${st.cutscene}" fehlt`);
+for (const [id, cl] of Object.entries(c.clues)) if (cl.image && !existsSync(at(cl.image))) note(`Hinweis ${id}: ${cl.image} fehlt noch`);
 for (const [id, ch] of Object.entries(c.characters)) {
   for (const p of [ch.portrait, ch.model, ch.billboard, ...Object.values(ch.portraits ?? {})]) if (p && !existsSync(at(p))) note(`Figur ${id}: ${p} fehlt noch`);
 }

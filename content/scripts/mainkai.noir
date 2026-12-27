@@ -1,0 +1,92 @@
+# Mainkai am Alten Kranen, Donnerstagnacht. Kapitel 2.
+
+=== ankunft
+@cutscene mainkai
+KLEPI [gedanke]: Zehn Uhr. Der Alte Kranen. Mila hat mich auf das Pflaster gestellt und ist am Wagen geblieben.
+KLEPI [gedanke]: Nasses Pflaster ist schlecht für meine Räder. Für Geständnisse ist es gut.
+@goal Sprich mit Dana.
+
+=== kranen
+KLEPI [gedanke]: Der Alte Kranen. Er hat zweihundert Jahre lang Lasten aus Schiffen gehoben. Jetzt steht er herum und wird angestrahlt.
+
+=== wasser
+KLEPI [gedanke]: Der Main. Die Festung liegt darin, auf dem Kopf. Von hier unten sieht man beide gleich gut.
+
+=== bank
+KLEPI [gedanke]: Eine Bank. Nass. Hier sitzt keiner, der nicht muss.
+
+=== dana
+@if k2_dana_fertig -> dm_danach
+@if k2_dana_kai -> dm_wieder
+DANA: Du bist allein gekommen.
+KLEPI: Ich komme nie allein. Mila steht am Wagen.
+DANA: Dir kann ich es sagen. Du schaust nicht so.
+KLEPI [gedanke]: Menschen sagen das oft zu mir. Es ist kein Lob. Es ist eine Erleichterung.
+DANA: Ich nehme Geld vom Rottmann. Fünfhundert für jeden, der verkauft. Ich sage ihm, wer allein ist und bei wem es knapp wird. Das ist nicht verboten.
+@clue praemien
+DANA: Den Kilian habe ich noch verstanden. Der hatte Krebs, der wollte nicht mehr. Aber dann die Pfeuffer. Drei Wochen nach der Unterschrift. Und der Dürr.
+@clue drei_tote
+DANA: Nach dem Dürr habe ich angefangen, in die Kalender zu schauen. Die Alten schreiben alles auf.
+DANA: Bei allen dreien stand am Abend davor dasselbe. Der Doktor kommt.
+@clue vorabend
+KLEPI: Haben Sie ihn gesehen?
+DANA: Nie. Meine Abendtour ist um sechs. Er kam immer danach.
+@set k2_dana_kai
+@goto dm_fragen
+
+=== dm_wieder
+DANA: Frag. Aber mach schnell.
+@goto dm_fragen
+
+=== dm_fragen
+* Welcher Doktor? -> dm_welcher {once}
+* Warum haben Sie nichts gesagt? -> dm_warum {once}
+* Was wollen Sie jetzt tun? -> dm_jetzt {once}
+? kalender_abdruck -> dm_kalender
+? schluss_arztbesuch -> dm_kalender
+? schluss_unterzucker -> dm_zucker
+? geschwitzt -> dm_zucker
+? * -> dm_egal
+* Fahren Sie nach Hause, Frau Kreß. -> dm_ende
+
+=== dm_welcher
+DANA: Im Kalender steht Doktor. Abgekürzt, mit Punkt. Die schreiben keinen Namen dazu. Für die gibt es nur einen.
+KLEPI: Und auf den Totenscheinen?
+DANA: Auf jedem Schein steht Brandis. Er kommt am Morgen, sieht kurz hin und unterschreibt. Viermal.
+DANA: Sag es ihm nicht. Bitte. Nicht, bevor du weißt, was du da hast.
+@goto dm_fragen
+
+=== dm_warum
+DANA [leise]: Wem denn? Der Polizei? Dann fragen die, woher ich die Namen habe. Dann bin ich die Stelle los und die Wohnung auch. Ich habe einen Sohn.
+DANA: Ich habe mir gesagt: Alte Leute sterben. Das stimmt ja auch.
+KLEPI: Das sagt Herr Rottmann vermutlich auch.
+DANA: Ja. Von ihm habe ich es.
+@goto dm_fragen
+
+=== dm_jetzt
+DANA: Ich mache meine Touren. Ich schaue in die Kalender. Und wenn ich es nicht mehr aushalte, gehe ich zur Polizei und sage alles. Auch das mit dem Geld.
+KLEPI [gedanke]: Wenn sie es nicht mehr aushält. Ich merke mir das. Ich weiß noch nicht, wofür.
+@goto dm_fragen
+
+=== dm_kalender
+KLEPI: Bei Frau Sommer stand es auch. Doktor kommt halb neun. Das Blatt hat jemand herausgerissen.
+DANA [nervoes]: Herausgerissen. Dann weiß er, dass die Kalender ihn verraten.
+DANA: Dann weiß er vielleicht auch, wer sie liest.
+@goto dm_fragen
+
+=== dm_zucker
+KLEPI: Nass geschwitzt, ohne Zuckerkrankheit. Das ist ein Unterzucker, Frau Kreß. So sieht es aus, wenn jemand Insulin bekommt, der keines braucht.
+DANA [leise]: Die Pfeuffer war auch nass. Ich habe gedacht, das Fieber.
+@goto dm_fragen
+
+=== dm_egal
+DANA: Das weiß ich nicht. Ich weiß nur, was in den Kalendern steht.
+@goto dm_fragen
+
+=== dm_ende
+DANA: Du bist ein komischer Kerl. Du fragst wie der alte Doktor. Der hört auch zu, bis man fertig ist.
+@set k2_dana_fertig
+@goal Zurück in die Praxis. Dort stand etwas im Kühlschrank.
+
+=== dm_danach
+DANA: Geh jetzt. Die Kleine friert.

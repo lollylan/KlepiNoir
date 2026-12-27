@@ -1,0 +1,27 @@
+{
+  "music": "thema",
+  "ambience": "regen_aussen",
+  "narrator": "KLEPI",
+  "shots": [
+    { "note": "Würzburg bei Nacht im Regen, Blick über den schwarzen Main auf die angestrahlte Festung; langsame Fahrt nach vorn, Lichter zerlaufen im Wasser",
+      "video": "assets/video/auftakt_1.mp4", "rate": 0.953, "image": "assets/img/cut/auftakt_1.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Würzburg im November. Es regnet seit drei Tagen, und keiner erwartet etwas anderes." } ] },
+    { "note": "Die leere Alte Mainbrücke, Laternen spiegeln sich im nassen Pflaster, die Heiligenfiguren als schwarze Umrisse; Fahrt nach links",
+      "video": "assets/video/auftakt_2.mp4", "rate": 0.969, "image": "assets/img/cut/auftakt_2.jpg", "move": "left",
+      "lines": [ { "speaker": "KLEPI", "text": "Ich kenne die Stadt nur aus dem, was Menschen mir über sie erzählen. Wo es wehtut. Seit wann. Wer zu Hause wartet." } ] },
+    { "note": "Ein Gründerzeitblock in der Sanderau von der Straße aus, hohe Fenster, nur drei davon erleuchtet, Regen im Laternenkegel; Kamera steigt langsam",
+      "video": "assets/video/auftakt_3.mp4", "rate": 0.914, "image": "assets/img/cut/auftakt_3.jpg", "move": "out",
+      "lines": [ { "speaker": "KLEPI", "text": "Das Karree am Mainsteig. Vier Häuser, ein Hof. Die meisten, die hier wohnen, sind älter als die Heizung." } ] },
+    { "note": "Messingschild neben einer Haustür im gelben Flurlicht: Dr. T. Brandis, Hausarzt, erster Stock; Regentropfen laufen darüber",
+      "video": "assets/video/auftakt_4.mp4", "rate": 0.966, "image": "assets/img/cut/auftakt_4.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Im ersten Stock ist eine Hausarztpraxis. Dort arbeite ich." } ] },
+    { "note": "Ein dunkles Sprechzimmer aus 55 cm Höhe: Schreibtischkante von unten, Jalousiestreifen an der Wand, darin der kleine Schatten eines Roboters mit zwei Antennen",
+      "video": "assets/video/auftakt_5.mp4", "rate": 0.798, "image": "assets/img/cut/auftakt_5.jpg", "move": "right",
+      "lines": [
+        { "speaker": "KLEPI", "text": "Mein Name ist Klepi. Ich stelle die Fragen, bevor der Doktor kommt." },
+        { "speaker": "KLEPI", "text": "Ich bin fünfundfünfzig Zentimeter groß und habe keine Hände. Es hat mich nie gestört." } ] },
+    { "note": "Ein Telefon auf einem Empfangstresen im Dunkeln, rotes Licht von draußen auf dem Hörer; die Kamera steht still",
+      "video": "assets/video/auftakt_6.mp4", "rate": 1.0, "image": "assets/img/cut/auftakt_6.jpg", "move": "in",
+      "lines": [ { "speaker": "KLEPI", "text": "Bis zu dem Dienstag, an dem das Telefon klingelte." } ] }
+  ]
+}

@@ -1,0 +1,195 @@
+# Wohnung von Frau Sommer. Kapitel 2 (Mittwochabend), Kapitel 4 (wird geräumt, Kür).
+
+=== betreten
+@if neu_wohnung -> k4_wohnung
+@set war_wohnung
+KLEPI [gedanke]: Mainsteig elf, dritter Stock. Mila hat mich drei Treppen getragen und nichts gesagt.
+KLEPI [gedanke]: Mila sagt, es riecht nach Lavendel und nach jemandem, der nicht mehr lüftet.
+KLEPI [gedanke]: Am Bett steht eine Frau in einer Fleecejacke und zieht ein Laken ab.
+@goal Sieh dich in der Wohnung um und sprich mit der Pflegerin.
+
+=== k4_wohnung
+@set neu_wohnung = false
+KLEPI [gedanke]: Die Tür steht offen. Der Teppich ist aufgerollt. Die Stehlampe hat keinen Schirm mehr.
+
+# ---------- Umsehen ----------
+
+=== kalender
+KLEPI [gedanke]: Ein Küchenkalender zum Abreißen. Er zeigt Mittwoch.
+KLEPI [gedanke]: Am Mittwoch war sie tot. Wer hat das Blatt vom Dienstag abgerissen?
+KLEPI: Mila, halt ihn bitte schräg ins Licht. Tiefer. So.
+KLEPI [gedanke]: Von unten steht etwas im Papier. Durchgedrückt vom Blatt darüber. Buchhalterschrift.
+KLEPI [gedanke]: Doktor kommt halb neun.
+@clue kalender_abdruck
+MILA: Das sehe ich nicht einmal, wenn ich es weiß.
+KLEPI: Du stehst falsch. Man muss klein sein.
+
+=== kuechentisch
+KLEPI [gedanke]: Der Küchentisch. Zweiundsiebzig Zentimeter. Ich sehe die Unterseite.
+MILA: Da liegt ein Vertrag. Mainblick Wohnwert, Kauf gegen Leibrente. Sechs Seiten. Ein Kugelschreiber daneben.
+KLEPI: Ist er unterschrieben?
+MILA: Nein. Die Zeile ist leer.
+@clue vertrag_offen
+KLEPI [gedanke]: Ich unterschreibe nicht. Das hat sie gesagt. Wenigstens das lässt sich nachlesen.
+
+=== foto
+@if kapitel == 4 -> foto_k4
+KLEPI [gedanke]: Ein Foto, gerahmt. Vier alte Leute an einem Tisch, Karten in der Hand. Frau Sommer lacht.
+MILA: Hinten steht was drauf. Ludwig Kilian, Irmgard Pfeuffer, Hans Dürr, ich. Donnerstag, wie immer.
+@clue kartenrunde
+KLEPI [gedanke]: Jetzt bin ich der ganze Tisch. Das hat sie zu mir gesagt. {if clue:angst}
+
+=== foto_k4
+KLEPI [gedanke]: Das Foto hängt noch. Es ist das Einzige, was noch hängt.
+
+=== telefon
+KLEPI [gedanke]: Ein Telefon mit großen Tasten. Daneben ein kariertes Heft, ein Bleistift an einer Schnur.
+MILA: Sie hat jeden Anruf aufgeschrieben. Datum, Name, worum es ging. Wie eine Buchhaltung.
+MILA: Hier, im März. Irmgard. Der Doktor war gerade da. Sie ist so müde.
+MILA: Und vorgestern. Herr von Mainblick: Frau Pfeuffer hat es auch nicht bereut. Dahinter ein Fragezeichen. Irmgard hat verkauft?
+@clue letzter_anruf
+KLEPI [gedanke]: Sie hat nachgerechnet. Buchhalterinnen tun das.
+
+=== bett
+@if kapitel == 4 -> bett_k4
+KLEPI [gedanke]: Das Bett ist abgezogen. Davor stehen karierte Filzpantoffeln, ordentlich nebeneinander.
+KLEPI [gedanke]: Sie ist ins Bett gegangen wie jeden Abend. Sie hat nichts kommen sehen.
+@clue pantoffeln
+
+=== bett_k4
+KLEPI [gedanke]: Das Bett ist weg. Vier Abdrücke im Teppich. Die Pantoffeln hat jemand in eine Kiste geworfen.
+
+=== kisten
+KLEPI [gedanke]: Umzugskisten. Auf jeder klebt dasselbe: Mainblick Wohnwert, Räumung.
+KLEPI [gedanke]: Sie hat nie unterschrieben. Geräumt wird trotzdem.
+@clue wohnung_leer
+
+# ---------- Dana Kreß ----------
+
+=== dana
+@if k2_dana_wohnung -> dana_wieder
+DANA: Wer sind Sie? Was ist das da?
+MILA: Praxis Brandis. Das ist ein Blutdruckgerät.
+KLEPI: Guten Abend. Mein Name ist Klepi. Ich bin kein Blutdruckgerät.
+MILA [leise]: Klepi.
+KLEPI [gedanke]: Weiße Clogs, draußen mit Überziehern. Am Gürtel ein Schlüsselbund, dreißig Schlüssel. Sie kommt in dreißig Wohnungen.
+DANA: Für so was habe ich keine Zeit. Ich räume hier auf, weil es sonst keiner macht. Angehörige gibt es keine.
+KLEPI: Sie haben Frau Sommer gefunden.
+DANA: Ich habe sie gefunden, mehr nicht. Ich finde sie immer. Das ist mein Beruf.
+@set k2_dana_wohnung
+@goto dana_fragen
+
+=== dana_wieder
+DANA: Was denn noch? Ich bin gleich durch.
+@goto dana_fragen
+
+=== dana_fragen
+* Wie haben Sie sie gefunden? -> dana_fund {once}
+* Wann genau war das? -> dana_zeit {once}
+* Wie ging es ihr am Abend davor? -> dana_abend {once}
+? kalender_abdruck -> dana_kalender
+? vertrag_offen -> dana_vertrag
+? kartenrunde -> dana_foto
+? * -> dana_egal
+* Ich lasse Sie arbeiten. -> END
+
+=== dana_fund
+DANA: Im Bett. Auf dem Rücken, die Decke bis zum Kinn. Friedlich, hat der Doktor gesagt.
+DANA: Aber klatschnass war sie. Das Nachthemd, das Kissen. Als hätte sie die ganze Nacht gearbeitet.
+@clue geschwitzt
+KLEPI [gedanke]: Nass geschwitzt. In meinem Bogen steht Herzschwäche. Kein Diabetes. Ich habe sie selbst danach gefragt.
+@clue keine_diabetikerin
+KLEPI: Haben Sie das Doktor Brandis gesagt?
+DANA: Er hat nicht gefragt. Er hat die Decke nicht einmal weggenommen.
+@goto dana_fragen
+
+=== dana_zeit
+DANA: Halb sieben. Ich schließe auf, ich rufe, sie antwortet nicht. Dann habe ich den Doktor angerufen.
+KLEPI: Doktor Brandis sagt, Ihr Anruf kam um halb sieben.
+DANA: Dann eben kurz davor. Was soll das werden?
+KLEPI [gedanke]: Zehn Minuten, die sie nicht hergeben will. Menschen runden. Manche runden etwas weg.
+@set k2_zeit_gefragt
+@goto dana_fragen
+
+=== dana_abend
+DANA: Um sechs war ich da, Abendtour. Tabletten, Strümpfe, Butterbrot. Sie war munter. Aufgeregt, aber munter.
+KLEPI: Worüber aufgeregt?
+DANA: Hat sie nicht gesagt. Sie hat gesagt, sie muss noch telefonieren.
+@goto dana_fragen
+
+=== dana_kalender
+KLEPI: Im Kalender fehlt das Blatt vom Dienstag. Auf dem Blatt darunter steht: Doktor kommt halb neun.
+DANA [nervoes]: Der Doktor war am Abend da?
+DANA: Davon weiß ich nichts. Um halb neun bin ich längst drei Straßen weiter.
+KLEPI [gedanke]: Sie ist erschrocken. Nicht über den Besuch. Über das Wort Abend.
+@goto dana_fragen
+
+=== dana_vertrag
+DANA [nervoes]: Das geht mich nichts an. Das ist eine Sache zwischen ihr und der Firma.
+KLEPI: Welcher Firma?
+DANA: Steht doch drauf.
+KLEPI [gedanke]: Es steht drauf. Sie hat nicht hingesehen. Sie kennt das Papier.
+@goto dana_fragen
+
+=== dana_foto
+DANA [leise]: Die Kartenrunde. Die waren alle bei uns. Alle vier.
+DANA: Ich muss weiter. Ich habe heute noch elf Leute. Wenn etwas ist: Pflegedienst Sanderau, vorn am Ring. Aber nicht heute.
+@goto dana_fragen
+
+=== dana_egal
+DANA: Ich bin Pflegerin, nicht die Auskunft.
+@goto dana_fragen
+
+# ---------- Herr Brückner ----------
+
+=== brueckner
+@if k2_brueckner -> brueckner_wieder
+BRUECKNER: Ist da jemand? Margarete?
+MILA: Nein. Wir sind von der Praxis. Es tut mir leid.
+BRUECKNER: Ich weiß schon. Ich habe heute früh die Trage gehört. Die hat ein Rad, das quietscht.
+KLEPI [gedanke]: Hausschuhe aus Kamelhaar. Ein weißer Stock. Er sieht an Mila vorbei und an mir auch.
+KLEPI: Guten Abend. Mein Name ist Klepi.
+BRUECKNER: Ich sehe Sie nicht, junger Mann. Aber Sie surren.
+@set k2_brueckner
+@goto brueckner_fragen
+
+=== brueckner_wieder
+BRUECKNER: Sie surren wieder, junger Mann.
+@goto brueckner_fragen
+
+=== brueckner_fragen
+* Haben Sie gestern Abend etwas gehört? -> br_abend {once}
+* Welcher Doktor war es? -> br_wer {once} {if clue:brueckner_schritt}
+* Kannten Sie die Kartenrunde? -> br_karten {once} {if clue:kartenrunde}
+? kalender_abdruck -> br_kalender
+? * -> br_egal
+* Danke, Herr Brückner. -> END
+
+=== br_abend
+BRUECKNER: Ich höre alles in diesem Haus. Das ist das Einzige, was noch besser wird.
+BRUECKNER: Gegen halb neun kam einer die Treppe herauf. Langsam. Rechts hat er geschliffen. Tapp, schsch. Tapp, schsch.
+BRUECKNER: Dann hat die Margarete aufgemacht und gesagt: Herr Doktor, dass Sie noch kommen. Sie hat sich gefreut.
+@clue brueckner_schritt
+KLEPI: Wie lange blieb er?
+BRUECKNER: Zwanzig Minuten vielleicht. Dann dieselben Schritte hinunter. Danach war es still. Die Margarete hat sonst abends Radio gehört.
+@goto brueckner_fragen
+
+=== br_wer
+BRUECKNER: Der Doktor. Sie hat es doch gesagt.
+KLEPI: Welcher Doktor, Herr Brückner?
+BRUECKNER: Na, der Doktor. Ich habe ihn nicht gesehen, junger Mann. Ich sehe niemanden.
+KLEPI [gedanke]: Der Doktor. Jeder, der es sagt, meint einen. Keiner sagt, welchen.
+@goto brueckner_fragen
+
+=== br_karten
+BRUECKNER: Ich war der Ersatzmann. Wenn einer krank war, bin ich eingesprungen.
+BRUECKNER: In den letzten zwei Jahren war ich oft dran. Und dann gab es keinen mehr, für den ich hätte einspringen können.
+@goto brueckner_fragen
+
+=== br_kalender
+BRUECKNER: Halb neun. Das kommt hin. Die Tagesschau war aus, der Krimi hatte noch nicht angefangen.
+@goto brueckner_fragen
+
+=== br_egal
+BRUECKNER: Das müssen Sie jemandem zeigen, der Augen hat.
+@goto brueckner_fragen
