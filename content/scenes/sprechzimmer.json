@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [-1.7, -0.6], "dir": 60}, "empfang": {"pos": [1.8, 1.1], "dir": -90}},
   "onEnter": {"run": "betreten", "if": "neu_sz"},
-  "lightmap": {"map": "assets/models/schauplaetze/sprechzimmer_licht.jpg", "scale": 5.4622},
+  "lightmap": {"map":"assets/models/schauplaetze/sprechzimmer_licht.jpg","scale":5.8892},
   "model": "assets/models/schauplaetze/sprechzimmer.glb",
   "parts": {"stuhl_arzt": "kapitel != 6 & kapitel != 1 | kapitel != 6 & bogen_gelesen", "stuhl_patient": "kapitel != 1 | !bogen_gelesen | !k1_wenning | k1_engelhardt", "kittel": "kapitel == 4"},
   "material": {"bild_strasse_nacht_.5": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 2.6}, "bild_strasse_nacht_.35": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 3.6}},

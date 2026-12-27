@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [0, 1.05], "dir": 180}, "empfang": {"pos": [0, 1.05], "dir": 180}},
   "onEnter": {"run": "ankunft", "once": true},
-  "lightmap": {"map": "assets/models/schauplaetze/wenning_zimmer_licht.jpg", "scale": 1.0453},
+  "lightmap": {"map":"assets/models/schauplaetze/wenning_zimmer_licht.jpg","scale":1.0286},
   "model": "assets/models/schauplaetze/wenning_zimmer.glb",
   "parts": {"foto": "kapitel == 5", "tasche": "kapitel == 1 & clue:protokoll"},
   "varianten": [

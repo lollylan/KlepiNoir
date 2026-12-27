@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [-1.7, -0.6], "dir": 60}, "empfang": {"pos": [1.8, 1.1], "dir": -90}},
   "onEnter": {"run": "betreten", "if": "!war_sz_nacht | neu_sz_nacht"},
-  "lightmap": {"map": "assets/models/schauplaetze/sprechzimmer_nacht_licht.jpg", "scale": 1.2334},
+  "lightmap": {"map":"assets/models/schauplaetze/sprechzimmer_nacht_licht.jpg","scale":1.8610},
   "model": "assets/models/schauplaetze/sprechzimmer.glb",
   "parts": {"stuhl_arzt": "", "stuhl_patient": "kapitel != 3 & !wenning_sitzt", "kittel": "seen:sprechzimmer_nacht#k3_festnahme"},
   "build": [

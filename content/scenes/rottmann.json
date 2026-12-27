@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 3},
   "spawns": {"default": {"pos": [0, 1.5], "dir": 180}, "tisch": {"pos": [0.3, -1.4], "dir": 0}},
   "onEnter": {"run": "betreten", "if": "!war_rottmann | neu_rottmann"},
-  "lightmap": {"map": "assets/models/schauplaetze/rottmann_licht.jpg", "scale": 6.4359},
+  "lightmap": {"map":"assets/models/schauplaetze/rottmann_licht.jpg","scale":6.3457},
   "model": "assets/models/schauplaetze/rottmann.glb",
   "parts": {"stuhl": "kapitel < 0", "pen": "kapitel == 3", "glaeser": "kapitel == 4", "papier": "kapitel == 4", "tresor_zu": "kapitel != 4", "tresor_auf": "kapitel == 4"},
   "varianten": [

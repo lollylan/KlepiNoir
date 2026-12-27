@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [0, 1.15], "dir": 180}},
   "onEnter": {"run": "betreten", "if": "!war_pflege | neu_pflege"},
-  "lightmap": {"map": "assets/models/schauplaetze/pflegedienst_licht.jpg", "scale": 1.164},
+  "lightmap": {"map":"assets/models/schauplaetze/pflegedienst_licht.jpg","scale":1.0779},
   "model": "assets/models/schauplaetze/pflegedienst.glb",
   "parts": {"tassen": "kapitel == 4", "telefon": "kapitel == 4"},
   "build": [

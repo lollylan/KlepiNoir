@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 3},
   "spawns": {"default": {"pos": [0, 1.45], "dir": 180}},
   "onEnter": {"run": "betreten", "if": "!war_wohnung | neu_wohnung"},
-  "lightmap": {"map": "assets/models/schauplaetze/wohnung_sommer_licht.jpg", "scale": 1.7162},
+  "lightmap": {"map":"assets/models/schauplaetze/wohnung_sommer_licht.jpg","scale":1.7302},
   "model": "assets/models/schauplaetze/wohnung_sommer.glb",
   "parts": {"alt": "kapitel != 4", "geraeumt": "kapitel == 4"},
   "varianten": [

@@ -169,7 +169,12 @@ export function createDialogue(game) {
     if (ctx.after) await ctx.after();
   }
 
-  box.addEventListener('click', (e) => { if (!e.target.closest('button')) press(); });
+  $('dlg-next').addEventListener('click', press);
+  // Maus: Klick ins Textfeld. Touch: Tippen irgendwo aufs Bild; bei einer Auswahl zählt nur die Antwort selbst.
+  addEventListener('click', (e) => {
+    if (game.mode !== 'dialogue' || e.target.closest?.('button')) return;
+    if (document.body.classList.contains('touch') ? !menu : box.contains(e.target)) press();
+  });
   addEventListener('keydown', (e) => {
     if (menu && /^Digit[1-9]$/.test(e.code)) { const i = Number(e.code.slice(5)) - 1; if (i < menu.items.length) pick(i); }
   });

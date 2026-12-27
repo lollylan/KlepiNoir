@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [0, 1.9], "dir": 180}, "sprechzimmer": {"pos": [-3.2, 1.3], "dir": 90}, "labor": {"pos": [3.1, -1.2], "dir": -90}, "wenning_zimmer": {"pos": [2.5, -2.1], "dir": 0}},
   "onEnter": {"run": "betreten", "if": "!war_empfang | neu_empfang"},
-  "lightmap": {"map": "assets/models/schauplaetze/empfang_licht.jpg", "scale": 3.308},
+  "lightmap": {"map":"assets/models/schauplaetze/empfang_licht.jpg","scale":3.3015},
   "model": "assets/models/schauplaetze/empfang.glb",
   "parts": {"stuehle": "kapitel != 4", "stuehle_hoch": "kapitel == 4", "schirm": "kapitel == 1", "karte": "kapitel == 6"},
   "material": {"bild_strasse_nacht_.5": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 2.6}, "bild_strasse_nacht_.35": {"image": "assets/img/kulisse/strasse_tag.jpg", "glow": 3.6}},

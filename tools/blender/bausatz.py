@@ -171,10 +171,12 @@ def dreh(pos, profil, mat, seg=28):
 
 def rohr(punkte, r, mat, seg=8):
     """Rohr durch Punkte (Stuhlgestelle, Kabel, Griffe)."""
-    P = [Vector(p) for p in punkte]; bm = bmesh.new(); rings = []
+    P = [Vector(p) for p in punkte]; bm = bmesh.new(); rings = []; a = None
     for i, p in enumerate(P):
         t = ((P[min(i + 1, len(P) - 1)] - p).normalized() + (p - P[max(i - 1, 0)]).normalized()); t = t.normalized() if t.length > 1e-6 else Vector((0, 1, 0))
-        a = t.cross(Vector((0, 1, 0)) if abs(t.y) < .95 else Vector((1, 0, 0))).normalized(); b = t.cross(a)
+        # Querachse vom vorigen Punkt mitführen, sonst verdreht sich das Rohr am Knick und schnürt sich ein
+        q = a - t * a.dot(t) if a else Vector((0, 0, 0))
+        a = q.normalized() if q.length > 1e-3 else t.cross(Vector((0, 1, 0)) if abs(t.y) < .95 else Vector((1, 0, 0))).normalized(); b = t.cross(a)
         rings.append([bm.verts.new(p + (a * math.cos(2 * math.pi * k / seg) + b * math.sin(2 * math.pi * k / seg)) * r) for k in range(seg)])
     for x, y in zip(rings, rings[1:]):
         for k in range(seg): bm.faces.new((x[k], x[(k + 1) % seg], y[(k + 1) % seg], y[k]))
@@ -345,7 +347,8 @@ def schreibtisch(x, z, rot, w=1.8, d=.9, h=.76, mat="holz_mittel", front=True, g
 def wartestuhl(x, z, rot, mat="stoff_blau", y=0, koll=True):
     with bei(x, z, rot, y):
         for s in (-1, 1):
-            rohr([(s * .23, 0, .22), (s * .23, .42, .20), (s * .23, .44, -.18), (s * .22, .86, -.27)], .011, "chrom"); rohr([(s * .23, .43, -.12), (s * .23, 0, -.24)], .011, "chrom")
+            rohr([(s * .205, 0, .20), (s * .195, .435, .17), (s * .195, .445, -.19), (s * .195, .86, -.275)], .011, "chrom"); rohr([(s * .195, .445, -.12), (s * .205, 0, -.24)], .011, "chrom")
+        for z in (.15, -.14): rohr([(-.195, .437, z), (.195, .437, z)], .011, "chrom")  # Querstreben unter dem Sitz
         kissen((0, .46, .01), (.45, .06, .44), mat, rund=.55); kissen((0, .72, -.235), (.43, .30, .045), mat, kipp=-12, rund=.55)
         if koll: kollision(0, 0, .48, .5)
 
@@ -355,6 +358,7 @@ def buerostuhl(x, z, rot, mat="leder_schwarz", hoch=True):
             a = i * 2 * math.pi / 5; rohr([(0, .10, 0), (.30 * math.cos(a), .065, .30 * math.sin(a))], .018, "stahl_dunkel"); zyl((.30 * math.cos(a), .03, .30 * math.sin(a)), .03, .045, "kunststoff_dunkel", kipp=90, rot=math.degrees(-a), seg=14)
         zyl((0, .27, 0), .026, .34, "chrom"); kissen((0, .48, 0), (.52, .11, .50), mat); H = .78 if hoch else .5
         kissen((0, .56 + H / 2, -.24), (.50, H, .11), mat, kipp=-9)
+        rohr([(0, .45, -.12), (0, .45, -.30), (0, .80, -.29)], .02, "stahl_dunkel")  # hält die Lehne am Sitz
         for s in (-1, 1): rohr([(s * .25, .46, .05), (s * .31, .56, .05), (s * .31, .68, .0)], .013, "stahl_dunkel"); kissen((s * .31, .70, .0), (.07, .04, .28), mat)
         kollision(0, 0, .5, .5)
 
@@ -507,7 +511,7 @@ def tasche(x, z, rot, offen=True, y=0):
 def sessel(x, z, rot, mat="stoff_gruen"):
     with bei(x, z, rot):
         kissen((0, .30, .02), (.62, .22, .62), mat, hart=4); kissen((0, .44, .05), (.54, .14, .56), mat); kissen((0, .78, -.28), (.64, .86, .18), mat, kipp=-9)
-        for s in (-1, 1): kissen((s * .36, .42, .02), (.15, .46, .66), mat, hart=3); kissen((s * .31, .98, -.18), (.12, .42, .24), mat, kipp=-9); zyl((s * .28, .06, .26), .022, .12, "holz_dunkel", r2=.03); zyl((s * .28, .06, -.24), .022, .12, "holz_dunkel", r2=.03)
+        for s in (-1, 1): kissen((s * .36, .42, .02), (.15, .46, .66), mat, hart=3); kissen((s * .31, .98, -.18), (.12, .42, .24), mat, kipp=-9); zyl((s * .26, .12, .24), .022, .24, "holz_dunkel", r2=.034); zyl((s * .26, .12, -.20), .022, .24, "holz_dunkel", r2=.034)  # Füße reichen bis ins Polster
 
 def bett(x, z, rot, l=2.0, w=1.0, mat="holz_mittel", decke="stoff_weiss", pflege=False):
     with bei(x, z, rot):
@@ -520,7 +524,7 @@ def bett(x, z, rot, l=2.0, w=1.0, mat="holz_mittel", decke="stoff_weiss", pflege
 
 def kuechenstuhl(x, z, rot, mat="holz_mittel", koll=True):
     with bei(x, z, rot):
-        for sx in (-1, 1): rohr([(sx * .19, 0, .19), (sx * .175, .44, .175)], .017, mat); rohr([(sx * .19, 0, -.20), (sx * .175, .45, -.18), (sx * .17, .88, -.25)], .017, mat)
+        for sx in (-1, 1): rohr([(sx * .19, 0, .19), (sx * .175, .455, .175)], .017, mat); rohr([(sx * .19, 0, -.20), (sx * .175, .45, -.18), (sx * .17, .88, -.25)], .017, mat)
         kissen((0, .455, 0), (.42, .035, .42), mat, hart=5, rund=.3)
         for y in (.58, .70, .84): box((0, y, -.195 - (y - .45) * .13), (.33, .05, .016), mat, .006)
         if koll: kollision(0, 0, .42, .42)

@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [0, 1.9], "dir": 180}, "sprechzimmer": {"pos": [-3.2, 1.3], "dir": 90}, "labor": {"pos": [3.1, -1.2], "dir": -90}, "wenning_zimmer": {"pos": [2.5, -2.1], "dir": 0}},
   "onEnter": {"run": "betreten", "if": "!war_empfang_nacht | neu_empfang_nacht"},
-  "lightmap": {"map": "assets/models/schauplaetze/empfang_nacht_licht.jpg", "scale": 0.4451},
+  "lightmap": {"map":"assets/models/schauplaetze/empfang_nacht_licht.jpg","scale":0.4349},
   "model": "assets/models/schauplaetze/empfang.glb",
   "parts": {"stuehle": "", "stuehle_hoch": "kapitel < 0", "schirm": "kapitel < 0", "karte": "kapitel < 0"},
   "build": [

@@ -6,7 +6,7 @@
   "camera": {"mode": "follow", "distance": 2.4},
   "spawns": {"default": {"pos": [0, 0.75], "dir": 180}},
   "onEnter": {"run": "ankunft", "once": true},
-  "lightmap": {"map": "assets/models/schauplaetze/residenz_licht.jpg", "scale": 2.1699},
+  "lightmap": {"map":"assets/models/schauplaetze/residenz_licht.jpg","scale":2.3252},
   "model": "assets/models/schauplaetze/residenz.glb",
   "build": [
     {"type": "light", "kind": "point", "pos": [0.61, 0.86, -1.72], "color": "#ffb765", "intensity": 2.6, "dist": 0, "shadow": true},
